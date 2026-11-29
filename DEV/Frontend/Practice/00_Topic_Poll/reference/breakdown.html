@@ -1,0 +1,1971 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Topic poll breakdown</title>
+    <meta
+      name="description"
+      content="Click any part of the Topic poll to see its name, HTML, CSS rules, and the JavaScript that drives it."
+    />
+    <style>
+      :root {
+        --bg: #0b0b0c;
+        --surface: #18181b;
+        --surface-2: #222226;
+        --line: #26262b;
+        --line-strong: #38383f;
+        --text: #f6f6f4;
+        --body: #cfcfd4;
+        --muted: #9e9ea7;
+        --ink: #111113;
+        --lime: #e3f58a;
+        --lavender: #c9b8ff;
+        --sky: #97e6f2;
+        --peach: #ffc2a8;
+        --code-bg: #121214;
+        --r: 22px;
+        --r-sm: 12px;
+        --font: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+        --mono: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--body);
+        font-family: var(--font);
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      a {
+        color: var(--lavender);
+      }
+      code,
+      pre {
+        font-family: var(--mono);
+      }
+      :focus-visible {
+        outline: 2px solid var(--lavender);
+        outline-offset: 2px;
+      }
+      .skip-link {
+        position: absolute;
+        left: -999px;
+        top: 8px;
+        z-index: 50;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--lime);
+        color: var(--ink);
+      }
+      .skip-link:focus {
+        left: 12px;
+      }
+
+      /* ---------- Top bar ---------- */
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 12px 24px;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--text);
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .brand svg {
+        width: 36px;
+        height: 36px;
+        flex: none;
+      }
+      .brand em {
+        font-style: normal;
+        color: var(--lime);
+      }
+      .brand small {
+        display: block;
+        color: var(--muted);
+        font-weight: 500;
+        font-size: 12px;
+      }
+      .top-links {
+        margin-left: auto;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+
+      /* ---------- Pills ---------- */
+      .pill,
+      .seg button {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 14px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .pill:hover,
+      .seg button:hover {
+        border-color: var(--muted);
+      }
+      .seg {
+        display: inline-flex;
+        padding: 3px;
+        gap: 3px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+      }
+      .seg button {
+        border-color: transparent;
+        padding: 6px 13px;
+      }
+      .seg button[aria-pressed="true"] {
+        background: var(--lime);
+        color: var(--ink);
+      }
+      .seg.mode button[aria-pressed="true"][data-mode="inspect"] {
+        background: var(--lavender);
+      }
+      kbd {
+        padding: 1px 6px;
+        border: 1px solid var(--line-strong);
+        border-bottom-width: 2px;
+        border-radius: 6px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--text);
+      }
+
+      /* ---------- Page layout ---------- */
+      .wrap {
+        max-width: 1480px;
+        margin: 0 auto;
+        padding: 24px;
+      }
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 24px;
+        align-items: end;
+        margin-bottom: 20px;
+      }
+      .hero h1 {
+        margin: 0 0 6px;
+        color: var(--text);
+        font-size: clamp(28px, 4vw, 40px);
+        line-height: 1.1;
+      }
+      .hero p {
+        margin: 0;
+        max-width: 760px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: var(--r);
+        padding: 20px;
+        min-width: 0;
+      }
+      .card h2 {
+        margin: 0 0 12px;
+        color: var(--text);
+        font-size: 16px;
+      }
+      .card-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      .card-head h2 {
+        margin: 0;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .small {
+        font-size: 13px;
+      }
+
+      /* ---------- The loop strip ---------- */
+      .loop {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 20px;
+      }
+      .loop-step {
+        position: relative;
+        padding: 14px 16px;
+        border: 1px solid var(--line);
+        border-radius: var(--r-sm);
+        background: var(--surface);
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .loop-step b {
+        display: block;
+        color: var(--text);
+        font-size: 14px;
+      }
+      .loop-step span {
+        font-size: 12.5px;
+        color: var(--muted);
+      }
+      .loop-step::after {
+        content: "→";
+        position: absolute;
+        right: -13px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--muted);
+        z-index: 1;
+      }
+      .loop-step:last-child::after {
+        content: "↺";
+      }
+      .loop-step.on {
+        background: var(--lime);
+        border-color: var(--lime);
+      }
+      .loop-step.on b,
+      .loop-step.on span {
+        color: var(--ink);
+      }
+
+      .main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 20px;
+        align-items: start;
+      }
+      .col {
+        display: grid;
+        gap: 20px;
+        min-width: 0;
+      }
+      .sticky {
+        position: sticky;
+        top: 84px;
+      }
+
+      /* ---------- Preview ---------- */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      .mode-hint {
+        margin: 0 0 12px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .mode-hint.inspecting {
+        color: var(--lavender);
+      }
+      .frame-area {
+        position: relative;
+        border-radius: var(--r-sm);
+        background: #050505;
+        border: 1px solid var(--line);
+        overflow: hidden;
+      }
+      .frame-area.inspecting {
+        border-color: var(--lavender);
+      }
+      .frame-area iframe {
+        display: block;
+        width: 100%;
+        height: 760px;
+        border: 0;
+        margin: 0 auto;
+        background: #0a0a0a;
+      }
+      .frame-area.phone iframe {
+        width: 390px;
+        max-width: 100%;
+        border-left: 1px solid var(--line-strong);
+        border-right: 1px solid var(--line-strong);
+      }
+      .hl {
+        position: absolute;
+        pointer-events: none;
+        border-radius: 6px;
+        display: none;
+        z-index: 2;
+      }
+      .hl.hover {
+        border: 2px dashed var(--lavender);
+        background: rgba(201, 184, 255, 0.1);
+      }
+      .hl.sel {
+        border: 2px solid var(--lime);
+        background: rgba(227, 245, 138, 0.08);
+      }
+      .hl-tag {
+        position: absolute;
+        left: -2px;
+        bottom: 100%;
+        margin-bottom: 4px;
+        padding: 2px 9px;
+        border-radius: 999px;
+        white-space: nowrap;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--ink);
+      }
+      .hl.hover .hl-tag {
+        background: var(--lavender);
+      }
+      .hl.sel .hl-tag {
+        background: var(--lime);
+      }
+      .hl-tag.below {
+        bottom: auto;
+        top: 100%;
+        margin: 4px 0 0;
+      }
+
+      /* ---------- State and log ---------- */
+      .two {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 20px;
+      }
+      .state-box {
+        margin: 0;
+        padding: 14px;
+        border-radius: var(--r-sm);
+        background: var(--code-bg);
+        color: #e8e8ec;
+        font-size: 12.5px;
+        line-height: 1.6;
+        overflow: auto;
+        max-height: 360px;
+      }
+      .state-box .chg {
+        background: rgba(227, 245, 138, 0.22);
+        border-radius: 4px;
+        animation: fadechg 2.4s ease forwards;
+      }
+      @keyframes fadechg {
+        0%,
+        60% {
+          background: rgba(227, 245, 138, 0.3);
+        }
+        100% {
+          background: transparent;
+        }
+      }
+      .log {
+        display: grid;
+        gap: 10px;
+        max-height: 360px;
+        overflow: auto;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .log li {
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--r-sm);
+        background: var(--surface-2);
+        font-size: 13px;
+      }
+      .log li b {
+        color: var(--text);
+      }
+      .log .diff {
+        display: block;
+        margin-top: 4px;
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--lime);
+      }
+      .log .none {
+        color: var(--muted);
+      }
+      .log-tag {
+        display: inline-block;
+        margin-right: 6px;
+        padding: 1px 8px;
+        border-radius: 999px;
+        background: var(--sky);
+        color: var(--ink);
+        font-size: 11px;
+        font-weight: 700;
+      }
+
+      /* ---------- Inspector ---------- */
+      .insp-empty ol {
+        padding-left: 20px;
+      }
+      .insp-name {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 4px;
+        color: var(--text);
+        font-size: 22px;
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 10px;
+        border-radius: 999px;
+        font-size: 11.5px;
+        font-weight: 700;
+        color: var(--ink);
+        background: var(--sky);
+      }
+      .badge.static {
+        background: var(--peach);
+      }
+      .badge.rendered {
+        background: var(--lime);
+      }
+      .badge.mixed {
+        background: var(--lavender);
+      }
+      .tagline {
+        margin: 0 0 6px;
+        font-family: var(--mono);
+        font-size: 12.5px;
+        color: var(--muted);
+        word-break: break-all;
+      }
+      .crumbs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        align-items: center;
+        margin: 8px 0 14px;
+        font-size: 12px;
+      }
+      .crumbs button {
+        padding: 2px 9px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--body);
+        font: inherit;
+        cursor: pointer;
+      }
+      .crumbs button:hover {
+        border-color: var(--lavender);
+        color: var(--text);
+      }
+      .crumbs button[aria-current="true"] {
+        background: var(--lime);
+        border-color: var(--lime);
+        color: var(--ink);
+      }
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-bottom: 14px;
+      }
+      .tabs button {
+        padding: 7px 14px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--text);
+        font: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .tabs button[aria-selected="true"] {
+        background: var(--lavender);
+        border-color: var(--lavender);
+        color: var(--ink);
+      }
+      .tabs .count {
+        margin-left: 4px;
+        opacity: 0.7;
+      }
+      .panel h3 {
+        margin: 18px 0 8px;
+        color: var(--text);
+        font-size: 14px;
+      }
+      .panel h3:first-child {
+        margin-top: 0;
+      }
+      .panel p {
+        margin: 0 0 10px;
+      }
+      .panel ul {
+        margin: 0 0 10px;
+        padding-left: 20px;
+      }
+      .note {
+        padding: 12px 14px;
+        border-radius: var(--r-sm);
+        background: var(--surface-2);
+        border-left: 3px solid var(--peach);
+        font-size: 13.5px;
+      }
+      .note.try {
+        border-left-color: var(--lime);
+      }
+      .code {
+        margin: 0 0 12px;
+        padding: 12px 14px;
+        border-radius: var(--r-sm);
+        background: var(--code-bg);
+        color: #e8e8ec;
+        font-size: 12.5px;
+        line-height: 1.6;
+        overflow: auto;
+        max-height: 420px;
+        white-space: pre;
+      }
+      .snip-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 14px 0 6px;
+      }
+      .snip-head b {
+        color: var(--text);
+        font-size: 14px;
+      }
+      .snip-head button {
+        padding: 2px 10px;
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        background: transparent;
+        color: var(--sky);
+        font: inherit;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      .rule {
+        margin-bottom: 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--r-sm);
+        overflow: hidden;
+      }
+      .rule-head {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        align-items: center;
+        padding: 8px 12px;
+        background: var(--surface-2);
+        font-size: 12px;
+      }
+      .rule-head .when {
+        color: var(--muted);
+      }
+      .rule .code {
+        margin: 0;
+        border-radius: 0;
+      }
+      .rule.off {
+        opacity: 0.78;
+      }
+      .rule.off .badge {
+        background: var(--peach);
+      }
+      .rule-why {
+        padding: 8px 12px;
+        font-size: 13px;
+        border-top: 1px solid var(--line);
+      }
+      .props {
+        display: grid;
+        grid-template-columns: max-content minmax(0, 1fr);
+        gap: 4px 14px;
+        margin: 0 0 12px;
+        padding: 12px 14px;
+        border-radius: var(--r-sm);
+        background: var(--code-bg);
+        font-family: var(--mono);
+        font-size: 12.5px;
+      }
+      .props dt {
+        color: var(--sky);
+      }
+      .props dd {
+        margin: 0;
+        color: #e8e8ec;
+        word-break: break-word;
+      }
+      .swatch {
+        display: inline-block;
+        width: 11px;
+        height: 11px;
+        margin-right: 6px;
+        border-radius: 3px;
+        border: 1px solid var(--line-strong);
+        vertical-align: -1px;
+      }
+
+      /* ---------- Component tree ---------- */
+      .tree {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        max-height: 460px;
+        overflow: auto;
+      }
+      .tree button {
+        display: flex;
+        width: 100%;
+        align-items: baseline;
+        gap: 8px;
+        padding: 4px 10px;
+        border: 0;
+        border-radius: 8px;
+        background: transparent;
+        color: var(--body);
+        font: inherit;
+        font-size: 13px;
+        text-align: left;
+        cursor: pointer;
+      }
+      .tree button:hover {
+        background: var(--surface-2);
+        color: var(--text);
+      }
+      .tree button[aria-current="true"] {
+        background: var(--lime);
+        color: var(--ink);
+      }
+      .tree .dot {
+        width: 7px;
+        height: 7px;
+        flex: none;
+        border-radius: 50%;
+        background: var(--peach);
+        transform: translateY(-1px);
+      }
+      .tree .dot.rendered {
+        background: var(--lime);
+      }
+      .tree .dot.mixed {
+        background: var(--lavender);
+      }
+      .tree .extra {
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .tree button[aria-current="true"] .extra {
+        color: var(--ink);
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 0 0 10px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .legend i {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* ---------- Source viewer ---------- */
+      .src-wrap {
+        position: relative;
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        max-height: 560px;
+        overflow: auto;
+        border-radius: var(--r-sm);
+        background: var(--code-bg);
+      }
+      .src-wrap pre {
+        margin: 0;
+        padding: 12px 14px;
+        font-size: 12.5px;
+        line-height: 20px;
+        color: #e8e8ec;
+      }
+      .src-wrap .gutter {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        padding-right: 10px;
+        text-align: right;
+        color: #5b5b63;
+        background: var(--code-bg);
+        border-right: 1px solid var(--line);
+        user-select: none;
+      }
+      .flash {
+        position: absolute;
+        left: 0;
+        right: 0;
+        background: rgba(201, 184, 255, 0.18);
+        border-left: 3px solid var(--lavender);
+        pointer-events: none;
+        animation: flashfade 3s ease forwards;
+      }
+      @keyframes flashfade {
+        0%,
+        70% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* ---------- Syntax colors ---------- */
+      .t-com {
+        color: #7b7b86;
+        font-style: italic;
+      }
+      .t-str {
+        color: var(--lime);
+      }
+      .t-kw {
+        color: var(--lavender);
+      }
+      .t-num {
+        color: var(--peach);
+      }
+      .t-fn {
+        color: var(--sky);
+      }
+      .t-tag {
+        color: var(--lavender);
+      }
+      .t-attr {
+        color: var(--sky);
+      }
+      .t-sel {
+        color: var(--lavender);
+      }
+      .t-prop {
+        color: var(--sky);
+      }
+
+      .foot {
+        margin-top: 28px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      /* ---------- Responsive ---------- */
+      @media (max-width: 1599px) {
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+      }
+      @media (max-width: 1100px) {
+        .main {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .sticky {
+          position: static;
+        }
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          padding: 16px;
+        }
+        .top {
+          padding: 10px 16px;
+        }
+        .top-links {
+          display: none;
+        }
+        .hero {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .loop {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .loop-step::after {
+          display: none;
+        }
+        .two {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .card {
+          padding: 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="top">
+      <a class="brand" href="#top" aria-label="Topic poll breakdown, back to top">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="13" fill="#e3f58a" />
+          <path d="M11 14.5 19.5 24 11 33.5" fill="none" stroke="#111113" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M37 14.5 28.5 24 37 33.5" fill="none" stroke="#111113" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" opacity=".85" />
+          <path d="M24 19.2c.45 2.9 1.9 4.35 4.8 4.8-2.9.45-4.35 1.9-4.8 4.8-.45-2.9-1.9-4.35-4.8-4.8 2.9-.45 4.35-1.9 4.8-4.8Z" fill="#111113" />
+        </svg>
+        <span>Dinesh<em>X</em>Eswar<small>Topic poll breakdown</small></span>
+      </a>
+      <nav class="top-links" aria-label="Page sections">
+        <a class="pill" href="#preview">Live app</a>
+        <a class="pill" href="#inspector">Inspector</a>
+        <a class="pill" href="#sources">Source files</a>
+        <a class="pill" href="../Question.html">Question</a>
+      </nav>
+    </header>
+
+    <div class="wrap" id="top">
+      <main id="main">
+        <section class="hero">
+          <div>
+            <h1>Topic poll, piece by piece</h1>
+            <p>
+              The real reference solution is running below. Switch to
+              <strong>Inspect</strong> and click any part of it to see its
+              name, where its HTML comes from, every CSS rule that styles it,
+              and the JavaScript that changes it. In <strong>Use</strong> mode,
+              play with the poll and watch the state and the event log update.
+            </p>
+          </div>
+          <p class="muted small">
+            Press <kbd>I</kbd> to switch modes. <kbd>Alt</kbd> + click inspects
+            without switching.
+          </p>
+        </section>
+
+        <section class="loop" aria-label="The loop every action follows">
+          <div class="loop-step" data-step="0">
+            <b>1 · Event</b><span>You click or pick something</span>
+          </div>
+          <div class="loop-step" data-step="1">
+            <b>2 · Handler</b><span>Changes <code>state</code>, nothing else</span>
+          </div>
+          <div class="loop-step" data-step="2">
+            <b>3 · render()</b><span>Reads state, rebuilds the page</span>
+          </div>
+          <div class="loop-step" data-step="3">
+            <b>4 · Page updates</b><span>Wait for the next event</span>
+          </div>
+        </section>
+
+        <div class="main">
+          <div class="col">
+            <section class="card" id="preview" aria-label="Live app">
+              <div class="toolbar">
+                <div class="seg mode" role="group" aria-label="Mode">
+                  <button type="button" data-mode="use" aria-pressed="true">Use the app</button>
+                  <button type="button" data-mode="inspect" aria-pressed="false">Inspect</button>
+                </div>
+                <div class="seg" role="group" aria-label="Screen width">
+                  <button type="button" data-view="desktop" aria-pressed="true">Desktop</button>
+                  <button type="button" data-view="phone" aria-pressed="false">Phone 390px</button>
+                </div>
+                <button type="button" class="pill" id="resetApp">Reset app</button>
+              </div>
+              <p class="mode-hint" id="modeHint" aria-live="polite"></p>
+              <div class="frame-area" id="frameArea">
+                <iframe id="app" title="Topic poll app"></iframe>
+                <div class="hl hover" id="hlHover"><span class="hl-tag"></span></div>
+                <div class="hl sel" id="hlSel"><span class="hl-tag"></span></div>
+              </div>
+            </section>
+
+            <div class="two">
+              <section class="card" aria-labelledby="stateTitle">
+                <div class="card-head">
+                  <h2 id="stateTitle">Live state</h2>
+                  <span class="muted small">renders: <b id="renderCount">0</b></span>
+                </div>
+                <pre class="state-box" id="stateBox" aria-live="off"></pre>
+                <p class="muted small" style="margin: 10px 0 0">
+                  This is the <code>state</code> object from script.js, read
+                  live. Changed lines glow after each action.
+                </p>
+              </section>
+              <section class="card" aria-labelledby="logTitle">
+                <div class="card-head">
+                  <h2 id="logTitle">Event log</h2>
+                  <button type="button" class="pill" id="clearLog">Clear</button>
+                </div>
+                <ul class="log" id="log"></ul>
+              </section>
+            </div>
+          </div>
+
+          <div class="col sticky">
+            <section class="card" id="inspector" aria-label="Inspector">
+              <div id="inspBody"></div>
+            </section>
+            <section class="card" aria-labelledby="treeTitle">
+              <h2 id="treeTitle">All components</h2>
+              <div class="legend">
+                <span><i class="dot-l" style="width:8px;height:8px;border-radius:50%;background:var(--peach)"></i>Written in index.html</span>
+                <span><i style="width:8px;height:8px;border-radius:50%;background:var(--lavender)"></i>index.html, text set by JS</span>
+                <span><i style="width:8px;height:8px;border-radius:50%;background:var(--lime)"></i>Built by JS</span>
+              </div>
+              <ul class="tree" id="tree"></ul>
+            </section>
+          </div>
+        </div>
+
+        <section class="card" id="sources" style="margin-top: 20px" aria-labelledby="srcTitle">
+          <div class="card-head">
+            <h2 id="srcTitle">Source files</h2>
+            <div class="tabs" role="tablist" aria-label="Source files" id="srcTabs" style="margin: 0">
+              <button type="button" role="tab" data-file="index.html" aria-selected="false">index.html</button>
+              <button type="button" role="tab" data-file="style.css" aria-selected="false">style.css</button>
+              <button type="button" role="tab" data-file="script.js" aria-selected="true">script.js</button>
+            </div>
+          </div>
+          <div class="src-wrap" id="srcWrap">
+            <pre class="gutter" id="srcGutter" aria-hidden="true"></pre>
+            <pre id="srcCode"></pre>
+          </div>
+        </section>
+
+        <p class="foot">
+          Reference for Dinesh. The app above is the code in this folder
+          (<code>index.html</code>, <code>style.css</code>,
+          <code>script.js</code>), copied into this page so it works offline.
+          If you change those files, this page will not update by itself.
+        </p>
+      </main>
+    </div>
+
+    <script>
+      const SOURCES = {"index.html": "\u003c!doctype html>\n\u003chtml lang=\"en\">\n  \u003chead>\n    \u003cmeta charset=\"utf-8\" />\n    \u003cmeta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n    \u003ctitle>Topic poll\u003c/title>\n    \u003clink rel=\"stylesheet\" href=\"style.css\" />\n  \u003c/head>\n  \u003cbody>\n    \u003c!-- Static parts live here. The option rows are NOT written here:\n         script.js builds them from data inside #optionList. -->\n    \u003cheader class=\"topbar\">\n      \u003cspan class=\"logo\" aria-hidden=\"true\">P\u003c/span>\n      \u003cspan class=\"brand\">Topic poll\u003c/span>\n    \u003c/header>\n\n    \u003cmain class=\"page\">\n      \u003cp class=\"eyebrow\">One vote each · change it any time\u003c/p>\n      \u003ch1>What should we study next?\u003c/h1>\n\n      \u003cdiv class=\"summary-row\">\n        \u003cp id=\"summary\" class=\"summary\" aria-live=\"polite\">\u003c/p>\n        \u003cbutton\n          id=\"sortBtn\"\n          class=\"btn btn-outline\"\n          type=\"button\"\n          aria-pressed=\"false\"\n        >\n          Sort by votes: off\n        \u003c/button>\n      \u003c/div>\n\n      \u003c!-- A real form, so pressing Enter on a radio also submits the vote. -->\n      \u003cform id=\"pollForm\" class=\"poll\">\n        \u003cfieldset class=\"poll-box\">\n          \u003clegend class=\"visually-hidden\">Topics\u003c/legend>\n          \u003cul id=\"optionList\" class=\"option-list\">\u003c/ul>\n        \u003c/fieldset>\n\n        \u003cdiv class=\"actions\">\n          \u003cbutton id=\"voteBtn\" class=\"btn btn-primary\" type=\"submit\" disabled>\n            Vote\n          \u003c/button>\n          \u003cbutton id=\"removeBtn\" class=\"btn btn-outline\" type=\"button\" disabled>\n            Remove my vote\n          \u003c/button>\n        \u003c/div>\n      \u003c/form>\n\n      \u003cp id=\"helper\" class=\"helper\" aria-live=\"polite\">\u003c/p>\n    \u003c/main>\n\n    \u003cscript src=\"script.js\">\u003c/script>\n  \u003c/body>\n\u003c/html>\n", "style.css": "/* ---------- Base ---------- */\n\n* {\n  box-sizing: border-box;\n}\n\nbody {\n  margin: 0;\n  background: #0a0a0a;\n  color: #fffaf0;\n  font-family: Inter, \"Segoe UI\", system-ui, sans-serif;\n}\n\n/* Hidden on screen but still read by screen readers. */\n.visually-hidden {\n  position: absolute;\n  width: 1px;\n  height: 1px;\n  overflow: hidden;\n  clip: rect(0 0 0 0);\n  white-space: nowrap;\n}\n\n/* ---------- Top bar ---------- */\n\n.topbar {\n  display: flex;\n  align-items: center;\n  gap: 12px;\n  height: 72px;\n  padding: 0 24px;\n  border-bottom: 1px solid #3a3a3a;\n}\n\n.logo {\n  display: grid;\n  place-items: center;\n  width: 32px;\n  height: 32px;\n  border-radius: 8px;\n  background: #fffaf0;\n  color: #0a0a0a;\n  font-weight: 600;\n}\n\n.brand {\n  font-size: 18px;\n  font-weight: 600;\n}\n\n/* ---------- Page and heading ---------- */\n\n.page {\n  max-width: 800px;\n  margin: 0 auto;\n  padding: 40px 20px 48px;\n}\n\n.eyebrow {\n  margin: 0 0 8px;\n  color: #9a9a9a;\n  font-size: 12px;\n  text-transform: uppercase;\n}\n\nh1 {\n  margin: 0;\n  font-size: clamp(28px, 5vw, 34px);\n  line-height: 1.2;\n}\n\n.summary-row {\n  display: flex;\n  flex-wrap: wrap;\n  align-items: center;\n  justify-content: space-between;\n  gap: 12px;\n  margin: 16px 0 20px;\n}\n\n.summary {\n  margin: 0;\n  color: #9a9a9a;\n  font-size: 14px;\n}\n\n/* ---------- Buttons ---------- */\n\n.btn {\n  padding: 11px 22px;\n  border: 1px solid #3a3a3a;\n  border-radius: 999px;\n  font: inherit;\n  font-size: 14px;\n  font-weight: 600;\n  cursor: pointer;\n}\n\n.btn-primary {\n  background: #fffaf0;\n  color: #0a0a0a;\n  border-color: #fffaf0;\n}\n\n.btn-outline {\n  background: transparent;\n  color: #fffaf0;\n}\n\n.btn:hover:not(:disabled) {\n  border-color: #fffaf0;\n}\n\n.btn:disabled {\n  background: #1f1f1f;\n  border-color: #1f1f1f;\n  color: #6a6a6a;\n  cursor: not-allowed;\n}\n\n/* aria-pressed=\"true\" means the sort toggle is on. */\n.btn[aria-pressed=\"true\"] {\n  background: #1a1a1a;\n  border-color: #fffaf0;\n}\n\n.btn:focus-visible {\n  outline: 2px solid #fffaf0;\n  outline-offset: 3px;\n}\n\n/* ---------- The poll box and rows ---------- */\n\n.poll-box {\n  margin: 0;\n  padding: 16px;\n  border: 1px solid #3a3a3a;\n  border-radius: 12px;\n}\n\n.option-list {\n  display: grid;\n  gap: 16px;\n  margin: 0;\n  padding: 0;\n  list-style: none;\n}\n\n/* Each row is one big \u003clabel>, so clicking anywhere on it picks the radio.\n   Grid areas place the parts: name and count on the left, bar in the\n   middle, percent on the right. */\n.option {\n  display: grid;\n  grid-template-columns: 24px auto 1fr minmax(0, 380px) 56px;\n  grid-template-areas:\n    \"radio name  badges bar pct\"\n    \".     count count  bar pct\";\n  align-items: center;\n  column-gap: 12px;\n  row-gap: 4px;\n  padding: 14px 20px;\n  border: 1px solid #3a3a3a;\n  border-radius: 8px;\n  cursor: pointer;\n}\n\n.option:hover {\n  border-color: #6a6a6a;\n}\n\n.option.is-selected {\n  background: #1a1a1a;\n  border-color: #fffaf0;\n}\n\n/* :has() styles the row when the radio inside it has keyboard focus. */\n.option:has(input:focus-visible) {\n  outline: 2px solid #fffaf0;\n  outline-offset: 3px;\n}\n\n.option input {\n  grid-area: radio;\n  width: 18px;\n  height: 18px;\n  margin: 0;\n  accent-color: #fffaf0;\n}\n\n.option-name {\n  grid-area: name;\n  font-size: 16px;\n  font-weight: 600;\n}\n\n.badges {\n  grid-area: badges;\n  display: flex;\n  flex-wrap: wrap;\n  gap: 6px;\n}\n\n.badge {\n  padding: 3px 10px;\n  border: 1px solid #fffaf0;\n  border-radius: 999px;\n  font-size: 11px;\n  font-weight: 600;\n}\n\n.badge-solid {\n  background: #fffaf0;\n  color: #0a0a0a;\n}\n\n.option-count {\n  grid-area: count;\n  color: #9a9a9a;\n  font-size: 12px;\n}\n\n.bar {\n  grid-area: bar;\n  height: 8px;\n  border-radius: 4px;\n  background: #1f1f1f;\n  overflow: hidden;\n}\n\n.bar-fill {\n  display: block;\n  height: 100%;\n  border-radius: 4px;\n  background: #fffaf0;\n  transition: width 0.25s ease;\n}\n\n.option-percent {\n  grid-area: pct;\n  text-align: right;\n  font-size: 16px;\n  font-weight: 600;\n}\n\n/* ---------- Actions and helper text ---------- */\n\n.actions {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 12px;\n  margin-top: 24px;\n}\n\n.helper {\n  margin: 24px 0 0;\n  color: #9a9a9a;\n  font-size: 13px;\n}\n\n/* ---------- Phone layout ---------- */\n\n@media (max-width: 600px) {\n  .option {\n    grid-template-columns: 24px auto 1fr auto;\n    grid-template-areas:\n      \"radio name  badges pct\"\n      \"bar   bar   bar    bar\"\n      \"count count count  count\";\n    row-gap: 10px;\n    padding: 14px 16px;\n  }\n}\n", "script.js": "// ============================================================\n// Topic poll: reference solution\n// The whole app follows one loop:\n//   event -> handler changes `state` -> render() redraws the page\n// Handlers never touch the rows directly. Only render() does.\n// ============================================================\n\n// ---------- 1. Data ----------\n\n// Starting votes from the question. Other people's votes, not mine.\nconst STARTING_OPTIONS = [\n  { id: \"arrays\", label: \"Arrays\", votes: 4 },\n  { id: \"trees\", label: \"Trees\", votes: 5 },\n  { id: \"graphs\", label: \"Graphs\", votes: 1 },\n  { id: \"dp\", label: \"DP\", votes: 0 },\n];\n\n// ---------- 2. State: the only things the app remembers ----------\n\nconst state = {\n  // A copy, so changing votes never changes STARTING_OPTIONS.\n  options: STARTING_OPTIONS.map((option) => ({ ...option })),\n  myVote: null, // id of the option I voted for, or null\n  selected: null, // id of the radio that is picked right now, or null\n  sortByVotes: false, // is the sort toggle on?\n};\n\n// ---------- 3. Elements that exist in index.html ----------\n\nconst summary = document.getElementById(\"summary\");\nconst sortBtn = document.getElementById(\"sortBtn\");\nconst pollForm = document.getElementById(\"pollForm\");\nconst optionList = document.getElementById(\"optionList\");\nconst voteBtn = document.getElementById(\"voteBtn\");\nconst removeBtn = document.getElementById(\"removeBtn\");\nconst helper = document.getElementById(\"helper\");\n\n// ---------- 4. Derived values: calculated, never stored ----------\n\nfunction findOption(id) {\n  return state.options.find((option) => option.id === id);\n}\n\nfunction getTotal() {\n  return state.options.reduce((sum, option) => sum + option.votes, 0);\n}\n\nfunction getPercent(votes, total) {\n  if (total === 0) return 0;\n  return Math.round((votes / total) * 100);\n}\n\nfunction voteText(count) {\n  return count === 1 ? \"1 vote\" : count + \" votes\";\n}\n\n// Sort a COPY. state.options keeps the original order forever.\n// Array.sort is stable, so ties keep the original order.\nfunction getVisibleOptions() {\n  const copy = [...state.options];\n  if (state.sortByVotes) {\n    copy.sort((a, b) => b.votes - a.votes);\n  }\n  return copy;\n}\n\n// ---------- 5. Render: state -> page ----------\n\nfunction render() {\n  const total = getTotal();\n  const topVotes = Math.max(...state.options.map((option) => option.votes));\n  const leaderCount = state.options.filter(\n    (option) => option.votes === topVotes,\n  ).length;\n\n  // Rebuilding the rows destroys the focused radio, so remember\n  // whether the keyboard was inside the list.\n  const listHadFocus = optionList.contains(document.activeElement);\n\n  optionList.innerHTML = \"\";\n  for (const option of getVisibleOptions()) {\n    optionList.append(createOptionRow(option, total, topVotes, leaderCount));\n  }\n\n  if (listHadFocus && state.selected !== null) {\n    optionList.querySelector(`input[value=\"${state.selected}\"]`).focus();\n  }\n\n  const mine = state.myVote === null ? null : findOption(state.myVote);\n  summary.textContent =\n    voteText(total) +\n    \" in total · \" +\n    (mine ? \"You voted for \" + mine.label : \"You have not voted\");\n\n  voteBtn.textContent = state.myVote === null ? \"Vote\" : \"Change vote\";\n  voteBtn.disabled =\n    state.selected === null || state.selected === state.myVote;\n  removeBtn.disabled = state.myVote === null;\n\n  sortBtn.textContent = \"Sort by votes: \" + (state.sortByVotes ? \"on\" : \"off\");\n  sortBtn.setAttribute(\"aria-pressed\", String(state.sortByVotes));\n\n  helper.textContent = getHelperText();\n}\n\n// Builds one row. textContent (not innerHTML) keeps labels as plain text.\nfunction createOptionRow(option, total, topVotes, leaderCount) {\n  const percent = getPercent(option.votes, total);\n\n  const row = document.createElement(\"li\");\n  const label = document.createElement(\"label\");\n  label.className = \"option\";\n  if (option.id === state.selected) label.classList.add(\"is-selected\");\n\n  const radio = document.createElement(\"input\");\n  radio.type = \"radio\";\n  radio.name = \"topic\";\n  radio.value = option.id; // the id, never the row position\n  radio.checked = option.id === state.selected;\n\n  const badges = makeSpan(\"badges\", \"\");\n  if (topVotes > 0 && option.votes === topVotes) {\n    const text = leaderCount > 1 ? \"Tied for first\" : \"Leading\";\n    badges.append(makeSpan(\"badge badge-solid\", text));\n  }\n  if (option.id === state.myVote) {\n    badges.append(makeSpan(\"badge\", \"Your vote\"));\n  }\n\n  const bar = makeSpan(\"bar\", \"\");\n  bar.setAttribute(\"aria-hidden\", \"true\");\n  const fill = makeSpan(\"bar-fill\", \"\");\n  fill.style.width = percent + \"%\";\n  bar.append(fill);\n\n  label.append(\n    radio,\n    makeSpan(\"option-name\", option.label),\n    badges,\n    bar,\n    makeSpan(\"option-percent\", percent + \"%\"),\n    makeSpan(\"option-count\", voteText(option.votes)),\n  );\n  row.append(label);\n  return row;\n}\n\nfunction makeSpan(className, text) {\n  const span = document.createElement(\"span\");\n  span.className = className;\n  span.textContent = text;\n  return span;\n}\n\nfunction getHelperText() {\n  if (state.selected === null) return \"Choose a topic to enable Vote.\";\n  if (state.selected === state.myVote) {\n    return \"Pick a different topic to change your vote.\";\n  }\n  const picked = findOption(state.selected).label;\n  if (state.myVote === null) return \"Press Vote to vote for \" + picked + \".\";\n  return \"Press Change vote to move your vote to \" + picked + \".\";\n}\n\n// ---------- 6. Events: change state, then render ----------\n\n// One listener on the list handles every radio, even the ones\n// render() creates later. This is called event delegation.\noptionList.addEventListener(\"change\", (event) => {\n  if (event.target.name !== \"topic\") return;\n  state.selected = event.target.value;\n  render();\n});\n\n// The Vote / Change vote button is type=\"submit\", so it fires \"submit\".\npollForm.addEventListener(\"submit\", (event) => {\n  event.preventDefault(); // stop the page from reloading\n  if (state.selected === null || state.selected === state.myVote) return;\n\n  if (state.myVote !== null) {\n    findOption(state.myVote).votes -= 1; // take back the old vote first\n  }\n  findOption(state.selected).votes += 1;\n  state.myVote = state.selected;\n  render();\n});\n\nremoveBtn.addEventListener(\"click\", () => {\n  if (state.myVote === null) return;\n  findOption(state.myVote).votes -= 1;\n  state.myVote = null;\n  state.selected = null;\n  render();\n});\n\nsortBtn.addEventListener(\"click\", () => {\n  state.sortByVotes = !state.sortByVotes;\n  render();\n});\n\n// ---------- 7. First draw ----------\n\nrender();\n"};
+    </script>
+    <script>
+      (() => {
+        "use strict";
+        const $ = (s, r = document) => r.querySelector(s);
+        const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+        const esc = (s) =>
+          String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+
+        // =====================================================
+        // Syntax highlighting (small, good enough for these files)
+        // =====================================================
+        function paint(text, re, classes) {
+          let out = "", last = 0, m;
+          re.lastIndex = 0;
+          while ((m = re.exec(text))) {
+            if (m[0] === "") { re.lastIndex++; continue; }
+            out += esc(text.slice(last, m.index));
+            const g = m.findIndex((v, i) => i > 0 && v !== undefined);
+            out += classes[g - 1] ? `<span class="${classes[g - 1]}">${esc(m[0])}</span>` : esc(m[0]);
+            last = m.index + m[0].length;
+          }
+          return out + esc(text.slice(last));
+        }
+        const hl = {
+          js: (t) => paint(t,
+            /(\/\/[^\n]*)|("(?:\\.|[^"\\\n])*"|'(?:\\.|[^'\\\n])*'|`(?:\\.|[^`\\])*`)|\b(const|let|function|return|if|else|for|of|null|true|false|new)\b|\b(\d+)\b|([A-Za-z_$][\w$]*)(?=\s*\()/g,
+            ["t-com", "t-str", "t-kw", "t-num", "t-fn"]),
+          css: (t) => paint(t,
+            /(\/\*[\s\S]*?\*\/)|(^[ \t]*[^\s{}/][^{}\n;]*?(?=\s*\{))|(^[ \t]*[\w-]+(?=:))|("[^"\n]*")|(\b\d+(?:\.\d+)?(?:px|%|s|vw|fr)?\b)/gm,
+            ["t-com", "t-sel", "t-prop", "t-str", "t-num"]),
+          html: (t) => paint(t,
+            /(<!--[\s\S]*?-->)|(<\/?[\w-]+|\/?>)|("[^"]*")|([\w-]+)(?==)/g,
+            ["t-com", "t-tag", "t-str", "t-attr"]),
+        };
+
+        // =====================================================
+        // Read pieces of the source files
+        // =====================================================
+        const lineOf = (src, index) => src.slice(0, index).split("\n").length;
+
+        // Pull one statement or block out of script.js, starting at `start`.
+        // Includes the comment lines directly above it.
+        function jsBlock(start) {
+          const src = SOURCES["script.js"];
+          let i = src.indexOf(start);
+          if (i < 0) return null;
+          let depth = 0, j = i, opened = false;
+          while (j < src.length) {
+            const c = src[j];
+            if (c === "/" && src[j + 1] === "/") { j = src.indexOf("\n", j); if (j < 0) j = src.length; continue; }
+            if (c === '"' || c === "'" || c === "`") {
+              j++;
+              while (j < src.length && src[j] !== c) { if (src[j] === "\\") j++; j++; }
+              j++; continue;
+            }
+            if ("([{".includes(c)) { depth++; opened = true; }
+            else if (")]}".includes(c)) {
+              depth--;
+              if (depth === 0 && c === "}") {
+                j++;
+                if (src[j] === ";") j++;
+                else if (src[j] === ")") { continue; }
+                break;
+              }
+            } else if (c === ";" && depth === 0) { j++; break; }
+            j++;
+          }
+          // walk back over comment lines right above
+          let k = src.lastIndexOf("\n", i - 1) + 1; // start of the line
+          const lines = src.slice(0, k).split("\n");
+          lines.pop();
+          let back = 0;
+          while (lines.length && /^\s*\/\//.test(lines[lines.length - 1])) { back += lines.pop().length + 1; }
+          const from = k - back;
+          // indentation fix: start from line start
+          return { code: dedent(src.slice(from, j)), line: lineOf(src, from) };
+        }
+        function dedent(s) {
+          const lines = s.replace(/\s+$/, "").split("\n");
+          const ind = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^ */)[0].length));
+          return lines.map((l) => l.slice(ind)).join("\n");
+        }
+
+        // Pull one element out of index.html, by a piece of its opening tag.
+        function htmlBlock(needle) {
+          const src = SOURCES["index.html"];
+          const at = src.indexOf(needle);
+          if (at < 0) return null;
+          const open = src.lastIndexOf("<", at);
+          const tag = src.slice(open + 1).match(/^[\w-]+/)[0];
+          const voids = ["input", "meta", "link", "br", "img"];
+          let end;
+          if (voids.includes(tag)) end = src.indexOf(">", at) + 1;
+          else {
+            const re = new RegExp(`<(/?)${tag}\\b[^>]*>`, "g");
+            re.lastIndex = open;
+            let depth = 0, m;
+            while ((m = re.exec(src))) {
+              depth += m[1] ? -1 : 1;
+              if (depth === 0) { end = m.index + m[0].length; break; }
+            }
+          }
+          const lineStart = src.lastIndexOf("\n", open) + 1;
+          return { code: dedent(src.slice(lineStart, end)), line: lineOf(src, open) };
+        }
+
+        // A tiny CSS parser: list of rules with their comment and @media.
+        const CSS_RULES = (() => {
+          const src = SOURCES["style.css"];
+          const rules = [];
+          let i = 0, comment = null, media = null, mediaEnd = -1, depthMedia = 0;
+          function skipWs() { while (i < src.length && /\s/.test(src[i])) i++; }
+          while (i < src.length) {
+            skipWs();
+            if (i >= src.length) break;
+            if (src.startsWith("/*", i)) {
+              const e = src.indexOf("*/", i) + 2;
+              const text = src.slice(i, e);
+              comment = /^\/\*\s*-{3,}/.test(text) ? null : text;
+              i = e; continue;
+            }
+            if (src[i] === "}") { media = null; i++; continue; }
+            const brace = src.indexOf("{", i);
+            const prelude = src.slice(i, brace).trim();
+            if (prelude.startsWith("@media")) {
+              media = prelude.replace(/^@media\s*/, "");
+              i = brace + 1; comment = null; continue;
+            }
+            const close = src.indexOf("}", brace);
+            const start = src.lastIndexOf("\n", i) + 1;
+            rules.push({
+              selector: prelude,
+              media,
+              comment,
+              line: lineOf(src, i),
+              code: dedent(src.slice(start, close + 1)),
+            });
+            comment = null;
+            i = close + 1;
+          }
+          return rules;
+        })();
+
+        // =====================================================
+        // The component catalog: names and explanations
+        // order matters: more specific first
+        // =====================================================
+        const C = [
+          {
+            id: "radio", name: "Topic radio button", sel: '.option input[type="radio"]', kind: "rendered",
+            role: "The actual form control. Picking it only changes state.selected.",
+            what: "Every row has one radio, and all four share name=\"topic\", so the browser allows only one to be checked. Its value is the option id, for example \"graphs\".",
+            why: [
+              "The value is the <b>id</b>, not the row position. After sorting, positions change but ids do not. This is the main trap in the question.",
+              "Radios inside a &lt;label&gt; can be picked by clicking anywhere on the label, and with arrow keys.",
+              "<code>accent-color</code> in CSS recolors the native radio without rebuilding it.",
+            ],
+            js: [["const radio = document.createElement", "Created in createOptionRow()"], ["radio.value = option.id", "The value is the id"], ["radio.checked =", "Checked comes from state, not from the old DOM"], ["optionList.addEventListener", "What happens when you pick it"]],
+            tryThis: "Use mode: turn on sort, then pick Trees. The event log shows state.selected becoming \"trees\", even though Trees moved to the top.",
+          },
+          {
+            id: "name", name: "Option name", sel: ".option-name", kind: "rendered",
+            role: "Shows the label of the topic, like Arrays.",
+            what: "A span filled with textContent, never innerHTML.",
+            why: ["textContent always shows text as text. If a label were <code>&lt;b&gt;hi&lt;/b&gt;</code>, it would appear literally instead of becoming bold. That matters once users can type labels (the optional extension)."],
+            js: [["function makeSpan", "Every small part of a row is made with this helper"]],
+          },
+          {
+            id: "badge", name: "Badge", sel: ".badge", kind: "rendered",
+            role: "Text tags: Leading, Tied for first, or Your vote.",
+            what: "Leading and Tied for first use the solid style (badge-solid). Your vote uses the outline style. A row can have both.",
+            why: [
+              "The spec asks for text, not only color, so screen readers and color-blind users get the same information.",
+              "Leading vs Tied is decided by counting how many options have the top vote count. Nothing about leaders is stored.",
+            ],
+            js: [["const topVotes", "Highest vote count, calculated in render()"], ["const leaderCount", "How many options share it"], ["if (topVotes > 0 && option.votes === topVotes)", "Which badge text to show"], ["if (option.id === state.myVote)", "The Your vote badge"]],
+            tryThis: "Use mode: vote for Arrays. Both Arrays and Trees switch to Tied for first.",
+          },
+          {
+            id: "badges", name: "Badge holder", sel: ".badges", kind: "rendered",
+            role: "Holds zero, one, or two badges next to the name.",
+            what: "Always created, even when empty, so every row has the same grid shape.",
+            why: ["flex-wrap lets two badges wrap on a narrow phone instead of overflowing."],
+            js: [["const badges = makeSpan", "Created empty, filled by the two if checks below it"]],
+          },
+          {
+            id: "fill", name: "Bar fill", sel: ".bar-fill", kind: "rendered",
+            role: "The bright part of the bar. Its width is the percentage.",
+            what: "An inline style sets width, for example width: 36%. It is the only inline style in the app, because it is real data, not design.",
+            why: ["The transition in CSS animates the width when a vote changes, for free."],
+            js: [["fill.style.width", "Width = the percentage"], ["function getPercent", "Where the percentage comes from"]],
+            tryThis: "Use mode: vote, then change your vote. Watch the bars slide.",
+          },
+          {
+            id: "bar", name: "Bar track", sel: ".bar", kind: "rendered",
+            role: "The dark track behind the fill.",
+            what: "aria-hidden=\"true\" hides it from screen readers, because the percent text already says the same thing.",
+            why: ["overflow: hidden keeps the fill's rounded corners inside the track."],
+            js: [["const bar = makeSpan", "Built in createOptionRow()"]],
+          },
+          {
+            id: "pct", name: "Percentage", sel: ".option-percent", kind: "rendered",
+            role: "Rounded share of all votes, like 36%.",
+            what: "Math.round(votes / total * 100). With 11 votes the four numbers add up to 99%. That is expected, and the question says so.",
+            why: ["getPercent returns 0 when total is 0, so we never divide by zero."],
+            js: [["function getPercent", "The formula"], ["function getTotal", "The total is calculated every time, never stored"]],
+            tryThis: "Use mode: vote for DP. The percentages become 36, 45, 9, 9, which add to 99.",
+          },
+          {
+            id: "count", name: "Vote count", sel: ".option-count", kind: "rendered",
+            role: "Says 1 vote or N votes.",
+            what: "voteText() handles the singular. 0 still says 0 votes.",
+            why: ["The same helper builds the total in the summary line, so the rule lives in one place."],
+            js: [["function voteText", "Singular vs plural"]],
+          },
+          {
+            id: "option", name: "Option row", sel: ".option", kind: "rendered",
+            role: "One whole row. It is a <label>, so clicking anywhere on it picks the radio.",
+            what: "Built by createOptionRow() each time render() runs. It holds the radio, name, badges, bar, percent, and count, placed with CSS grid areas.",
+            why: [
+              "Grid areas let one HTML order work for two layouts: name, bar, and percent in one line on desktop, and bar on its own line on phone.",
+              "The class is-selected is added by JS when this row's id equals state.selected. CSS then draws the cream border.",
+              ":has(input:focus-visible) shows a focus ring on the whole row when you reach the radio with the keyboard.",
+            ],
+            js: [["function createOptionRow", "Builds the row from one option object"], ["if (option.id === state.selected) label.classList", "Adds is-selected"]],
+            tryThis: "Switch to Phone 390px and inspect this row again. Look for the @media rule that now applies.",
+          },
+          {
+            id: "li", name: "List item", sel: ".option-list > li", kind: "rendered",
+            role: "A plain <li> wrapper, so the list is a real list for screen readers.",
+            what: "It has no styling of its own. The label inside does the work.",
+            why: ["Screen readers announce \"list, 4 items\", which helps users know how many choices there are."],
+            js: [["const row = document.createElement", "Created first in createOptionRow()"]],
+          },
+          {
+            id: "list", name: "Option list", sel: "#optionList", kind: "mixed",
+            role: "The empty <ul> in index.html that render() fills with rows.",
+            what: "index.html leaves it empty on purpose. render() clears it with innerHTML = \"\" and appends a fresh row for each option, in sorted or original order.",
+            why: [
+              "Rebuilding everything is simple and impossible to get out of sync with state. The cost is that the focused radio is destroyed, so render() puts focus back.",
+              "One change listener on this list handles every radio, even ones created later. This is event delegation.",
+            ],
+            html: 'id="optionList"',
+            js: [["optionList.innerHTML", "Clear the old rows"], ["for (const option of getVisibleOptions())", "Add one row per option"], ["function getVisibleOptions", "Sorted copy or original order"], ["const listHadFocus", "Keep keyboard focus after rebuilding"], ["optionList.addEventListener", "The delegated change listener"]],
+            tryThis: "Use mode: click a row, then use the arrow keys. Focus stays in the list even though every row is rebuilt.",
+          },
+          {
+            id: "legend", name: "Hidden legend", sel: "legend", kind: "static",
+            role: "Names the group of radios for screen readers. Invisible on screen.",
+            what: "The visually-hidden class keeps it out of sight but still readable by assistive technology.",
+            why: ["display: none would hide it from screen readers too. The clip trick does not."],
+            html: "<legend",
+          },
+          {
+            id: "fieldset", name: "Poll box", sel: "fieldset", kind: "static",
+            role: "The bordered box around the rows. A fieldset groups related form controls.",
+            what: "Browsers give fieldsets default borders and padding, which the CSS replaces.",
+            why: ["Fieldset + legend is the standard way to label a radio group."],
+            html: "<fieldset",
+          },
+          {
+            id: "vote", name: "Vote / Change vote button", sel: "#voteBtn", kind: "mixed",
+            role: "Submits the form. Its text and disabled state come from state.",
+            what: "type=\"submit\" means clicking it fires the form's submit event, which the JS handles. It starts disabled in the HTML so nothing can be submitted before JS runs.",
+            why: [
+              "Disabled when nothing is selected, or when the selection is already your vote. Both checks are one line in render().",
+              "The submit handler moves your vote: minus one from the old option, plus one to the new one. The total stays the same.",
+            ],
+            html: 'id="voteBtn"',
+            js: [["voteBtn.textContent", "Vote or Change vote"], ["voteBtn.disabled", "When it is disabled"], ["pollForm.addEventListener", "What happens on click"]],
+            tryThis: "Use mode: vote for DP, then pick Graphs and press Change vote. The log shows dp going down and graphs going up.",
+          },
+          {
+            id: "remove", name: "Remove my vote button", sel: "#removeBtn", kind: "mixed",
+            role: "Takes your vote back and clears the selection.",
+            what: "type=\"button\" so it does not submit the form. Disabled when you have not voted.",
+            why: ["Because the starting votes are never changed by Remove, the page returns exactly to the load state."],
+            html: 'id="removeBtn"',
+            js: [["removeBtn.disabled", "When it is disabled"], ["removeBtn.addEventListener", "What it does"]],
+          },
+          {
+            id: "actions", name: "Button row", sel: ".actions", kind: "static",
+            role: "Lays out the two buttons in a row with a gap.",
+            what: "flex-wrap lets the buttons stack on very narrow screens.",
+            why: [],
+            html: 'class="actions"',
+          },
+          {
+            id: "form", name: "Poll form", sel: "#pollForm", kind: "static",
+            role: "A real <form>, so Enter submits and the browser knows these controls belong together.",
+            what: "The submit handler calls event.preventDefault(), otherwise the browser would reload the page.",
+            why: ["Using a form gives keyboard submit for free. A plain div with a click listener would not."],
+            html: 'id="pollForm"',
+            js: [["pollForm.addEventListener", "The submit handler"]],
+          },
+          {
+            id: "sort", name: "Sort toggle", sel: "#sortBtn", kind: "mixed",
+            role: "Turns sorting by votes on and off.",
+            what: "It flips state.sortByVotes. aria-pressed tells screen readers it is a toggle, and CSS styles the pressed state from the same attribute.",
+            why: [
+              "Sorting never changes state.options. render() sorts a copy, so turning it off restores the original order without saving it anywhere.",
+              "Array.prototype.sort is stable, so ties keep the original order, as the spec asks.",
+            ],
+            html: 'id="sortBtn"',
+            js: [["sortBtn.addEventListener", "Flip the flag, render"], ["function getVisibleOptions", "The sorted copy"], ['sortBtn.setAttribute("aria-pressed"', "Keep aria-pressed in sync"]],
+            tryThis: "Inspect this button, then turn sort on in Use mode and inspect again. A new CSS rule starts to apply.",
+          },
+          {
+            id: "summary", name: "Summary line", sel: "#summary", kind: "mixed",
+            role: "Total votes and whether you voted.",
+            what: "Empty in index.html. render() writes the text every time.",
+            why: ["aria-live=\"polite\" makes screen readers announce the new total after a vote."],
+            html: 'id="summary"',
+            js: [["summary.textContent", "Built from the total and your vote"], ["function getTotal", "The total"]],
+          },
+          {
+            id: "summaryRow", name: "Summary row", sel: ".summary-row", kind: "static",
+            role: "Puts the summary text and the sort toggle on one line.",
+            what: "justify-content: space-between pushes them to opposite ends. flex-wrap stacks them on phone.",
+            why: [],
+            html: 'class="summary-row"',
+          },
+          {
+            id: "h1", name: "Page heading", sel: "h1", kind: "static",
+            role: "The one main heading of the page.",
+            what: "clamp() picks a font size between 28px and 34px depending on screen width.",
+            why: ["Exactly one h1 per page helps screen readers and search engines."],
+            html: "<h1",
+          },
+          {
+            id: "eyebrow", name: "Eyebrow text", sel: ".eyebrow", kind: "static",
+            role: "Small uppercase line above the heading.",
+            what: "The HTML is normal case. text-transform: uppercase in CSS makes it capitals.",
+            why: ["Keeping the HTML in normal case means screen readers do not spell it letter by letter."],
+            html: 'class="eyebrow"',
+          },
+          {
+            id: "helper", name: "Helper text", sel: "#helper", kind: "mixed",
+            role: "Tells you what to do next.",
+            what: "getHelperText() picks one of four messages from state.",
+            why: ["Disabled buttons alone do not explain why they are disabled. This line does."],
+            html: 'id="helper"',
+            js: [["function getHelperText", "The four messages"]],
+          },
+          {
+            id: "page", name: "Page container", sel: "main.page", kind: "static",
+            role: "Centers the content and limits its width to 800px.",
+            what: "max-width plus margin: 0 auto is the classic centering pattern.",
+            why: [],
+            html: '<main class="page"',
+          },
+          {
+            id: "logo", name: "Logo square", sel: ".logo", kind: "static",
+            role: "The P square in the top bar.",
+            what: "display: grid with place-items: center centers the letter both ways in one line.",
+            why: ["aria-hidden hides it from screen readers, since the brand text next to it already says Topic poll."],
+            html: 'class="logo"',
+          },
+          {
+            id: "brand", name: "Brand text", sel: ".brand", kind: "static",
+            role: "The app name in the top bar.", what: "Plain text.", why: [], html: 'class="brand"',
+          },
+          {
+            id: "topbar", name: "Top bar", sel: ".topbar", kind: "static",
+            role: "The header strip with the logo and name.",
+            what: "A flex row, vertically centered, with a bottom border.",
+            why: [], html: 'class="topbar"',
+          },
+          {
+            id: "body", name: "Page body", sel: "body", kind: "static",
+            role: "Everything. Sets the background, text color, and font that all children inherit.",
+            what: "color and font-family are inherited, so no other rule has to repeat them.",
+            why: [], html: "<body",
+            js: [["const STARTING_OPTIONS", "The data"], ["const state = {", "The state"], ["function render()", "The render function"]],
+          },
+        ];
+        const KIND = {
+          static: ["static", "Written in index.html"],
+          mixed: ["mixed", "In index.html, updated by JS"],
+          rendered: ["rendered", "Built by JS"],
+        };
+
+        // =====================================================
+        // The live app inside the iframe
+        // =====================================================
+        const iframe = $("#app");
+        const area = $("#frameArea");
+        let doc = null, win = null;
+        let mode = "use";
+        let selected = null; // { el, comp }
+        let selKey = null;
+        let renderCount = 0;
+        let lastState = null;
+        let pending = null;
+        let tab = "overview";
+
+        function buildSrcdoc() {
+          return SOURCES["index.html"]
+            .replace('<link rel="stylesheet" href="style.css" />', () => "<style>\n" + SOURCES["style.css"] + "\n</style>")
+            .replace('<script src="script.js"></' + "script>", () => "<script>\n" + SOURCES["script.js"] + "\n</" + "script>");
+        }
+
+        function loadApp() {
+          renderCount = 0;
+          lastState = null;
+          iframe.srcdoc = buildSrcdoc();
+        }
+
+        iframe.addEventListener("load", () => {
+          doc = iframe.contentDocument;
+          win = iframe.contentWindow;
+          if (!doc || !win) return;
+          renderCount = 1; // render() already ran once on load
+          // Wrap render() so we know each time it runs.
+          const original = win.render;
+          win.render = function () {
+            const r = original.apply(this, arguments);
+            renderCount++;
+            afterRender();
+            return r;
+          };
+          hookEvents();
+          new win.ResizeObserver(fitFrame).observe(doc.body);
+          lastState = readState();
+          showState(null);
+          fitFrame();
+          buildTree();
+          if (selKey) reselect();
+          else if (selected) select(null);
+          else drawInspector();
+        });
+
+        function readState() {
+          try { return JSON.parse(JSON.stringify(win.eval("state"))); } catch (_) { return null; }
+        }
+
+        function fitFrame() {
+          if (!doc) return;
+          const h = Math.ceil(doc.body.getBoundingClientRect().height);
+          iframe.style.height = Math.max(480, h) + "px";
+          positionBoxes();
+        }
+
+        function afterRender() {
+          $("#renderCount").textContent = renderCount;
+          buildTree();
+          if (selKey) reselect();
+          fitFrame();
+        }
+
+        // Find the deepest element that has a catalog entry.
+        function componentFor(target) {
+          for (let el = target; el && el.nodeType === 1; el = el.parentElement) {
+            const comp = C.find((c) => el.matches(c.sel));
+            if (comp) return { el, comp };
+          }
+          return null;
+        }
+        function exactComp(el) {
+          return C.find((c) => el.matches(c.sel)) || null;
+        }
+
+        // A key that survives render(): component id, row id, and position.
+        function keyFor(el, comp) {
+          const li = el.closest("li");
+          const radio = li && li.querySelector('input[type="radio"]');
+          const scope = li || doc;
+          const idx = el === li ? -1 : [...scope.querySelectorAll(comp.sel)].indexOf(el);
+          return [comp.id, radio ? radio.value : "", idx].join("|");
+        }
+        function findByKey(key) {
+          const [id, rowId, idxText] = key.split("|");
+          const comp = C.find((c) => c.id === id);
+          if (!comp || !doc) return null;
+          let scope = doc;
+          if (rowId) {
+            const radio = doc.querySelector(`.option input[value="${rowId}"]`);
+            scope = radio && radio.closest("li");
+            if (!scope) return null;
+          }
+          const idx = +idxText;
+          const all = scope.querySelectorAll(comp.sel);
+          const el = idx === -1 ? scope : all[idx] || all[0];
+          return el ? { el, comp } : null;
+        }
+        function reselect() {
+          const found = findByKey(selKey);
+          if (found) { selected = found; drawInspector(); positionBoxes(); }
+        }
+
+        // ---------- events inside the app ----------
+        function hookEvents() {
+          const inspecting = (e) => mode === "inspect" || e.altKey;
+
+          doc.addEventListener("mousemove", (e) => {
+            if (!inspecting(e)) { hideHover(); return; }
+            const found = componentFor(e.target);
+            showBox($("#hlHover"), found);
+          });
+          doc.documentElement.addEventListener("mouseleave", hideHover);
+
+          // Capture phase runs before the app's own listeners.
+          doc.addEventListener("click", (e) => {
+            if (inspecting(e)) {
+              e.preventDefault();
+              e.stopPropagation();
+              const found = componentFor(e.target);
+              if (found) select(found);
+              return;
+            }
+          }, true);
+          ["mousedown", "change", "submit"].forEach((type) =>
+            doc.addEventListener(type, (e) => {
+              if (inspecting(e) && type !== "change") { e.preventDefault(); return; }
+              if (type === "mousedown") return;
+              beginAction(e);
+            }, true));
+          doc.addEventListener("click", (e) => {
+            if (inspecting(e)) return;
+            const b = e.target.closest("button");
+            if (b && b.type === "button") beginAction(e);
+          }, true);
+          doc.addEventListener("keydown", (e) => {
+            if ((e.key === "i" || e.key === "I") && !e.ctrlKey && !e.metaKey) setMode(mode === "use" ? "inspect" : "use");
+          });
+          win.addEventListener("scroll", positionBoxes);
+        }
+
+        function describeTarget(e) {
+          const found = componentFor(e.target);
+          let name = found ? found.comp.name : e.target.tagName.toLowerCase();
+          const row = e.target.closest && e.target.closest(".option");
+          if (row) name += " (" + row.querySelector(".option-name").textContent + ")";
+          if (e.type === "submit") name = "Vote / Change vote button";
+          return name;
+        }
+        const HANDLERS = {
+          change: ["optionList.addEventListener", "optionList change listener"],
+          submit: ["pollForm.addEventListener", "pollForm submit listener"],
+          removeBtn: ["removeBtn.addEventListener", "removeBtn click listener"],
+          sortBtn: ["sortBtn.addEventListener", "sortBtn click listener"],
+        };
+
+        function beginAction(e) {
+          const before = readState();
+          const startRenders = renderCount;
+          let handler = null;
+          if (e.type === "change") handler = HANDLERS.change;
+          else if (e.type === "submit") handler = HANDLERS.submit;
+          else if (e.target.closest("#removeBtn")) handler = HANDLERS.removeBtn;
+          else if (e.target.closest("#sortBtn")) handler = HANDLERS.sortBtn;
+          const label = describeTarget(e);
+          setTimeout(() => {
+            const after = readState();
+            const diffs = diff(before, after);
+            addLog(e.type === "submit" ? "submit" : e.type, label, handler, diffs, renderCount - startRenders);
+            showState(diffs);
+            lastState = after;
+            if (diffs.length || renderCount > startRenders) pulseLoop();
+          }, 0);
+        }
+
+        function flatten(obj, prefix = "", out = {}) {
+          if (obj && typeof obj === "object") {
+            if (Array.isArray(obj) && obj.every((o) => o && o.id)) {
+              obj.forEach((o) => flatten(o, prefix + "options." + o.id + ".", out));
+              return out;
+            }
+            for (const k of Object.keys(obj)) {
+              if (k === "options") flatten(obj[k], prefix, out);
+              else if (obj[k] && typeof obj[k] === "object") flatten(obj[k], prefix + k + ".", out);
+              else out[prefix + k] = obj[k];
+            }
+          }
+          return out;
+        }
+        function diff(a, b) {
+          const fa = flatten(a), fb = flatten(b), out = [];
+          for (const k of Object.keys(fb)) if (fa[k] !== fb[k]) out.push([k, fa[k], fb[k]]);
+          return out;
+        }
+        const show = (v) => (v === null ? "null" : typeof v === "string" ? `"${v}"` : String(v));
+
+        function addLog(type, label, handler, diffs, renders) {
+          const li = document.createElement("li");
+          let html = `<span class="log-tag">${esc(type)}</span><b>${esc(label)}</b>`;
+          if (handler) html += `<br><span class="muted">Handler: </span><button type="button" class="pill" style="padding:1px 9px;font-size:12px" data-goto="${esc(handler[0])}">${esc(handler[1])}</button>`;
+          else html += `<br><span class="none">No handler for this. Nothing in state changed.</span>`;
+          if (diffs.length) html += diffs.map((d) => `<span class="diff">state.${esc(d[0])}: ${esc(show(d[1]))} → ${esc(show(d[2]))}</span>`).join("");
+          else if (handler) html += `<span class="diff none">State did not change (the handler returned early).</span>`;
+          if (renders) html += `<br><span class="muted small">render() ran ${renders === 1 ? "once" : renders + " times"}.</span>`;
+          li.innerHTML = html;
+          const log = $("#log");
+          log.prepend(li);
+          while (log.children.length > 40) log.lastChild.remove();
+        }
+        $("#log").addEventListener("click", (e) => {
+          const b = e.target.closest("[data-goto]");
+          if (b) gotoSource("script.js", b.dataset.goto);
+        });
+        $("#clearLog").addEventListener("click", () => ($("#log").innerHTML = ""));
+
+        function showState(diffs) {
+          const s = readState();
+          if (!s) { $("#stateBox").textContent = "State not available."; return; }
+          const changedPaths = new Set((diffs || []).map((d) => d[0]));
+          const lines = [];
+          lines.push("{");
+          lines.push("  options: [");
+          s.options.forEach((o) => {
+            const hot = changedPaths.has("options." + o.id + ".votes");
+            const txt = `    { id: "${o.id}", label: "${o.label}", votes: ${o.votes} },`;
+            lines.push(hot ? `<span class="chg">${esc(txt)}</span>` : esc(txt));
+          });
+          lines.push("  ],");
+          for (const k of ["myVote", "selected", "sortByVotes"]) {
+            const txt = `  ${k}: ${show(s[k])},`;
+            lines.push(changedPaths.has(k) ? `<span class="chg">${esc(txt)}</span>` : esc(txt));
+          }
+          lines.push("}");
+          $("#stateBox").innerHTML = lines.join("\n");
+          $("#renderCount").textContent = renderCount;
+        }
+
+        let loopTimers = [];
+        function pulseLoop() {
+          loopTimers.forEach(clearTimeout);
+          const steps = $$(".loop-step");
+          steps.forEach((s) => s.classList.remove("on"));
+          steps.forEach((s, i) => {
+            loopTimers.push(setTimeout(() => { steps.forEach((x) => x.classList.remove("on")); s.classList.add("on"); }, i * 320));
+          });
+          loopTimers.push(setTimeout(() => steps.forEach((x) => x.classList.remove("on")), steps.length * 320 + 500));
+        }
+
+        // ---------- highlight boxes ----------
+        function showBox(box, found) {
+          if (!found || !doc) { box.style.display = "none"; return; }
+          const r = found.el.getBoundingClientRect();
+          const ox = iframe.offsetLeft, oy = iframe.offsetTop;
+          box.style.display = "block";
+          box.style.left = ox + r.left - 3 + "px";
+          box.style.top = oy + r.top - 3 + "px";
+          box.style.width = r.width + 6 + "px";
+          box.style.height = r.height + 6 + "px";
+          const tag = $(".hl-tag", box);
+          tag.textContent = found.comp.name;
+          tag.classList.toggle("below", r.top < 28);
+        }
+        function hideHover() { $("#hlHover").style.display = "none"; }
+        function positionBoxes() {
+          if (selected && selected.el.isConnected) showBox($("#hlSel"), selected);
+          else $("#hlSel").style.display = "none";
+        }
+
+        // ---------- mode and view ----------
+        function setMode(m) {
+          mode = m;
+          $$(".seg.mode button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.mode === m)));
+          area.classList.toggle("inspecting", m === "inspect");
+          const hint = $("#modeHint");
+          hint.classList.toggle("inspecting", m === "inspect");
+          hint.textContent = m === "inspect"
+            ? "Inspect mode: hover to see names, click to open a part in the inspector. The app does not react to clicks."
+            : "Use mode: the poll works normally. Watch the state and the event log. Hold Alt and click to inspect.";
+          if (m === "use") hideHover();
+        }
+        $$(".seg.mode button").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+        $$("[data-view]").forEach((b) =>
+          b.addEventListener("click", () => {
+            $$("[data-view]").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+            area.classList.toggle("phone", b.dataset.view === "phone");
+            setTimeout(() => { fitFrame(); if (selected) drawInspector(); }, 60);
+          }));
+        $("#resetApp").addEventListener("click", () => {
+          loadApp();
+          addLogNote("App reset to the starting data.");
+        });
+        function addLogNote(text) {
+          const li = document.createElement("li");
+          li.innerHTML = `<span class="log-tag" style="background:var(--peach)">reset</span>${esc(text)}`;
+          $("#log").prepend(li);
+        }
+        document.addEventListener("keydown", (e) => {
+          if (e.target.closest("input, textarea")) return;
+          if ((e.key === "i" || e.key === "I") && !e.ctrlKey && !e.metaKey && !e.altKey) setMode(mode === "use" ? "inspect" : "use");
+          if (e.key === "Escape" && selected) select(null);
+        });
+        window.addEventListener("resize", () => { fitFrame(); });
+
+        // =====================================================
+        // Inspector
+        // =====================================================
+        function select(found) {
+          selected = found;
+          selKey = found ? keyFor(found.el, found.comp) : null;
+          drawInspector();
+          positionBoxes();
+          markTree();
+        }
+
+        function rowName(el) {
+          const row = el.closest && el.closest(".option");
+          return row ? row.querySelector(".option-name").textContent : "";
+        }
+
+        function drawInspector() {
+          const body = $("#inspBody");
+          if (!selected || !selected.el.isConnected) {
+            body.innerHTML = `
+              <div class="insp-empty">
+                <h2 style="margin:0 0 8px;color:var(--text);font-size:20px">Inspector</h2>
+                <p>Pick any part of the app to see how it is built.</p>
+                <ol>
+                  <li>Switch to <b>Inspect</b> (or press <kbd>I</kbd>).</li>
+                  <li>Hover the app. Each part shows its name.</li>
+                  <li>Click a part. Its name, HTML, CSS, and JS appear here.</li>
+                  <li>Or click any name in <b>All components</b> below.</li>
+                </ol>
+                <p class="note try">Good first pick: a <b>Topic radio button</b>. It explains the trap in this question.</p>
+              </div>`;
+            return;
+          }
+          const { el, comp } = selected;
+          const k = KIND[comp.kind];
+          const rn = rowName(el);
+          const jsList = (comp.js || []).map(([find, title]) => ({ find, title, block: jsBlock(find) })).filter((x) => x.block);
+          const css = cssFor(el);
+          const nowCount = css.filter((r) => r.now).length;
+
+          // breadcrumbs: catalog ancestors
+          const chain = [];
+          for (let p = el; p && p.nodeType === 1; p = p.parentElement) {
+            const c = exactComp(p);
+            if (c) chain.unshift({ el: p, comp: c });
+          }
+          const crumbs = chain.map((x, i) =>
+            `<button type="button" data-crumb="${i}" ${x.el === el ? 'aria-current="true"' : ""}>${esc(x.comp.name)}</button>`).join('<span class="muted">›</span>');
+
+          body.innerHTML = `
+            <h2 class="insp-name">${esc(comp.name)}${rn ? ` <span class="muted" style="font-size:15px;font-weight:500">in ${esc(rn)}</span>` : ""}
+              <span class="badge ${k[0]}">${k[1]}</span></h2>
+            <p class="tagline">${esc(openTag(el))}</p>
+            <div class="crumbs" aria-label="Where it sits">${crumbs}</div>
+            <div class="tabs" role="tablist" aria-label="Details">
+              ${["overview", "html", "css", "js"].map((t) => `<button type="button" role="tab" data-tab="${t}" aria-selected="${t === tab}">${{ overview: "Overview", html: "HTML", css: "CSS", js: "JavaScript" }[t]}${t === "css" ? `<span class="count">${nowCount}</span>` : t === "js" ? `<span class="count">${jsList.length}</span>` : ""}</button>`).join("")}
+            </div>
+            <div class="panel" id="panel"></div>`;
+
+          $$(".crumbs button", body).forEach((b) => b.addEventListener("click", () => select(chain[+b.dataset.crumb])));
+          $$(".tabs button", body).forEach((b) => b.addEventListener("click", () => { tab = b.dataset.tab; drawInspector(); }));
+
+          const panel = $("#panel", body);
+          if (tab === "overview") panel.innerHTML = overviewHtml(comp, el);
+          if (tab === "html") panel.innerHTML = htmlHtml(comp, el);
+          if (tab === "css") panel.innerHTML = cssHtml(comp, el, css);
+          if (tab === "js") panel.innerHTML = jsHtml(comp, jsList);
+          $$("[data-goto]", panel).forEach((b) => b.addEventListener("click", () => gotoSource(b.dataset.file || "script.js", b.dataset.goto, +b.dataset.line || 0)));
+          $$("[data-tabgo]", panel).forEach((b) => b.addEventListener("click", () => { tab = b.dataset.tabgo; drawInspector(); }));
+        }
+
+        function openTag(el) {
+          let s = "<" + el.tagName.toLowerCase();
+          for (const a of el.attributes) s += a.value === "" ? ` ${a.name}` : ` ${a.name}="${a.value}"`;
+          if (el.matches('input[type="radio"]') && el.checked) s += "  (checked)";
+          return s + ">";
+        }
+
+        function overviewHtml(comp, el) {
+          let h = `<p style="color:var(--text);font-size:15.5px">${esc(comp.role)}</p>`;
+          h += `<p>${esc(comp.what)}</p>`;
+          if (comp.why && comp.why.length) h += `<h3>Why it is built this way</h3><ul>${comp.why.map((w) => `<li>${w}</li>`).join("")}</ul>`;
+          // live facts
+          const facts = [];
+          if (el.matches("button")) facts.push(["disabled right now", String(el.disabled)]);
+          if (el.matches('input[type="radio"]')) facts.push(["checked right now", String(el.checked)], ["value", el.value]);
+          if (el.textContent.trim() && el.children.length === 0) facts.push(["text right now", el.textContent.trim()]);
+          const r = el.getBoundingClientRect();
+          facts.push(["size", Math.round(r.width) + " × " + Math.round(r.height) + " px"]);
+          h += `<h3>Right now</h3><dl class="props">${facts.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join("")}</dl>`;
+          if (comp.tryThis) h += `<p class="note try"><b>Try this.</b> ${esc(comp.tryThis)}</p>`;
+          h += `<p class="small muted">See the <button type="button" class="pill" data-tabgo="css" style="padding:1px 9px;font-size:12px">CSS</button> and <button type="button" class="pill" data-tabgo="js" style="padding:1px 9px;font-size:12px">JavaScript</button> tabs for the code.</p>`;
+          return h;
+        }
+
+        // pretty-print live DOM
+        function pretty(node, depth = 0, max = 3) {
+          const pad = "  ".repeat(depth);
+          if (node.nodeType === 3) { const t = node.textContent.trim(); return t ? pad + t + "\n" : ""; }
+          if (node.nodeType !== 1) return "";
+          const open = openTag(node).replace("  (checked)", "");
+          const tag = node.tagName.toLowerCase();
+          if (["input", "br", "img"].includes(tag)) return pad + open + "\n";
+          const kids = [...node.childNodes].filter((n) => n.nodeType === 1 || (n.nodeType === 3 && n.textContent.trim()));
+          if (!kids.length) return pad + open + `</${tag}>\n`;
+          if (kids.length === 1 && kids[0].nodeType === 3 && kids[0].textContent.trim().length < 50)
+            return pad + open + kids[0].textContent.trim() + `</${tag}>\n`;
+          if (depth >= max) return pad + open + "…</" + tag + ">\n";
+          return pad + open + "\n" + kids.map((k) => pretty(k, depth + 1, max)).join("") + pad + `</${tag}>\n`;
+        }
+
+        function htmlHtml(comp, el) {
+          let h = "";
+          const live = pretty(el, 0, el.matches("body, main, form") ? 2 : 4).trim();
+          if (comp.kind === "rendered") {
+            h += `<p class="note">This HTML is <b>not in index.html</b>. <code>createOptionRow()</code> in script.js builds it every time <code>render()</code> runs. Reading the live page is the only way to see it.</p>`;
+            const b = jsBlock("function createOptionRow");
+            if (b) h += `<div class="snip-head"><b>The function that builds it</b><button type="button" data-goto="function createOptionRow">script.js line ${b.line}</button></div>`;
+          } else {
+            const src = comp.html ? htmlBlock(comp.html) : null;
+            if (src) {
+              h += `<div class="snip-head"><b>As written in index.html</b><button type="button" data-file="index.html" data-goto="${esc(comp.html)}">index.html line ${src.line}</button></div>`;
+              h += `<pre class="code">${hl.html(src.code.length > 2400 ? src.code.slice(0, 2400) + "\n…" : src.code)}</pre>`;
+            }
+            if (comp.kind === "mixed") h += `<p class="note">JavaScript changes this element after the page loads, so the live version below can differ from the file. Compare them.</p>`;
+          }
+          h += `<h3>Live HTML right now</h3><pre class="code">${hl.html(live)}</pre>`;
+          return h;
+        }
+
+        // ---------- CSS matching ----------
+        function cssFor(el) {
+          const out = [];
+          for (const rule of CSS_RULES) {
+            const parts = rule.selector.split(",").map((s) => s.trim());
+            let now = false, cond = null;
+            for (const p of parts) {
+              try {
+                if (el.matches(p)) { now = true; break; }
+              } catch (_) {}
+              const conds = [];
+              let stripped = p
+                .replace(/:not\([^)]*\)/g, "")
+                .replace(/:has\(input:focus-visible\)/g, () => (conds.push("a radio inside has keyboard focus"), ""))
+                .replace(/:hover/g, () => (conds.push("the mouse is over it"), ""))
+                .replace(/:focus-visible/g, () => (conds.push("it has keyboard focus"), ""))
+                .replace(/:disabled/g, () => (conds.push("it is disabled"), ""))
+                .replace(/\[aria-pressed="true"\]/g, () => (conds.push("sorting is on (aria-pressed=\"true\")"), ""))
+                .replace(/\.is-selected/g, () => (conds.push("the row is selected (.is-selected)"), ""));
+              if (conds.length && stripped) {
+                try { if (el.matches(stripped)) { cond = conds; break; } } catch (_) {}
+              }
+            }
+            if (!now && !cond) continue;
+            let mediaOn = true;
+            if (rule.media) mediaOn = win.matchMedia(rule.media).matches;
+            const active = now && mediaOn;
+            const whenParts = [];
+            if (cond) whenParts.push(...cond);
+            if (rule.media && !mediaOn) whenParts.push("the screen is " + rule.media.replace(/[()]/g, "").replace("max-width:", "at most"));
+            out.push({ rule, now: active, when: whenParts, global: rule.selector === "*" });
+          }
+          return out;
+        }
+
+        const COLOR_PROPS = ["color", "background-color", "border-top-color"];
+        function cssHtml(comp, el, list) {
+          let h = "";
+          const now = list.filter((r) => r.now);
+          const later = list.filter((r) => !r.now);
+          h += `<p>${now.length} rule${now.length === 1 ? "" : "s"} from style.css style this element right now${later.length ? `, and ${later.length} more would apply in another state` : ""}.</p>`;
+          const ruleHtml = (r) => {
+            const where = `<button type="button" class="pill" style="padding:1px 9px;font-size:11.5px;margin-left:auto" data-file="style.css" data-line="${r.rule.line}" data-goto="">style.css line ${r.rule.line}</button>`;
+            const media = r.rule.media ? `<span class="badge mixed">@media ${esc(r.rule.media)}</span>` : "";
+            const state = r.now ? `<span class="badge rendered">applies now</span>` : `<span class="badge">only when</span><span class="when">${esc(r.when.join(" and "))}</span>`;
+            const globalNote = r.global ? `<span class="when">matches every element</span>` : "";
+            const comment = r.rule.comment ? `<div class="rule-why">${esc(r.rule.comment.replace(/^\/\*\s*|\s*\*\/$/g, "").replace(/\s*\n\s*/g, " "))}</div>` : "";
+            return `<div class="rule ${r.now ? "" : "off"}"><div class="rule-head">${state}${media}${globalNote}${where}</div><pre class="code">${hl.css(r.rule.code)}</pre>${comment}</div>`;
+          };
+          h += now.map(ruleHtml).join("");
+          if (later.length) h += `<h3>Rules waiting for another state</h3>` + later.map(ruleHtml).join("");
+          // computed values
+          const cs = win.getComputedStyle(el);
+          const props = ["display", "color", "background-color", "font-size", "font-weight", "padding", "margin", "border-radius", "grid-area", "width", "height"];
+          const rows = props.map((p) => {
+            let v = cs.getPropertyValue(p);
+            if (p === "grid-area" && /^auto/.test(v)) return null;
+            if ((p === "padding" || p === "margin") && /^0px$/.test(v)) return null;
+            if (p === "border-radius" && v === "0px") return null;
+            if (p === "background-color" && v === "rgba(0, 0, 0, 0)") v = "transparent";
+            const sw = COLOR_PROPS.includes(p) && v !== "transparent" ? `<i class="swatch" style="background:${esc(v)}"></i>` : "";
+            return `<dt>${p}</dt><dd>${sw}${esc(v)}</dd>`;
+          }).filter(Boolean).join("");
+          h += `<h3>Final values the browser used</h3><p class="small muted">After every rule, inheritance, and the browser's defaults are combined. color and font come from <b>body</b> unless a rule above sets them.</p><dl class="props">${rows}</dl>`;
+          return h;
+        }
+
+        function jsHtml(comp, list) {
+          if (!list.length) {
+            return `<p class="note">No JavaScript touches this element. It is plain HTML styled by CSS, and it never changes after the page loads.</p>`;
+          }
+          let h = "";
+          if (comp.kind === "rendered") h += `<p>Built by JS, so JS decides everything about it: when it exists, its text, and its classes.</p>`;
+          if (comp.kind === "mixed") h += `<p>Written in index.html, but JS keeps it in sync with <code>state</code> on every render.</p>`;
+          for (const x of list) {
+            h += `<div class="snip-head"><b>${esc(x.title)}</b><button type="button" data-goto="${esc(x.find)}">script.js line ${x.block.line}</button></div>`;
+            h += `<pre class="code">${hl.js(x.block.code)}</pre>`;
+          }
+          return h;
+        }
+
+        // =====================================================
+        // Component tree
+        // =====================================================
+        function buildTree() {
+          if (!doc) return;
+          const items = [];
+          (function walk(node, depth) {
+            for (const child of node.children) {
+              const comp = exactComp(child);
+              if (comp) {
+                items.push({ el: child, comp, depth });
+                walk(child, depth + 1);
+              } else walk(child, depth);
+            }
+          })(doc.body, 0);
+          const tree = $("#tree");
+          tree.innerHTML = "";
+          items.forEach((it) => {
+            const li = document.createElement("li");
+            const b = document.createElement("button");
+            b.type = "button";
+            b.style.paddingLeft = 10 + it.depth * 16 + "px";
+            const extra = it.comp.id === "li" || it.comp.id === "option" ? rowName(it.el.querySelector(".option") || it.el)
+              : it.comp.id === "badge" || it.comp.id === "pct" || it.comp.id === "count" ? it.el.textContent : "";
+            b.innerHTML = `<i class="dot ${it.comp.kind}"></i><span>${esc(it.comp.name)}</span>${extra ? `<span class="extra">${esc(extra)}</span>` : ""}`;
+            b._target = it;
+            b.addEventListener("click", () => select({ el: it.el, comp: it.comp }));
+            b.addEventListener("mouseenter", () => showBox($("#hlHover"), it));
+            b.addEventListener("mouseleave", hideHover);
+            li.append(b);
+            tree.append(li);
+          });
+          markTree();
+        }
+        function markTree() {
+          $$("#tree button").forEach((b) => {
+            const on = selected && b._target.el === selected.el;
+            b.setAttribute("aria-current", String(!!on));
+          });
+        }
+
+        // =====================================================
+        // Source viewer
+        // =====================================================
+        let currentFile = "script.js";
+        function showFile(name) {
+          currentFile = name;
+          $$("#srcTabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.file === name)));
+          const src = SOURCES[name];
+          const lang = name.endsWith(".js") ? "js" : name.endsWith(".css") ? "css" : "html";
+          $("#srcCode").innerHTML = hl[lang](src);
+          $("#srcGutter").textContent = src.split("\n").map((_, i) => i + 1).join("\n");
+          $$(".flash", $("#srcWrap")).forEach((f) => f.remove());
+        }
+        $$("#srcTabs button").forEach((b) => b.addEventListener("click", () => showFile(b.dataset.file)));
+
+        function gotoSource(file, find, line) {
+          let from = line, to = line;
+          if (find) {
+            if (file === "script.js") {
+              const b = jsBlock(find);
+              if (b) { from = b.line; to = b.line + b.code.split("\n").length - 1; }
+            } else if (file === "index.html") {
+              const b = htmlBlock(find);
+              if (b) { from = b.line; to = b.line + b.code.split("\n").length - 1; }
+            }
+          } else if (file === "style.css") {
+            const r = CSS_RULES.find((x) => x.line === line);
+            if (r) { from = r.line; to = r.line + r.code.split("\n").length - 1; }
+          }
+          showFile(file);
+          const wrap = $("#srcWrap");
+          const LH = 20, PAD = 12;
+          const f = document.createElement("div");
+          f.className = "flash";
+          f.style.top = PAD + (from - 1) * LH + "px";
+          f.style.height = (to - from + 1) * LH + "px";
+          wrap.append(f);
+          $("#sources").scrollIntoView({ behavior: "smooth", block: "start" });
+          setTimeout(() => wrap.scrollTo({ top: Math.max(0, PAD + (from - 1) * LH - 60), behavior: "smooth" }), 250);
+        }
+
+        // =====================================================
+        // Start
+        // =====================================================
+        setMode("use");
+        showFile("script.js");
+        drawInspector();
+        loadApp();
+      })();
+    </script>
+  </body>
+</html>

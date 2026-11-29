@@ -1,0 +1,272 @@
+/* ---------- Base ---------- */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #0a0a0a;
+  color: #fffaf0;
+  font-family: Inter, "Segoe UI", system-ui, sans-serif;
+}
+
+/* Hidden on screen but still read by screen readers. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Top bar ---------- */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 72px;
+  padding: 0 24px;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: #0a0a0a;
+  font-weight: 600;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ---------- Page and heading ---------- */
+
+.page {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 40px 20px 48px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: #9a9a9a;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(28px, 5vw, 34px);
+  line-height: 1.2;
+}
+
+.summary-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0 20px;
+}
+
+.summary {
+  margin: 0;
+  color: #9a9a9a;
+  font-size: 14px;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  padding: 11px 22px;
+  border: 1px solid #3a3a3a;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #fffaf0;
+  color: #0a0a0a;
+  border-color: #fffaf0;
+}
+
+.btn-outline {
+  background: transparent;
+  color: #fffaf0;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: #fffaf0;
+}
+
+.btn:disabled {
+  background: #1f1f1f;
+  border-color: #1f1f1f;
+  color: #6a6a6a;
+  cursor: not-allowed;
+}
+
+/* aria-pressed="true" means the sort toggle is on. */
+.btn[aria-pressed="true"] {
+  background: #1a1a1a;
+  border-color: #fffaf0;
+}
+
+.btn:focus-visible {
+  outline: 2px solid #fffaf0;
+  outline-offset: 3px;
+}
+
+/* ---------- The poll box and rows ---------- */
+
+.poll-box {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid #3a3a3a;
+  border-radius: 12px;
+}
+
+.option-list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Each row is one big <label>, so clicking anywhere on it picks the radio.
+   Grid areas place the parts: name and count on the left, bar in the
+   middle, percent on the right. */
+.option {
+  display: grid;
+  grid-template-columns: 24px auto 1fr minmax(0, 380px) 56px;
+  grid-template-areas:
+    "radio name  badges bar pct"
+    ".     count count  bar pct";
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 4px;
+  padding: 14px 20px;
+  border: 1px solid #3a3a3a;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.option:hover {
+  border-color: #6a6a6a;
+}
+
+.option.is-selected {
+  background: #1a1a1a;
+  border-color: #fffaf0;
+}
+
+/* :has() styles the row when the radio inside it has keyboard focus. */
+.option:has(input:focus-visible) {
+  outline: 2px solid #fffaf0;
+  outline-offset: 3px;
+}
+
+.option input {
+  grid-area: radio;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #fffaf0;
+}
+
+.option-name {
+  grid-area: name;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.badges {
+  grid-area: badges;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge {
+  padding: 3px 10px;
+  border: 1px solid #fffaf0;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.badge-solid {
+  background: #fffaf0;
+  color: #0a0a0a;
+}
+
+.option-count {
+  grid-area: count;
+  color: #9a9a9a;
+  font-size: 12px;
+}
+
+.bar {
+  grid-area: bar;
+  height: 8px;
+  border-radius: 4px;
+  background: #1f1f1f;
+  overflow: hidden;
+}
+
+.bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: #fffaf0;
+  transition: width 0.25s ease;
+}
+
+.option-percent {
+  grid-area: pct;
+  text-align: right;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ---------- Actions and helper text ---------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.helper {
+  margin: 24px 0 0;
+  color: #9a9a9a;
+  font-size: 13px;
+}
+
+/* ---------- Phone layout ---------- */
+
+@media (max-width: 600px) {
+  .option {
+    grid-template-columns: 24px auto 1fr auto;
+    grid-template-areas:
+      "radio name  badges pct"
+      "bar   bar   bar    bar"
+      "count count count  count";
+    row-gap: 10px;
+    padding: 14px 16px;
+  }
+}

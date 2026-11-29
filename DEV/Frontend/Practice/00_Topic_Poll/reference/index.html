@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Topic poll</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- Static parts live here. The option rows are NOT written here:
+         script.js builds them from data inside #optionList. -->
+    <header class="topbar">
+      <span class="logo" aria-hidden="true">P</span>
+      <span class="brand">Topic poll</span>
+    </header>
+
+    <main class="page">
+      <p class="eyebrow">One vote each · change it any time</p>
+      <h1>What should we study next?</h1>
+
+      <div class="summary-row">
+        <p id="summary" class="summary" aria-live="polite"></p>
+        <button
+          id="sortBtn"
+          class="btn btn-outline"
+          type="button"
+          aria-pressed="false"
+        >
+          Sort by votes: off
+        </button>
+      </div>
+
+      <!-- A real form, so pressing Enter on a radio also submits the vote. -->
+      <form id="pollForm" class="poll">
+        <fieldset class="poll-box">
+          <legend class="visually-hidden">Topics</legend>
+          <ul id="optionList" class="option-list"></ul>
+        </fieldset>
+
+        <div class="actions">
+          <button id="voteBtn" class="btn btn-primary" type="submit" disabled>
+            Vote
+          </button>
+          <button id="removeBtn" class="btn btn-outline" type="button" disabled>
+            Remove my vote
+          </button>
+        </div>
+      </form>
+
+      <p id="helper" class="helper" aria-live="polite"></p>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
