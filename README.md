@@ -8,7 +8,7 @@ Our focus is **C++ DSA for placements, DBMS/SQL, full-stack development, and Acc
 
 ```text
 DineshXEswar/
-├── DSA/                         # Numbered topics, notes, questions, and C++ solutions
+├── DSA/                         # Topic indexes, problem notes, and C++ attempts
 ├── DBMS/                        # Database concepts and SQL Practice/
 ├── DEV/
 │   ├── Frontend/                # Frontend practice and offline handbook
@@ -35,7 +35,7 @@ The tree shows the intended workspaces across both branches. The tracked AI impl
 
 ## Learning areas
 
-- **DSA:** use `DSA/<NN_Topic>/{Notes,Questions,Solutions}`. Solutions are in C++; use the existing `Dinesh_` / `Eswar_` naming pattern for independent attempts. Explain the approach and time/space complexity.
+- **DSA** practice starts in the [DSA index](DSA/README.md). Create a folder named after the problem when you start it, and keep the notes and independent C++ attempts together.
 - **DBMS:** practice SQL under `DBMS/SQL Practice/` and connect database concepts to real schema design.
 - **Frontend:** learn HTML, CSS, JavaScript, the DOM, React, and Next.js through notes and small projects.
 - **Backend:** learn HTTP, Node/Express, databases, authentication, and deployment. `DEV/Backend/Python/` is for assessment coding practice.

@@ -44,13 +44,13 @@ If I get confident in both topics, I can add another topic in the last week. It 
 
 ### Order: trees first, then graphs
 
-Trees train recursion. Graphs are trees with cycles, so the tree habits carry over.
+Trees train recursion. Those traversal habits carry over to graphs, where a visited set helps avoid revisiting nodes.
 
 **Trees (about 6 days):** traversals (pre/in/post/level), height and depth, diameter and path sum, BFS by levels, BST problems, lowest common ancestor, and building or serializing a tree.
 
 **Graphs (about 9 days):** adjacency list and the BFS/DFS templates, connected components, grid problems (islands, flood fill), shortest path on unweighted graphs and multi-source BFS, cycle detection (undirected and directed), topological sort, union-find (DSU), Dijkstra, and bipartite checks.
 
-Everything goes in C++. Notes and solutions use the repo folders `DSA/10_Trees_and_BST/` and `DSA/16_Graphs/` (one `Qn/notes.md` per problem, with my approach, TC/SC and Dinesh's analysis).
+Everything goes in C++. Use the [Trees and BST index](DSA/10_Trees_and_BST/README.md) and the [Graphs index](DSA/16_Graphs/README.md). When I start a problem, I use a folder named after it and add a `notes.md` with my approach, time and space complexity, and Dinesh's feedback. The [DSA guide](DSA/README.md#add-a-problem) has the steps and template.
 
 ### Daily DSA routine (4 problems, about 4 hours)
 

@@ -16,7 +16,7 @@ So content here is written to be **explained out loud to a peer**: simple langua
 ## Layout
 ```
 Eswar_December_Plan.md                       # Eswar's 5-30 Dec 2026 plan (DSA trees/graphs + frontend)
-DSA/<NN_Topic>/{Notes,Questions,Solutions}   # numbered topics; solutions are C++ (Dinesh_*, Eswar_*)
+DSA/<topic>/<problem-name>/                  # shared notes.md and independent C++ attempts (Dinesh_*, Eswar_*)
 DBMS/                                        # SQL practice (e.g. "SQL Practice/L6_.../Dinesh_Answers.sql")
 DEV/Frontend/                                # HTML/CSS/JS/DOM notes + Practice_N / bonus_N mini projects
 DEV/Backend/Python/                          # Python Notes, Syntax, Practice
