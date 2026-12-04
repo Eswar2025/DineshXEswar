@@ -1,8 +1,23 @@
 # DSA practice
 
+- [Practice Log](practice-log.html) opens the timer, C++ editor, and Markdown export. Open the HTML file directly from your local checkout in Chrome or Edge.
 - [Arrays and Hashing](02_Arrays_and_Hashing/) has the first three C++ attempts and their notes.
 - [Trees and BST](10_Trees_and_BST/README.md) starts with traversals, depth, and BST checks.
 - [Graphs](16_Graphs/README.md) starts with graph traversal and builds up to shortest paths.
+
+## Save an attempt with the Practice Log
+
+1. Paste the question URL, confirm the problem name, and choose your topic and author. Use Play to start or resume the stopwatch and Pause to fill in your solve time. You can also enter a time in `HH:MM:SS`.
+2. Write or paste your attempt. Use `Shift+Alt+F` for clang-format, `Ctrl+Space` for C++ completions, and `Ctrl+F` for editor search. Turn on **Format on paste** to apply clang-format after pasting. Press `Esc` then `Tab` to leave the editor with the keyboard.
+3. Preview and download the Markdown. Save it as `notes.md` at the suggested path. If the folder already has notes, use the importer to add your attempt alongside the existing ones.
+
+Run the Python importer from the repo root with the path to your download.
+
+```powershell
+python DSA/save_attempt.py "$env:USERPROFILE\Downloads\maximum-depth-of-binary-tree.md"
+```
+
+The importer creates the folder on first use, keeps both authors' attempts in `notes.md`, and skips repeat imports of the same export. For Trees and Graphs, update your own status in the topic index.
 
 ## Add a problem
 
@@ -35,3 +50,7 @@
 19. Range Query Structures
 
 </details>
+
+## Rebuild the editor bundles
+
+The offline bundles ship with the practice page. To rebuild them after editing the editor or formatter sources, run `npm ci --prefix DSA/practice-log-assets` and `npm run build --prefix DSA/practice-log-assets`. Third-party notices are in [practice-log-assets](practice-log-assets/THIRD-PARTY-NOTICES.txt).

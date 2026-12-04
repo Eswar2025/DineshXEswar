@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSA Practice Log · DineshXEswar</title>
+  <link rel="stylesheet" href="practice-log-assets/practice.css">
+  <script defer src="practice-log-assets/editor.bundle.js"></script>
+  <script defer src="practice-log-assets/practice.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="README.md">
+        <svg class="brand-logo" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="13" fill="var(--lavender)"/>
+          <path d="M11 14.5 19.5 24 11 33.5M37 14.5 28.5 24 37 33.5" fill="none" stroke="#111113" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M24 19.2c.45 2.9 1.9 4.35 4.8 4.8-2.9.45-4.35 1.9-4.8 4.8-.45-2.9-1.9-4.35-4.8-4.8 2.9-.45 4.35-1.9 4.8-4.8Z" fill="#111113"/>
+        </svg>
+        <span>Dinesh<em>X</em>Eswar</span>
+      </a>
+      <button class="button" type="button" id="theme">Light mode</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div class="intro">
+      <div>
+        <h1>DSA <span>Practice Log</span></h1>
+        <p>Time your attempt, write C++, and save your notes as Markdown.</p>
+      </div>
+      <section class="stopwatch" aria-labelledby="timer-label">
+        <h2 class="sr-only" id="timer-label">Solve timer</h2>
+        <div class="clock" id="clock" role="timer" aria-live="off">
+          <span class="clock-unit"><span id="timer-hours">00</span><small>hr</small></span>
+          <span class="clock-separator" aria-hidden="true">:</span>
+          <span class="clock-unit"><span id="timer-minutes">00</span><small>min</small></span>
+          <span class="clock-separator" aria-hidden="true">:</span>
+          <span class="clock-unit"><span id="timer-seconds">00</span><small>sec</small></span>
+          <span class="clock-fraction" id="timer-fraction" aria-hidden="true">.00</span>
+        </div>
+        <div class="timer-actions">
+          <button class="button timer-button primary" type="button" id="timer-toggle" aria-label="Start timer" title="Start timer">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path id="timer-play-icon" fill="currentColor" d="M8 5.3c0-.8.9-1.3 1.6-.9l10 6.7c.6.4.6 1.4 0 1.8l-10 6.7c-.7.4-1.6-.1-1.6-.9z"/>
+              <path id="timer-pause-icon" d="M9 6v12m6-12v12" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </button>
+          <button class="button timer-button" type="button" id="timer-reset" aria-label="Reset timer" title="Reset timer" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 5v5h5m-4.6-.3A8 8 0 1 1 5 16"/>
+            </svg>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <form id="attempt-form">
+      <div class="workspace">
+        <section class="card details" aria-labelledby="problem-heading">
+          <h2 id="problem-heading">Problem details</h2>
+          <div class="fields">
+            <label>Question URL
+              <input id="problem-url" type="url" inputmode="url" placeholder="https://leetcode.com/problems/…" required maxlength="2048" autocomplete="off">
+            </label>
+            <label>Problem name
+              <input id="problem-name" type="text" placeholder="Maximum Depth of Binary Tree" required maxlength="120" autocomplete="off">
+            </label>
+            <div class="field-pair">
+              <label>Author
+                <select id="author">
+                  <option>Eswar</option>
+                  <option>Dinesh</option>
+                </select>
+              </label>
+              <label>Outcome
+                <select id="outcome">
+                  <option>Attempted</option>
+                  <option>Solved</option>
+                  <option>Used hints</option>
+                  <option>Revisit</option>
+                </select>
+              </label>
+            </div>
+            <label>Topic
+              <select id="topic">
+                <option value="01_Complexity_Analysis">Complexity Analysis</option>
+                <option value="02_Arrays_and_Hashing">Arrays and Hashing</option>
+                <option value="03_Sorting_and_Divide_and_Conquer">Sorting and Divide and Conquer</option>
+                <option value="04_Two_Pointers_and_Sliding_Window">Two Pointers and Sliding Window</option>
+                <option value="05_Binary_Search">Binary Search</option>
+                <option value="06_Strings">Strings</option>
+                <option value="07_Linked_Lists">Linked Lists</option>
+                <option value="08_Stacks_and_Queues">Stacks and Queues</option>
+                <option value="09_Intervals_and_Sweep_Line">Intervals and Sweep Line</option>
+                <option value="10_Trees_and_BST" selected>Trees and BST</option>
+                <option value="11_Tries">Tries</option>
+                <option value="12_Heaps_and_Priority_Queues">Heaps and Priority Queues</option>
+                <option value="13_Recursion_and_Backtracking">Recursion and Backtracking</option>
+                <option value="14_Greedy">Greedy</option>
+                <option value="15_Dynamic_Programming">Dynamic Programming</option>
+                <option value="16_Graphs">Graphs</option>
+                <option value="17_Bit_Manipulation_and_Math">Bit Manipulation and Math</option>
+                <option value="18_Design_Problems">Design Problems</option>
+                <option value="19_Range_Query_Structures">Range Query Structures</option>
+              </select>
+            </label>
+            <label><span id="solve-time-label">Time to solve</span>
+              <input id="solve-time" type="text" placeholder="HH:MM:SS" pattern="[0-9]+:[0-5][0-9]:[0-5][0-9]" maxlength="12" aria-labelledby="solve-time-label" aria-describedby="time-help" autocomplete="off">
+              <small id="time-help">Pause to record your time, or enter it manually.</small>
+            </label>
+            <div class="field-pair">
+              <label>Time complexity
+                <input id="time-complexity" type="text" placeholder="O(n)" maxlength="120">
+              </label>
+              <label>Extra space
+                <input id="space-complexity" type="text" placeholder="O(h)" maxlength="120">
+              </label>
+            </div>
+          </div>
+        </section>
+
+        <section class="card code-card" aria-labelledby="code-heading">
+          <div class="section-head">
+            <h2 id="code-heading">C++ editor</h2>
+            <div class="actions">
+              <label class="check"><input id="format-on-paste" type="checkbox"> Format on paste</label>
+              <button class="button" type="button" id="format-code" title="Shift+Alt+F">Format code</button>
+            </div>
+          </div>
+          <div class="editor-frame">
+            <div class="editor-tab"><span class="language-dot"></span> solution.cpp</div>
+            <div id="code-editor"></div>
+            <textarea id="code-fallback" spellcheck="false" aria-label="C++ code" placeholder="Write or paste your C++ attempt"></textarea>
+            <div class="editor-status">
+              <span id="code-status" role="status">Shift + Alt + F to format</span>
+              <span id="cursor-position">Ln 1, Col 1</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <section class="card reflection" aria-labelledby="reflection-heading">
+        <h2 id="reflection-heading">Attempt notes</h2>
+        <div class="reflection-fields">
+          <label>Approach
+            <textarea id="approach" rows="4" placeholder="Explain the idea in your own words."></textarea>
+          </label>
+          <label>Edge cases, hints, or next steps <span class="optional">Optional</span>
+            <textarea id="reflection" rows="4" placeholder="What tripped you up? What would you try next?"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="card export" aria-labelledby="export-heading">
+        <div class="section-head">
+          <div>
+            <h2 id="export-heading">Save attempt</h2>
+            <p id="save-path" class="save-path">Add a problem name to see its folder.</p>
+          </div>
+          <div class="actions">
+            <button class="button" type="button" id="preview-button" aria-controls="preview" aria-expanded="false">Preview Markdown</button>
+            <button class="button primary" type="submit">Download Markdown</button>
+          </div>
+        </div>
+        <p id="export-status" class="status" role="status"></p>
+        <pre id="preview" tabindex="0" aria-label="Markdown preview" hidden></pre>
+      </section>
+    </form>
+  </main>
+</body>
+</html>
