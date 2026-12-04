@@ -4,6 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>DSA Practice Log · DineshXEswar</title>
+  <script>
+    try {
+      if (localStorage.getItem("dsa-practice-theme") === "light") {
+        document.documentElement.dataset.theme = "light";
+      }
+    } catch {
+      // Use the default theme when browser storage is unavailable.
+    }
+  </script>
   <link rel="stylesheet" href="practice-log-assets/practice.css">
   <script defer src="practice-log-assets/editor.bundle.js"></script>
   <script defer src="practice-log-assets/practice.js"></script>
@@ -19,7 +28,15 @@
         </svg>
         <span>Dinesh<em>X</em>Eswar</span>
       </a>
-      <button class="button" type="button" id="theme">Light mode</button>
+      <button class="button theme-toggle" type="button" id="theme" aria-label="Switch to light mode" title="Switch to light mode">
+        <svg class="theme-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="theme-sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+          </g>
+          <path class="theme-moon" d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/>
+        </svg>
+      </button>
     </div>
   </header>
 

@@ -11,6 +11,7 @@
   const codeStatus = get("code-status");
   const preview = get("preview");
   const previewButton = get("preview-button");
+  const themeButton = get("theme");
   const clockDigits = ["timer-hours", "timer-minutes", "timer-seconds", "timer-fraction"].map(get);
   const toggle = get("timer-toggle");
   const reset = get("timer-reset");
@@ -40,15 +41,13 @@
 
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
-    get("theme").textContent = theme === "dark" ? "Light mode" : "Dark mode";
+    const action = theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    themeButton.setAttribute("aria-label", action);
+    themeButton.title = action;
   }
 
-  try {
-    if (localStorage.getItem("dsa-practice-theme") === "light") setTheme("light");
-  } catch {
-    // The form can run with browser storage disabled.
-  }
-  get("theme").addEventListener("click", () => {
+  setTheme(document.documentElement.dataset.theme);
+  themeButton.addEventListener("click", () => {
     const theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
     setTheme(theme);
     try {

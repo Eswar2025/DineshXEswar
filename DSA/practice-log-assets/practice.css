@@ -103,6 +103,13 @@ h2 { font-size: 19px; line-height: 1.25; letter-spacing: -.022em; }
 .button:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--primary); }
 .button.primary { background: var(--lavender); color: var(--ink); border-color: transparent; }
 .button.primary:hover { background: var(--lavender); filter: brightness(.94); }
+.button.theme-toggle { flex: none; width: 44px; height: 44px; padding: 0; color: var(--primary); }
+.theme-icon { display: block; }
+.theme-icon > * { transform-origin: center; }
+.theme-sun { opacity: 0; transform: rotate(-35deg) scale(.65); }
+.theme-moon { opacity: 1; transform: rotate(0) scale(1); }
+:root[data-theme="dark"] .theme-sun { opacity: 1; transform: rotate(0) scale(1); }
+:root[data-theme="dark"] .theme-moon { opacity: 0; transform: rotate(35deg) scale(.65); }
 .button.timer-button { flex: none; width: 42px; height: 42px; padding: 0; }
 .timer-button svg { width: 19px; height: 19px; }
 #timer-toggle[data-running="true"] #timer-play-icon { display: none; }
@@ -223,6 +230,14 @@ textarea { display: block; resize: vertical; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   margin: 14px 0 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(body, .top, .brand, .brand em, h1 span, .intro p, .stopwatch, .clock-separator,
+      .clock-fraction, .button, .card, label, small, input, select, textarea, .optional,
+      .draft-status, .draft-dialog, .save-path, .status, #preview) {
+    transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease;
+  }
+  .theme-icon > * { transition: opacity 160ms ease, transform 240ms ease; }
 }
 @media (max-width: 900px) {
   .shell { width: calc(100% - 36px); }
