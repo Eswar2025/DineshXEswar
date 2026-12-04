@@ -14,6 +14,16 @@
   const clockDigits = ["timer-hours", "timer-minutes", "timer-seconds", "timer-fraction"].map(get);
   const toggle = get("timer-toggle");
   const reset = get("timer-reset");
+  const newAttempt = get("new-attempt");
+  const newAttemptDialog = get("new-attempt-dialog");
+  const draftStatus = get("draft-status");
+  const draftKey = "dsa-practice-draft-v1";
+  const draftFields = [
+    "problem-url", "problem-name", "author", "outcome", "topic", "solve-time",
+    "time-complexity", "space-complexity", "approach", "reflection",
+  ].map(get);
+  const defaultValues = draftFields.map((field) => field.value);
+  const formatOnPaste = get("format-on-paste");
   const tick = String.fromCharCode(96);
 
   let editor;
@@ -25,6 +35,8 @@
   let manualTime = false;
   let titleSuggestion = "";
   let lastExport;
+  let storedDraft = null;
+  let draftSaveTimer;
 
   function setTheme(theme) {
     document.documentElement.dataset.theme = theme;
@@ -97,11 +109,13 @@
       startedAt = null;
     }
     syncTimer();
+    saveDraft();
   });
   reset.addEventListener("click", () => {
     elapsed = 0;
     startedAt = null;
     syncTimer();
+    saveDraft();
     toggle.focus();
   });
   solveTime.addEventListener("input", () => { manualTime = true; });
@@ -150,6 +164,135 @@
     return editor ? editor.getValue() : fallback.value;
   }
 
+  function hasDraft() {
+    return Boolean(startedAt !== null || elapsed || getCode() || formatOnPaste.checked
+      || draftFields.some((field, index) => field.value !== defaultValues[index]));
+  }
+
+  function showDraftStatus(message) {
+    if (draftStatus.textContent !== message) draftStatus.textContent = message;
+  }
+
+  function writeDraft(snapshot) {
+    try {
+      if (localStorage.getItem(draftKey) !== storedDraft) {
+        showDraftStatus("Another tab changed the saved draft. Download this attempt to keep it.");
+        return false;
+      }
+      if (snapshot === null) localStorage.removeItem(draftKey);
+      else if (snapshot !== storedDraft) localStorage.setItem(draftKey, snapshot);
+      storedDraft = snapshot;
+      return true;
+    } catch {
+      showDraftStatus("Draft autosave unavailable. Download to keep your work.");
+      return false;
+    }
+  }
+
+  function saveDraft() {
+    clearTimeout(draftSaveTimer);
+    draftSaveTimer = undefined;
+    const active = hasDraft();
+    newAttempt.disabled = !active;
+    const snapshot = active ? JSON.stringify({
+      fields: Object.fromEntries(draftFields.map((field) => [field.id, field.value])),
+      code: getCode(),
+      elapsed: Math.floor(currentElapsed()),
+      manualTime,
+      formatOnPaste: formatOnPaste.checked,
+      titleSuggestion,
+      lastExport,
+    }) : null;
+    if (writeDraft(snapshot)) showDraftStatus(active ? "Draft saved" : "");
+  }
+
+  function scheduleDraftSave() {
+    newAttempt.disabled = !hasDraft();
+    clearTimeout(draftSaveTimer);
+    draftSaveTimer = setTimeout(saveDraft, 250);
+  }
+
+  function restoreDraft() {
+    try {
+      storedDraft = localStorage.getItem(draftKey);
+    } catch {
+      showDraftStatus("Draft autosave unavailable. Download to keep your work.");
+      return;
+    }
+    if (storedDraft === null) return;
+
+    let draft;
+    try {
+      draft = JSON.parse(storedDraft);
+    } catch {
+      showDraftStatus("Saved draft could not be restored.");
+      return;
+    }
+    if (!draft || typeof draft.fields !== "object" || !draft.fields
+        || typeof draft.code !== "string" || !Number.isSafeInteger(draft.elapsed) || draft.elapsed < 0) {
+      showDraftStatus("Saved draft could not be restored.");
+      return;
+    }
+    for (const field of draftFields) {
+      const value = draft.fields[field.id];
+      if (typeof value !== "string") continue;
+      if (field.options && !Array.from(field.options).some((option) => option.value === value)) continue;
+      field.value = value;
+    }
+    fallback.value = draft.code;
+    elapsed = draft.elapsed;
+    manualTime = draft.manualTime === true;
+    formatOnPaste.checked = draft.formatOnPaste === true;
+    titleSuggestion = typeof draft.titleSuggestion === "string" ? draft.titleSuggestion : "";
+    if (/^[a-f0-9]{32}$/.test(draft.lastExport?.id) && typeof draft.lastExport?.fingerprint === "string") {
+      lastExport = draft.lastExport;
+    }
+    showDraftStatus("Draft restored");
+  }
+
+  function flushDraft() {
+    if (draftSaveTimer !== undefined || startedAt !== null) saveDraft();
+  }
+
+  window.addEventListener("pagehide", flushDraft);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "hidden") flushDraft();
+  });
+  setInterval(() => {
+    if (startedAt !== null) saveDraft();
+  }, 1000);
+
+  newAttempt.addEventListener("click", () => {
+    newAttemptDialog.returnValue = "";
+    newAttemptDialog.showModal();
+  });
+  newAttemptDialog.addEventListener("close", () => {
+    if (newAttemptDialog.returnValue !== "discard") return;
+    if (storedDraft !== null && !writeDraft(null)) return;
+    clearTimeout(draftSaveTimer);
+    draftSaveTimer = undefined;
+    elapsed = 0;
+    startedAt = null;
+    manualTime = false;
+    titleSuggestion = "";
+    lastExport = undefined;
+    form.reset();
+    fallback.value = "";
+    editor?.reset();
+    urlField.setCustomValidity("");
+    nameField.setCustomValidity("");
+    preview.hidden = true;
+    preview.textContent = "";
+    previewButton.textContent = "Preview Markdown";
+    previewButton.setAttribute("aria-expanded", "false");
+    get("export-status").textContent = "";
+    codeStatus.textContent = editor ? "Shift + Alt + F to format" : "Basic editor active";
+    newAttempt.disabled = true;
+    showDraftStatus("Draft cleared");
+    syncTimer();
+    urlField.focus();
+  });
+
   function loadFormatter() {
     if (!formatter) {
       formatter = new Promise((resolve, reject) => {
@@ -187,7 +330,10 @@
       } else {
         if (formatted !== code) {
           if (editor) editor.setValue(formatted);
-          else fallback.value = formatted;
+          else {
+            fallback.value = formatted;
+            scheduleDraftSave();
+          }
         }
         codeStatus.textContent = formatted === code ? "Code already formatted" : "Formatted with clang-format";
         refreshPreview();
@@ -202,7 +348,7 @@
 
   get("format-code").addEventListener("click", formatCode);
   function formatPastedCode() {
-    if (get("format-on-paste").checked) setTimeout(formatCode, 0);
+    if (formatOnPaste.checked) setTimeout(formatCode, 0);
   }
   fallback.addEventListener("paste", formatPastedCode);
   fallback.addEventListener("keydown", (event) => {
@@ -280,6 +426,7 @@
     updateProblem();
     nameField.setCustomValidity("");
     refreshPreview();
+    scheduleDraftSave();
   });
   previewButton.addEventListener("click", () => {
     if (preview.hidden && !validatedEntry()) return;
@@ -298,6 +445,7 @@
         byte.toString(16).padStart(2, "0")).join("");
       lastExport = { fingerprint, id };
     }
+    saveDraft();
     const metadata = JSON.stringify({ topic: result.topic, slug: result.slug, id: lastExport.id });
     const markdown = "<!-- dsa-practice-v1 " + metadata + " -->\n\n"
       + result.header + "<!-- dsa-attempt " + lastExport.id + " -->\n\n" + result.attempt;
@@ -308,20 +456,26 @@
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-    get("export-status").textContent = "Downloaded " + link.download + ". Save it at the path above or use the Python importer.";
+    get("export-status").textContent = "Download requested for " + link.download + ". Save it at the path above or use the Python importer.";
   });
 
+  restoreDraft();
   if (window.DsaCodeEditor) {
     editor = window.DsaCodeEditor.createCppEditor(get("code-editor"), {
       initialCode: fallback.value,
       onFormat: formatCode,
       onPaste: formatPastedCode,
-      onChange: refreshPreview,
+      onChange: () => {
+        refreshPreview();
+        scheduleDraftSave();
+      },
       onCursor: (line, column) => { get("cursor-position").textContent = "Ln " + line + ", Col " + column; },
     });
     fallback.hidden = true;
   } else {
     codeStatus.textContent = "Basic editor active";
   }
-  refreshPreview();
+  updateProblem();
+  syncTimer();
+  newAttempt.disabled = !hasDraft() && storedDraft === null;
 })();

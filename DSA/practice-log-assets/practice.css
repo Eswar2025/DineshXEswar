@@ -199,6 +199,19 @@ textarea { display: block; resize: vertical; }
 .export .section-head > div:first-child { min-width: 0; }
 .status { margin-top: 8px; color: var(--body); font-size: 13px; }
 .status:empty { display: none; }
+.draft-status { color: var(--muted); font-size: 12px; }
+.draft-status:empty { display: none; }
+.draft-dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 22px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+}
+.draft-dialog::backdrop { background: #0009; }
+.draft-dialog p { margin-block: 10px 18px; color: var(--body); }
+.draft-dialog .actions { justify-content: flex-end; }
 #preview {
   max-height: 450px;
   overflow: auto;

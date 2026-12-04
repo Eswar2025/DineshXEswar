@@ -58,7 +58,10 @@
     <form id="attempt-form">
       <div class="workspace">
         <section class="card details" aria-labelledby="problem-heading">
-          <h2 id="problem-heading">Problem details</h2>
+          <div class="section-head">
+            <h2 id="problem-heading">Problem details</h2>
+            <span id="draft-status" class="draft-status" role="status"></span>
+          </div>
           <div class="fields">
             <label>Question URL
               <input id="problem-url" type="url" inputmode="url" placeholder="https://leetcode.com/problems/…" required maxlength="2048" autocomplete="off">
@@ -159,6 +162,7 @@
             <p id="save-path" class="save-path">Add a problem name to see its folder.</p>
           </div>
           <div class="actions">
+            <button class="button" type="button" id="new-attempt" disabled>Start new attempt</button>
             <button class="button" type="button" id="preview-button" aria-controls="preview" aria-expanded="false">Preview Markdown</button>
             <button class="button primary" type="submit">Download Markdown</button>
           </div>
@@ -168,5 +172,16 @@
       </section>
     </form>
   </main>
+
+  <dialog class="draft-dialog" id="new-attempt-dialog" aria-labelledby="new-attempt-title" aria-describedby="new-attempt-message">
+    <form method="dialog">
+      <h2 id="new-attempt-title">Start a new attempt?</h2>
+      <p id="new-attempt-message">This clears the current draft. Keep your Markdown download if you want to revisit the attempt.</p>
+      <div class="actions">
+        <button class="button" value="cancel" autofocus>Keep draft</button>
+        <button class="button primary" value="discard">Clear draft and start</button>
+      </div>
+    </form>
+  </dialog>
 </body>
 </html>

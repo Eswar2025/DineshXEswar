@@ -47,38 +47,39 @@ const stl = [
 
 export function createCppEditor(parent, options) {
   const language = cpp();
-  const view = new EditorView({
-    parent,
-    doc: options.initialCode,
-    extensions: [
-      basicSetup,
-      language,
-      language.language.data.of({ autocomplete: completeFromList([...keywords, ...stl]) }),
-      EditorState.tabSize.of(4),
-      indentUnit.of("    "),
-      placeholder("Write or paste your C++ attempt"),
-      theme,
-      syntaxHighlighting(highlighting),
-      EditorView.contentAttributes.of({ "aria-label": "C++ code", spellcheck: "false" }),
-      Prec.high(keymap.of([
-        { key: "Shift-Alt-f", run: () => { options.onFormat(); return true; }, preventDefault: true },
-        { key: "Mod-Shift-z", run: redo, preventDefault: true },
-        indentWithTab,
-      ])),
-      EditorView.domEventHandlers({ paste: options.onPaste }),
-      EditorView.updateListener.of((update) => {
-        if (update.docChanged) options.onChange();
-        if (update.docChanged || update.selectionSet) {
-          const position = update.state.selection.main.head;
-          const line = update.state.doc.lineAt(position);
-          options.onCursor(line.number, position - line.from + 1);
-        }
-      }),
-    ],
-  });
+  const extensions = [
+    basicSetup,
+    language,
+    language.language.data.of({ autocomplete: completeFromList([...keywords, ...stl]) }),
+    EditorState.tabSize.of(4),
+    indentUnit.of("    "),
+    placeholder("Write or paste your C++ attempt"),
+    theme,
+    syntaxHighlighting(highlighting),
+    EditorView.contentAttributes.of({ "aria-label": "C++ code", spellcheck: "false" }),
+    Prec.high(keymap.of([
+      { key: "Shift-Alt-f", run: () => { options.onFormat(); return true; }, preventDefault: true },
+      { key: "Mod-Shift-z", run: redo, preventDefault: true },
+      indentWithTab,
+    ])),
+    EditorView.domEventHandlers({ paste: options.onPaste }),
+    EditorView.updateListener.of((update) => {
+      if (update.docChanged) options.onChange();
+      if (update.docChanged || update.selectionSet) {
+        const position = update.state.selection.main.head;
+        const line = update.state.doc.lineAt(position);
+        options.onCursor(line.number, position - line.from + 1);
+      }
+    }),
+  ];
+  const view = new EditorView({ parent, doc: options.initialCode, extensions });
 
   return {
     getValue: () => view.state.doc.toString(),
+    reset() {
+      view.setState(EditorState.create({ extensions }));
+      options.onCursor(1, 1);
+    },
     setValue(code) {
       const currentHead = view.state.selection.main.head;
       const currentLine = view.state.doc.lineAt(currentHead);
