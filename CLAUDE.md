@@ -17,6 +17,7 @@ So content here is written to be **explained out loud to a peer**: simple langua
 ```
 Eswar_December_Plan.md                       # Eswar's 5-30 Dec 2026 plan (DSA trees/graphs + frontend)
 DSA/<topic>/<problem-name>/                  # shared notes.md and independent C++ attempts (Dinesh_*, Eswar_*)
+DSA/00_LeetCode contests/<contest>/          # post-contest Markdown and generated offline HTML
 DBMS/                                        # SQL practice (e.g. "SQL Practice/L6_.../Dinesh_Answers.sql")
 DEV/Frontend/                                # HTML/CSS/JS/DOM notes + Practice_N / bonus_N mini projects
 DEV/Backend/Python/                          # Python Notes, Syntax, Practice
@@ -39,6 +40,16 @@ Accenture/                                   # Accenture assessment/internship p
 - **DSA:** FAANG placement prep in **C++**. Learn all the famous patterns first, then mass practice, then Codeforces for speed. No fixed per-month plan.
 - **Development:** learn full-stack, frontend first (HTML, CSS, JS, DOM, React, Next.js), then backend. The target backend stack is **Node.js + Express** (it matches Dinesh's job description), so backend examples use Node/Express, not Python. `DEV/Backend/Python/` exists only for Accenture coding-test practice.
 - **Accenture:** Dinesh has an internship/Elite-role track. Focus subjects are DBMS, development, DSA. OS and other core subjects come later.
+
+## LeetCode problems and contest reviews
+
+Use the explanation, C++, and visual guidance below whenever Dinesh shares a LeetCode problem for review.
+
+- For a contest, put the supplied statements, examples, and constraints in the contest's question Markdown files. Keep each contest folder beside `zz_Backend` in `DSA/00_LeetCode contests`. Preserve Dinesh's and Eswar's personal attempts and label any shared reference code as the optimal solution.
+- Paste personal submissions verbatim. Add feedback under `### Review by AI` at the bottom of each author's section. Discuss correctness, complexity, and concrete edge cases. Mark the review as pending when an attempt is still needed.
+- In each optimal solution, start with the idea in plain English. Explain why it works and give the time and extra space costs. Use student-friendly C++ with `#include <bits/stdc++.h>`, familiar containers and loops, and the judge's method signature. Choose the simplest implementation that meets the constraints. If Dinesh provides a reference solution, use it as the basis for the explanation.
+- Use the offline HTML review to show the algorithm on a concrete input. For graphs, draw the relevant connections or grid openings and show the search frontier or chosen path step by step. Use array states, tables, or local diagrams when they fit the question. Keep each visual tied to the example and explain what its steps mean in the Markdown.
+- Keep the contest number, question picker, and theme toggle in the navbar. Use the two pane dropdowns to compare the question, optimal solution, and personal attempts. Rebuild the HTML from Markdown and verify the walkthroughs, C++ examples, and edge cases.
 
 ## Frontend preparation for Eswar
 
@@ -116,6 +127,7 @@ Editing the existing handbooks:
 - Check the active branch and working tree before editing. A request to explain switching, pushing, or merging is not by itself an instruction to perform a merge. Commit, push, or merge only within the user's authorized scope; never force-push or mix the reference implementation into the independent builds as a routine sync step.
 
 ## Conventions
+- Keep `AGENTS.md` and `CLAUDE.md` byte-for-byte identical when updating repo guidance.
 - Notes are Markdown; larger self-contained guides are single offline HTML files styled like the three handbooks (see the visual style section above).
 - Existing small practice folders hold `Question.md`, `Hints.md`, and the code files together. For full-stack projects under `DEV/Projects/`, put requirements, hints, checklists, and review guidance in offline HTML, as requested for Split Expenses; keep code in the separate implementation folders.
 - Keep explanations beginner-friendly. When asked for "notes", give general understanding and the map of the topic, not exhaustive tutorials.

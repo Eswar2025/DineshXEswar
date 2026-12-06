@@ -4,6 +4,8 @@ Open [`practice-log.html`](practice-log.html) from your local repo in Chrome or 
 
 Pick a question from [Trees and BST](10_Trees_and_BST/README.md) or [Graphs](16_Graphs/README.md). For examples of existing notes, look in [Arrays and Hashing](02_Arrays_and_Hashing/).
 
+After a contest, use [LeetCode contest reviews](00_LeetCode%20contests/README.md) to compare the question, optimal solution, and both attempts side by side.
+
 ## Add a problem
 
 1. **Set up the attempt.** Paste the problem URL, check the name, and choose your topic and author.

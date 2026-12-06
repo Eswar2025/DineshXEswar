@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Example contest · Contest Review</title>
+  <script>
+    try {
+      if (localStorage.getItem("dsa-contest-theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch {}
+  </script>
+  <style>
+/* DSA Practice Log palette and control shapes. */
+:root {
+  color-scheme: light;
+  --font: Inter, "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --lavender: #c9b8ff;
+  --bg: #f2f2ee;
+  --surface: #fff;
+  --surface-2: #ebebe6;
+  --line: #e2e2dc;
+  --line-strong: #cbcbc4;
+  --text: #111113;
+  --body: #3a3a40;
+  --muted: #63636b;
+  --primary: #5a3fc8;
+  --accent-soft: #efeaff;
+  --accent-line: #d9cdfc;
+  --radius: 22px;
+  --radius-small: 12px;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b0b0c;
+  --surface: #18181b;
+  --surface-2: #222226;
+  --line: #26262b;
+  --line-strong: #38383f;
+  --text: #f6f6f4;
+  --body: #cfcfd4;
+  --muted: #9e9ea7;
+  --primary: #c9b8ff;
+  --accent-soft: #24212f;
+  --accent-line: #3d3657;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 15px/1.55 var(--font); }
+button, select { font: inherit; }
+button, select { cursor: pointer; }
+button, select { color: var(--text); }
+button:focus-visible, select:focus-visible, a:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.shell { width: min(calc(100% - 48px), 1480px); margin-inline: auto; }
+.site-header { border-bottom: 1px solid var(--line); background: var(--bg); }
+.header-inner {
+  min-height: 66px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 385px) auto;
+  align-items: center;
+  gap: 12px;
+  padding-block: 10px;
+}
+.header-inner h1 { margin: 0; font-size: clamp(19px, 2.5vw, 25px); letter-spacing: -.035em; line-height: 1.2; }
+.theme-button, .quiet, .walk-controls button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+}
+.theme-button { width: 44px; height: 44px; padding: 0; color: var(--primary); }
+.theme-button:hover, .walk-controls button:hover:not(:disabled) { background: var(--accent-soft); border-color: var(--primary); }
+.theme-button svg > * { transform-origin: center; }
+.theme-sun { opacity: 0; transform: rotate(-35deg) scale(.65); }
+.theme-moon { opacity: 1; transform: rotate(0) scale(1); }
+[data-theme="dark"] .theme-sun { opacity: 1; transform: rotate(0) scale(1); }
+[data-theme="dark"] .theme-moon { opacity: 0; transform: rotate(35deg) scale(.65); }
+main { padding-block: 14px 18px; }
+select {
+  min-width: 0;
+  width: 100%;
+  padding: 8px 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  font-size: 14px;
+  font-weight: 650;
+}
+@supports (appearance: base-select) {
+  select, select::picker(select) { appearance: base-select; }
+  select { column-gap: 10px; }
+  select:open { border-color: var(--primary); }
+  select::picker-icon { color: var(--muted); }
+  select:open::picker-icon { rotate: 180deg; color: var(--primary); }
+  select::picker(select) {
+    width: anchor-size(width);
+    min-width: 0;
+    max-height: min(21rem, 55dvh);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    margin-block: 5px;
+    padding: 4px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-small);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 9px 24px #0004;
+  }
+  option { padding: 7px 9px; border: 1px solid transparent; border-radius: 8px; }
+  option::checkmark { order: 1; margin-inline-start: auto; color: var(--primary); }
+  option:checked { background: var(--accent-soft); }
+  option:hover, option:focus-visible { border-color: var(--accent-line); background: var(--surface-2); outline: none; }
+}
+.workspace {
+  --left: 50%;
+  display: grid;
+  grid-template-columns: minmax(0, calc(var(--left) - 7px)) 14px minmax(0, 1fr);
+  height: max(420px, calc(100dvh - 100px));
+}
+.pane {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.pane-bar { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.pane-bar select { width: min(100%, 237px); background: var(--surface-2); }
+.divider { display: grid; place-items: center; cursor: col-resize; touch-action: none; }
+.divider::before { display: block; width: 3px; height: 38px; border-radius: 99px; background: var(--line-strong); content: ""; }
+.divider:hover::before, .divider:focus-visible::before, .divider[data-resizing]::before { background: var(--primary); }
+.workspace:has(.divider[data-resizing]) { user-select: none; }
+.pane-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  margin: 2px;
+  padding: clamp(15px, 2vw, 24px);
+  border-radius: 0 0 calc(var(--radius) - 3px) calc(var(--radius) - 3px);
+  color: var(--body);
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.pane-content:focus-visible { outline-offset: -3px; }
+.pane-content > :first-child { margin-top: 0; }
+.pane-content h1, .pane-content h2, .pane-content h3, .pane-content h4 { color: var(--text); }
+.pane-content h2 { font-size: 23px; }
+.pane-content h3 { font-size: 16px; }
+.pane-content a { color: var(--primary); }
+.pane-content img { display: block; max-width: 100%; height: auto; border-radius: var(--radius-small); }
+.pane-content blockquote { margin-inline: 0; padding-inline-start: 12px; border-inline-start: 3px solid var(--primary); }
+:not(pre) > code { padding: .12em .32em; border-radius: 5px; background: var(--surface-2); }
+code, pre { font-family: var(--mono); }
+pre { padding: 13px; overflow: auto; border-radius: var(--radius-small); background: var(--surface-2); }
+.pane-content table { max-width: 100%; border-collapse: collapse; }
+.pane-content th, .pane-content td { border: 1px solid var(--line-strong); padding: 5px 8px; }
+.empty { color: var(--muted); }
+.walkthrough {
+  margin: 16px 0;
+  padding: 14px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  background: var(--bg);
+}
+.walkthrough figcaption { color: var(--text); font-weight: 650; }
+.walk-board { display: grid; gap: 7px; margin-block: 12px 8px; overflow-x: auto; }
+.walk-row { display: flex; gap: 5px; align-items: center; width: max-content; }
+.walk-label { width: 72px; color: var(--muted); font-size: 12px; }
+.walk-cell {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  min-height: 34px;
+  padding-inline: 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  color: var(--text);
+  background: var(--surface-2);
+  font: 600 13px/1.3 var(--mono);
+}
+.walk-cell[data-active] { border-color: var(--lavender); color: #111113; background: var(--lavender); }
+.walk-grid, .walk-grid .walk-row { gap: 0; }
+.walk-grid .walk-cell { width: 45px; height: 45px; border-radius: 0; }
+.walk-grid .walk-cell[data-open~="up"] { border-top-color: transparent; }
+.walk-grid .walk-cell[data-open~="right"] { border-right-color: transparent; }
+.walk-grid .walk-cell[data-open~="down"] { border-bottom-color: transparent; }
+.walk-grid .walk-cell[data-open~="left"] { border-left-color: transparent; }
+.walkthrough p { margin: 10px 0; font-size: 13px; }
+.walk-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.walk-controls button { min-height: 32px; padding: 4px 10px; }
+.walk-controls button:disabled { opacity: .5; cursor: default; }
+.walk-controls output { color: var(--muted); font-size: 12px; }
+.code-viewer { margin: 16px 0; overflow: hidden; border: 1px solid #38383f; border-radius: var(--radius-small); color: #e8e8ec; }
+.code-viewer figcaption { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 7px; padding: 7px 10px; background: #202024; color: #e8e8ec; font: 600 12px/1.4 var(--mono); }
+.code-actions { display: flex; flex-wrap: wrap; gap: 5px; }
+.quiet { min-height: 28px; padding: 4px 8px; border-color: #38383f; background: #29292f; color: #e8e8ec; font: 600 11px/1.3 var(--font); }
+.quiet:hover, .quiet[aria-pressed="true"] { border-color: var(--lavender); color: var(--lavender); }
+.code-viewer pre { margin: 0; padding: 14px 12px; border-radius: 0; background: transparent; font-size: 13px; line-height: 1.65; }
+.code-viewer .linenos { user-select: none; }
+.code-viewer[data-wrap="true"] pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(body, .site-header, button, select, .pane, .pane-bar, .pane-content, .walkthrough, .walk-cell) { transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease; }
+  .theme-button svg > * { transition: opacity 150ms ease, transform 220ms ease; }
+}
+@media (max-width: 760px) {
+  .shell { width: calc(100% - 24px); }
+  .header-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .theme-button { grid-column: 2; grid-row: 1; }
+  .question-picker { grid-column: 1 / -1; }
+  .workspace { height: auto; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .divider { display: none; }
+  .pane-content { min-height: 230px; }
+}
+
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.highlight .hll { background-color: #6e7681 }
+.highlight { background: #0d1117; color: #E6EDF3 }
+.highlight .c { color: #8B949E; font-style: italic } /* Comment */
+.highlight .err { color: #F85149 } /* Error */
+.highlight .esc { color: #E6EDF3 } /* Escape */
+.highlight .g { color: #E6EDF3 } /* Generic */
+.highlight .k { color: #FF7B72 } /* Keyword */
+.highlight .l { color: #A5D6FF } /* Literal */
+.highlight .n { color: #E6EDF3 } /* Name */
+.highlight .o { color: #FF7B72; font-weight: bold } /* Operator */
+.highlight .x { color: #E6EDF3 } /* Other */
+.highlight .p { color: #E6EDF3 } /* Punctuation */
+.highlight .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.highlight .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.highlight .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.highlight .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.highlight .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.highlight .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.highlight .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.highlight .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.highlight .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.highlight .gr { color: #FFA198 } /* Generic.Error */
+.highlight .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.highlight .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.highlight .go { color: #8B949E } /* Generic.Output */
+.highlight .gp { color: #8B949E } /* Generic.Prompt */
+.highlight .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.highlight .gu { color: #79C0FF } /* Generic.Subheading */
+.highlight .gt { color: #FF7B72 } /* Generic.Traceback */
+.highlight .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.highlight .kc { color: #79C0FF } /* Keyword.Constant */
+.highlight .kd { color: #FF7B72 } /* Keyword.Declaration */
+.highlight .kn { color: #FF7B72 } /* Keyword.Namespace */
+.highlight .kp { color: #79C0FF } /* Keyword.Pseudo */
+.highlight .kr { color: #FF7B72 } /* Keyword.Reserved */
+.highlight .kt { color: #FF7B72 } /* Keyword.Type */
+.highlight .ld { color: #79C0FF } /* Literal.Date */
+.highlight .m { color: #A5D6FF } /* Literal.Number */
+.highlight .s { color: #A5D6FF } /* Literal.String */
+.highlight .na { color: #E6EDF3 } /* Name.Attribute */
+.highlight .nb { color: #E6EDF3 } /* Name.Builtin */
+.highlight .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.highlight .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.highlight .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.highlight .ni { color: #FFA657 } /* Name.Entity */
+.highlight .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.highlight .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.highlight .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.highlight .nn { color: #FF7B72 } /* Name.Namespace */
+.highlight .nx { color: #E6EDF3 } /* Name.Other */
+.highlight .py { color: #79C0FF } /* Name.Property */
+.highlight .nt { color: #7EE787 } /* Name.Tag */
+.highlight .nv { color: #79C0FF } /* Name.Variable */
+.highlight .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.highlight .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.highlight .w { color: #6E7681 } /* Text.Whitespace */
+.highlight .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.highlight .mf { color: #A5D6FF } /* Literal.Number.Float */
+.highlight .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.highlight .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.highlight .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.highlight .sa { color: #79C0FF } /* Literal.String.Affix */
+.highlight .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.highlight .sc { color: #A5D6FF } /* Literal.String.Char */
+.highlight .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.highlight .sd { color: #A5D6FF } /* Literal.String.Doc */
+.highlight .s2 { color: #A5D6FF } /* Literal.String.Double */
+.highlight .se { color: #79C0FF } /* Literal.String.Escape */
+.highlight .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.highlight .si { color: #A5D6FF } /* Literal.String.Interpol */
+.highlight .sx { color: #A5D6FF } /* Literal.String.Other */
+.highlight .sr { color: #79C0FF } /* Literal.String.Regex */
+.highlight .s1 { color: #A5D6FF } /* Literal.String.Single */
+.highlight .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.highlight .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.highlight .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.highlight .vc { color: #79C0FF } /* Name.Variable.Class */
+.highlight .vg { color: #79C0FF } /* Name.Variable.Global */
+.highlight .vi { color: #79C0FF } /* Name.Variable.Instance */
+.highlight .vm { color: #79C0FF } /* Name.Variable.Magic */
+.highlight .il { color: #A5D6FF } /* Literal.Number.Integer.Long */
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1>Example contest</h1>
+      <label class="sr-only" for="question-nav">Question</label>
+      <select id="question-nav" class="question-picker">
+<option value="1">Q1 · First Repeated Reading</option>
+<option value="2">Q2 · Most Steps in Two Days</option>
+<option value="3">Q3 · First Empty Shelf</option>
+<option value="4">Q4 · Matching Ends</option>
+      </select>
+      <button id="theme" class="theme-button" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="theme-sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+          </g>
+          <path class="theme-moon" d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div id="workspace" class="workspace">
+      <section id="left-pane" class="pane" aria-label="Left pane">
+        <div class="pane-bar">
+          <label class="sr-only" for="left-section">Left pane section</label>
+          <select id="left-section">
+            <option value="question">Question</option>
+            <option value="optimal">Optimal solution</option>
+            <option value="dinesh">Dinesh's solution</option>
+            <option value="eswar">Eswar's solution</option>
+          </select>
+        </div>
+        <div class="pane-content" tabindex="0" aria-label="Left pane content"></div>
+      </section>
+
+      <div id="divider" class="divider" role="separator" tabindex="0" aria-label="Resize panes" aria-controls="left-pane" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50"></div>
+
+      <section id="right-pane" class="pane" aria-label="Right pane">
+        <div class="pane-bar">
+          <label class="sr-only" for="right-section">Right pane section</label>
+          <select id="right-section">
+            <option value="question">Question</option>
+            <option value="optimal" selected>Optimal solution</option>
+            <option value="dinesh">Dinesh's solution</option>
+            <option value="eswar">Eswar's solution</option>
+          </select>
+        </div>
+        <div class="pane-content" tabindex="0" aria-label="Right pane content"></div>
+      </section>
+    </div>
+    <p id="status" class="sr-only" role="status"></p>
+  </main>
+
+<template id="q1-question">
+<p>Given a list of integer sensor readings, return the zero-based index of the first reading that has already appeared. Return <code>-1</code> if every reading is different.</p>
+<h3>Examples</h3>
+<table>
+<thead>
+<tr>
+<th>Readings</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[4, 9, 4, 9]</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td><code>[4, 9, 3]</code></td>
+<td><code>-1</code></td>
+</tr>
+</tbody>
+</table>
+
+</template>
+<template id="q1-optimal">
+<p>Scan from left to right. Keep the readings encountered so far in a hash set. The first failed insertion gives the answer.</p>
+<p><strong>Time</strong> <code>O(n)</code> expected · <strong>Space</strong> <code>O(n)</code></p>
+<figure class="code-viewer"><figcaption><span>C++</span><div class="code-actions"><button type="button" class="quiet" data-wrap aria-pressed="false">Wrap lines</button><button type="button" class="quiet" data-copy>Copy code</button></div></figcaption><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;unordered_set&gt;</span>
+<span class="linenos"> 2</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="kt">int</span><span class="w"> </span><span class="nf">firstRepeat</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">readings</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 5</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">unordered_set</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seen</span><span class="p">;</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">readings</span><span class="p">.</span><span class="n">size</span><span class="p">());</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 7</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">seen</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">readings</span><span class="p">[</span><span class="n">i</span><span class="p">]).</span><span class="n">second</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="linenos">10</span><span class="p">}</span>
+</pre></div>
+</figure>
+
+</template>
+<template id="q1-dinesh">
+<p>Sample attempt. Compare each reading with all earlier readings.</p>
+<p><strong>Time</strong> <code>O(n²)</code> · <strong>Space</strong> <code>O(1)</code></p>
+<figure class="code-viewer"><figcaption><span>C++</span><div class="code-actions"><button type="button" class="quiet" data-wrap aria-pressed="false">Wrap lines</button><button type="button" class="quiet" data-copy>Copy code</button></div></figcaption><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="linenos"> 2</span>
+<span class="linenos"> 3</span><span class="kt">int</span><span class="w"> </span><span class="nf">firstRepeat</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">readings</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 4</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">readings</span><span class="p">.</span><span class="n">size</span><span class="p">());</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 5</span><span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 6</span><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">readings</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">readings</span><span class="p">[</span><span class="n">j</span><span class="p">])</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="linenos"> 7</span><span class="w">        </span><span class="p">}</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="linenos">10</span><span class="p">}</span>
+</pre></div>
+</figure>
+
+</template>
+<template id="q1-eswar">
+<p>Sample attempt. Track earlier readings in an ordered set.</p>
+<p><strong>Time</strong> <code>O(n log n)</code> · <strong>Space</strong> <code>O(n)</code></p>
+<figure class="code-viewer"><figcaption><span>C++</span><div class="code-actions"><button type="button" class="quiet" data-wrap aria-pressed="false">Wrap lines</button><button type="button" class="quiet" data-copy>Copy code</button></div></figcaption><div class="highlight"><pre><span></span><span class="linenos"> 1</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;set&gt;</span>
+<span class="linenos"> 2</span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="linenos"> 3</span>
+<span class="linenos"> 4</span><span class="kt">int</span><span class="w"> </span><span class="nf">firstRepeat</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">readings</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 5</span><span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">set</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">seen</span><span class="p">;</span>
+<span class="linenos"> 6</span><span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="k">static_cast</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="p">(</span><span class="n">readings</span><span class="p">.</span><span class="n">size</span><span class="p">());</span><span class="w"> </span><span class="o">++</span><span class="n">i</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="linenos"> 7</span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">seen</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">readings</span><span class="p">[</span><span class="n">i</span><span class="p">]).</span><span class="n">second</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
+<span class="linenos"> 8</span><span class="w">    </span><span class="p">}</span>
+<span class="linenos"> 9</span><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">-1</span><span class="p">;</span>
+<span class="linenos">10</span><span class="p">}</span>
+</pre></div>
+</figure>
+
+</template>
+<template id="q2-question">
+<p>Given daily step counts for at least two days, return the largest sum of two consecutive counts. For <code>[5, 8, 2, 9]</code>, return <code>13</code>.</p>
+
+</template>
+<template id="q2-optimal">
+<p>Scan the neighboring pairs once. Keep the best sum as you go. This takes <code>O(n)</code> time and <code>O(1)</code> extra space.</p>
+
+</template>
+<template id="q2-dinesh">
+<p class="empty">Add dinesh&#x27;s solution in <code>q2.md</code>.</p>
+</template>
+<template id="q2-eswar">
+<p class="empty">Add eswar&#x27;s solution in <code>q2.md</code>.</p>
+</template>
+<template id="q3-question">
+<p>Shelves are listed in order. Each entry is the number of books on one shelf. Return the first index containing zero books, or <code>-1</code> if every shelf has a book.</p>
+
+</template>
+<template id="q3-optimal">
+<p>Scan until you find the first zero. The worst case takes <code>O(n)</code> time and <code>O(1)</code> extra space.</p>
+
+</template>
+<template id="q3-dinesh">
+<p class="empty">Add dinesh&#x27;s solution in <code>q3.md</code>.</p>
+</template>
+<template id="q3-eswar">
+<p class="empty">Add eswar&#x27;s solution in <code>q3.md</code>.</p>
+</template>
+<template id="q4-question">
+<p>Given a word, count how many character pairs match when comparing opposite ends and moving toward the middle. For <code>level</code>, return <code>2</code>. Skip the middle character in a word of odd length.</p>
+
+</template>
+<template id="q4-optimal">
+<p>Walk inward with two pointers. Each pointer advances once per pair. This takes <code>O(n)</code> time and <code>O(1)</code> extra space.</p>
+
+</template>
+<template id="q4-dinesh">
+<p class="empty">Add dinesh&#x27;s solution in <code>q4.md</code>.</p>
+</template>
+<template id="q4-eswar">
+<p class="empty">Add eswar&#x27;s solution in <code>q4.md</code>.</p>
+</template>
+  <script>
+(() => {
+  "use strict";
+  const get = (id) => document.getElementById(id);
+  const root = document.documentElement;
+  const workspace = get("workspace");
+  const theme = get("theme");
+  const question = get("question-nav");
+  const divider = get("divider");
+  const status = get("status");
+  const panes = ["left", "right"].map((side) => {
+    const panel = get(side + "-pane");
+    return { picker: get(side + "-section"), content: panel.querySelector(".pane-content") };
+  });
+  const visible = panes.map(({ picker }) => picker.value);
+  let split = 50;
+
+  function setThemeLabel() {
+    const action = root.dataset.theme === "dark" ? "Switch to light mode" : "Switch to dark mode";
+    theme.setAttribute("aria-label", action);
+    theme.title = action;
+  }
+  theme.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    setThemeLabel();
+    try {
+      localStorage.setItem("dsa-contest-theme", root.dataset.theme);
+    } catch {
+      // Keep the theme for this session.
+    }
+  });
+
+  function renderPane(index) {
+    const { picker, content } = panes[index];
+    const selected = visible[index];
+    const section = get("q" + question.value + "-" + selected);
+    picker.value = selected;
+    content.replaceChildren(section.content.cloneNode(true));
+    if (selected === "question") {
+      const heading = document.createElement("h2");
+      heading.textContent = question.selectedOptions[0].textContent.split(" · ").slice(1).join(" · ");
+      content.prepend(heading);
+    }
+    content.scrollTop = 0;
+  }
+
+  function choose(index, section) {
+    if (visible[index] === section) return;
+    const other = 1 - index;
+    if (visible[other] === section) {
+      visible[other] = visible[index];
+      visible[index] = section;
+      renderPane(other);
+    } else {
+      visible[index] = section;
+    }
+    renderPane(index);
+  }
+
+  question.addEventListener("change", () => {
+    for (const index of panes.keys()) renderPane(index);
+  });
+
+  for (const [index, { picker }] of panes.entries()) {
+    picker.addEventListener("change", () => choose(index, picker.value));
+  }
+
+  function resize(percent) {
+    split = Math.round(Math.max(25, Math.min(75, percent)));
+    workspace.style.setProperty("--left", split + "%");
+    divider.setAttribute("aria-valuenow", split);
+  }
+  function resizeAt(clientX) {
+    const bounds = workspace.getBoundingClientRect();
+    resize((clientX - bounds.left) / bounds.width * 100);
+  }
+  divider.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0 || divider.hasAttribute("data-resizing")) return;
+    divider.setPointerCapture(event.pointerId);
+    divider.dataset.resizing = "";
+    resizeAt(event.clientX);
+  });
+  divider.addEventListener("pointermove", (event) => {
+    if (divider.hasPointerCapture(event.pointerId)) resizeAt(event.clientX);
+  });
+  divider.addEventListener("lostpointercapture", () => { delete divider.dataset.resizing; });
+  divider.addEventListener("dblclick", () => resize(50));
+  divider.addEventListener("keydown", (event) => {
+    const positions = { ArrowLeft: split - 3, ArrowRight: split + 3, Home: 25, End: 75 };
+    if (!Object.hasOwn(positions, event.key)) return;
+    event.preventDefault();
+    resize(positions[event.key]);
+  });
+
+  workspace.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-walk-step]");
+    if (!button) return;
+    const walkthrough = button.closest(".walkthrough");
+    const frames = [...walkthrough.querySelectorAll(".walk-frame")];
+    const current = frames.findIndex((frame) => !frame.hidden);
+    const next = current + Number(button.dataset.walkStep);
+    if (next < 0 || next >= frames.length) return;
+
+    frames[current].hidden = true;
+    frames[next].hidden = false;
+    const previousButton = walkthrough.querySelector('[data-walk-step="-1"]');
+    const nextButton = walkthrough.querySelector('[data-walk-step="1"]');
+    previousButton.disabled = next === 0;
+    nextButton.disabled = next === frames.length - 1;
+    walkthrough.querySelector("output").textContent = (next + 1) + " / " + frames.length;
+    if (button.disabled) (next === 0 ? nextButton : previousButton).focus();
+  });
+
+  workspace.addEventListener("click", async (event) => {
+    const button = event.target.closest("[data-wrap], [data-copy]");
+    if (!button) return;
+    const viewer = button.closest(".code-viewer");
+    if (button.hasAttribute("data-wrap")) {
+      const wrap = viewer.dataset.wrap !== "true";
+      viewer.dataset.wrap = String(wrap);
+      button.setAttribute("aria-pressed", String(wrap));
+      return;
+    }
+
+    const original = viewer.querySelector("pre");
+    const clone = original.cloneNode(true);
+    clone.querySelectorAll(".linenos").forEach((line) => line.remove());
+    try {
+      await navigator.clipboard.writeText(clone.textContent.replace(/^\n/, ""));
+      button.textContent = "Copied";
+      status.textContent = "C++ code copied";
+      setTimeout(() => { button.textContent = "Copy code"; }, 1200);
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(original);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      status.textContent = "Code selected. Use your browser’s copy shortcut.";
+    }
+  });
+
+  setThemeLabel();
+  for (const index of panes.keys()) renderPane(index);
+})();
+
+  </script>
+</body>
+</html>

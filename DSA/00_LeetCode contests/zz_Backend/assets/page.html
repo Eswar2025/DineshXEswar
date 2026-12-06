@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>$title · Contest Review</title>
+  <script>
+    try {
+      if (localStorage.getItem("dsa-contest-theme") === "light") document.documentElement.dataset.theme = "light";
+    } catch {}
+  </script>
+  <style>
+$css
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <h1>$title</h1>
+      <label class="sr-only" for="question-nav">Question</label>
+      <select id="question-nav" class="question-picker">
+$options
+      </select>
+      <button id="theme" class="theme-button" type="button" aria-label="Switch to light mode" title="Switch to light mode">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="theme-sun">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/>
+          </g>
+          <path class="theme-moon" d="M20.9 13.3A9 9 0 0 1 10.7 3.1 9 9 0 1 0 20.9 13.3Z"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <div id="workspace" class="workspace">
+      <section id="left-pane" class="pane" aria-label="Left pane">
+        <div class="pane-bar">
+          <label class="sr-only" for="left-section">Left pane section</label>
+          <select id="left-section">
+            <option value="question">Question</option>
+            <option value="optimal">Optimal solution</option>
+            <option value="dinesh">Dinesh's solution</option>
+            <option value="eswar">Eswar's solution</option>
+          </select>
+        </div>
+        <div class="pane-content" tabindex="0" aria-label="Left pane content"></div>
+      </section>
+
+      <div id="divider" class="divider" role="separator" tabindex="0" aria-label="Resize panes" aria-controls="left-pane" aria-orientation="vertical" aria-valuemin="25" aria-valuemax="75" aria-valuenow="50"></div>
+
+      <section id="right-pane" class="pane" aria-label="Right pane">
+        <div class="pane-bar">
+          <label class="sr-only" for="right-section">Right pane section</label>
+          <select id="right-section">
+            <option value="question">Question</option>
+            <option value="optimal" selected>Optimal solution</option>
+            <option value="dinesh">Dinesh's solution</option>
+            <option value="eswar">Eswar's solution</option>
+          </select>
+        </div>
+        <div class="pane-content" tabindex="0" aria-label="Right pane content"></div>
+      </section>
+    </div>
+    <p id="status" class="sr-only" role="status"></p>
+  </main>
+
+$sections
+  <script>
+$js
+  </script>
+</body>
+</html>
