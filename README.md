@@ -27,7 +27,8 @@ DineshXEswar/
 ├── Accenture/                   # Assessment and internship preparation
 ├── Eswar_December_Plan.md       # Eswar's 5-30 Dec 2026 study plan
 ├── design.md                    # Older layout rules for HTML guides (colors superseded)
-├── CLAUDE.md                    # Context and working instructions for assistants
+├── AGENTS.md                    # Shared instructions for coding assistants
+├── CLAUDE.md                    # Identical copy of the shared instructions
 └── README.md
 ```
 
@@ -133,4 +134,4 @@ git push origin master
 - Explain the big picture first, use simple language, and bring a concrete example or failing case when discussing a doubt.
 - Larger learning guides are self-contained offline HTML files. Follow the look of the three handbooks: true-black dark mode, flat pastel accents, pill-shaped controls, and no gradients.
 
-Assistant-specific context and Git rules are in [CLAUDE.md](CLAUDE.md). Assistants should commit, push, or merge only within the actions explicitly requested by Dinesh.
+Shared assistant guidance and Git rules are in [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md). Each person creates a local `Aboutme.md` at the repo root with their name, current focus, and preferred help. Git ignores this file, so Dinesh and Eswar can keep different copies. In a new chat, give the assistant the task or contest number and let it open the files it needs.

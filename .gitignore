@@ -26,6 +26,9 @@ node_modules/
 # Local project data
 /DEV/Projects/Split_Expenses/app/AI/data/
 
+# Personal workspace context
+/Aboutme.md
+
 # Environment / secrets
 .env
 .env.*

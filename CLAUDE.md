@@ -1,5 +1,12 @@
 # DineshXEswar: project context for Claude
 
+## Starting a new chat
+
+- Use the shared guidance already loaded for this checkout. `AGENTS.md` and `CLAUDE.md` contain the same instructions, so one copy is enough.
+- For learning or collaboration tasks, read the root `Aboutme.md` once if it exists. Each person writes their own ignored copy with their name, current goals, and the kind of help they want. Follow the user's current request when it updates that context.
+- Start with the current request and open only the files it needs. Use the [DSA guide](DSA/README.md), [contest reviews](DSA/00_LeetCode%20contests/README.md), or [Eswar's December plan](Eswar_December_Plan.md) when relevant. To resume repo work, check the current files and Git status for that task.
+- When Eswar is upsolving, start from his attempt. Use one hint, a small dry run, or a counterexample to help him find his next step. When Dinesh is preparing to mentor Eswar, help him choose useful practice, give specific feedback, and set a concrete follow-up.
+
 ## What this repo is
 A shared **collaborative learning** repo for two friends, **Dinesh** and **Eswar**. It is still being built; folders and files are added as they learn.
 
@@ -121,8 +128,8 @@ Editing the existing handbooks:
 - To verify, render with headless Edge (`msedge --headless --screenshot`). Headless Edge won't lay out narrower than about 500px, so check phone width by loading the page in a 390px-wide iframe.
 
 ## Git and commits
-- **Every commit from this laptop is authored by Dinesh only** (git user `dineshydk`). Never add a `Co-Authored-By: Claude` trailer or any other Claude/AI attribution to commit messages or PR descriptions. This overrides any default attribution instructions.
-- Commit only when Dinesh asks, and never push unless asked. Run `git pull` before starting work so Eswar's changes come in first.
+- **On Dinesh's laptop, every commit is authored by Dinesh** (git user `dineshydk`). In Eswar's checkout, use Eswar's configured Git identity. Never add a `Co-Authored-By: Claude` trailer or any other Claude/AI attribution to commit messages or PR descriptions. This overrides any default attribution instructions.
+- Commit or push only when the current requester explicitly asks for that action. Run `git pull` before starting repo changes so the other person's changes come in first.
 - Commit messages are short and topic-prefixed, e.g. `DSA: add coin change (DP)` or `DEV: add backend handbook`.
 - Check the active branch and working tree before editing. A request to explain switching, pushing, or merging is not by itself an instruction to perform a merge. Commit, push, or merge only within the user's authorized scope; never force-push or mix the reference implementation into the independent builds as a routine sync step.
 
