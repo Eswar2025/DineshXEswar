@@ -50,13 +50,17 @@ Accenture/                                   # Accenture assessment/internship p
 
 ## LeetCode problems and contest reviews
 
-Use the explanation, C++, and visual guidance below whenever Dinesh shares a LeetCode problem for review.
+### Gemini-assisted post-contest workflow
 
-- For a contest, put the supplied statements, examples, and constraints in the contest's question Markdown files. Keep each contest folder beside `zz_Backend` in `DSA/00_LeetCode contests`. Preserve Dinesh's and Eswar's personal attempts and label any shared reference code as the optimal solution.
-- Paste personal submissions verbatim. Add feedback under `### Review by AI` at the bottom of each author's section. Discuss correctness, complexity, and concrete edge cases. Mark the review as pending when an attempt is still needed.
-- In each optimal solution, start with the idea in plain English. Explain why it works and give the time and extra space costs. Use student-friendly C++ with `#include <bits/stdc++.h>`, familiar containers and loops, and the judge's method signature. Choose the simplest implementation that meets the constraints. If Dinesh provides a reference solution, use it as the basis for the explanation.
-- Use the offline HTML review to show the algorithm on a concrete input. For graphs, draw the relevant connections or grid openings and show the search frontier or chosen path step by step. Use array states, tables, or local diagrams when they fit the question. Keep each visual tied to the example and explain what its steps mean in the Markdown.
-- Keep the contest number, question picker, and theme toggle in the navbar. Use the two pane dropdowns to compare the question, optimal solution, and personal attempts. Rebuild the HTML from Markdown and verify the walkthroughs, C++ examples, and edge cases.
+After a LeetCode contest ends, Dinesh supplies each question's copied text, his own submission, and Gemini's optimal approach with its worked example. Eswar can provide his own submission later from his checkout. Gemini proposes the approach and dry run. Codex (GPT-6.2 or a later model) plans the review, verifies the material, and builds the offline HTML preview.
+
+1. **File the question.** Open the contest's `qN.md` under `DSA/00_LeetCode contests/<contest>/`. Each contest folder sits beside `zz_Backend`. Put the supplied text under `## Question`, preserving the examples, constraints, and judge requirements.
+2. **Paste each submission verbatim.** Put Dinesh's code under `## Dinesh's solution` and Eswar's under `## Eswar's solution` when he shares it. Keep the code, comments, and formatting as supplied. For a requested review, put feedback under `### Review by AI` below that author's code and focus on correctness, complexity, and concrete edge cases.
+3. **Use Gemini's approach for the optimal section.** Understand and verify it against the constraints and judge signature. Put the plain-English approach, correctness reasoning, time and extra space costs, and any supplied C++ under `## Optimal solution`. Keep the C++ student-friendly with familiar containers and `#include <bits/stdc++.h>`. Correct any material mismatch between the code, explanation, and example, and tell the user what needed correction.
+4. **Turn the worked example into a preview.** Put it under `### Worked example`. Start with Gemini's input and expected answer, then trace the actual implementation. Show the state changes that explain the key decision, such as a BFS frontier, a cheaper route, a redundant DSU merge, or a DP choice. Group routine steps where their individual details add little. Codex chooses the visual and prepares the state frames. The example and trace are enough to build the preview.
+5. **Build and verify the page.** Use the existing [contest builder and walkthrough format](DSA/00_LeetCode%20contests/README.md). Keep the navbar and two-pane comparison layout. Rebuild the offline HTML from Markdown and check that the question, submissions, and walkthrough appear in the right panes. Verify the trace's final answer against the solution and check relevant edge cases. Rebuild again when Eswar's submission is added.
+
+Use the same plain-English explanation, C++, and worked-example guidance for other LeetCode reviews.
 
 ## Frontend preparation for Eswar
 
