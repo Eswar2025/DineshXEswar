@@ -1,0 +1,974 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>C++ for DSA · DineshXEswar</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0b0c;
+      --surface: #18181b;
+      --raised: #222226;
+      --code: #111113;
+      --line: #34343b;
+      --text: #f6f6f4;
+      --body: #cfcfd4;
+      --muted: #a7a7b0;
+      --lavender: #c9b8ff;
+      --lime: #e3f58a;
+      --sky: #97e6f2;
+      --peach: #ffc2a8;
+      --ink: #111113;
+      --tint: #24212f;
+      --link: #d6caff;
+      --radius: 22px;
+      --header: 70px;
+      font-family: Inter, system-ui, sans-serif;
+    }
+
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #f2f2ee;
+      --surface: #fff;
+      --raised: #ebebe6;
+      --code: #f4f2f8;
+      --line: #d6d4dd;
+      --text: #111113;
+      --body: #3a3a40;
+      --muted: #63636b;
+      --tint: #efeaff;
+      --link: #4a32ad;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-padding-top: calc(var(--header) + 18px); }
+    body { margin: 0; background: var(--bg); color: var(--body); line-height: 1.6; }
+    h1, h2, h3, h4 { color: var(--text); line-height: 1.15; }
+    h1 { margin: 0; font-size: clamp(2.65rem, 6vw, 4.8rem); letter-spacing: -.065em; }
+    h2 { margin: 0 0 .45rem; font-size: clamp(1.8rem, 4vw, 2.65rem); letter-spacing: -.045em; }
+    h3 { margin: 0 0 .65rem; font-size: 1.36rem; letter-spacing: -.025em; }
+    h4 { margin: 1.35rem 0 .45rem; font-size: 1.05rem; }
+    p { margin: 0 0 .8rem; }
+    p:last-child, ul:last-child, ol:last-child { margin-bottom: 0; }
+    strong { color: var(--text); }
+    a { color: var(--link); text-underline-offset: .18em; }
+    :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    ol, ul { margin: .45rem 0 .85rem; padding-inline-start: 1.3rem; }
+    li + li { margin-top: .35rem; }
+    code { font: .92em ui-monospace, Consolas, monospace; }
+    :not(pre) > code { color: var(--link); overflow-wrap: anywhere; }
+    pre {
+      margin: .8rem 0;
+      padding: 1rem;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--code);
+      color: var(--text);
+      line-height: 1.55;
+      tab-size: 4;
+    }
+    .skip { position: fixed; z-index: 5; top: .5rem; left: 1rem; transform: translateY(-150%); }
+    .skip:focus { transform: none; }
+
+    .top {
+      position: sticky;
+      z-index: 3;
+      top: 0;
+      border-bottom: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .top-inner {
+      min-height: var(--header);
+      max-width: 1500px;
+      padding: .55rem clamp(.85rem, 3vw, 2rem);
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .65rem;
+    }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; color: var(--text); text-decoration: none; }
+    .mark {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      flex: none;
+      border-radius: 14px;
+      background: var(--lavender);
+      color: var(--ink);
+      font: 800 1.04rem ui-monospace, Consolas, monospace;
+      letter-spacing: -.13em;
+      padding-right: .13em;
+    }
+    .brand strong { display: block; font-size: .96rem; line-height: 1.2; }
+    .brand small { display: block; color: var(--muted); font-size: .76rem; }
+    .actions { display: flex; align-items: center; gap: .5rem; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: .35rem .85rem;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--text);
+      font: inherit;
+      font-size: .85rem;
+      font-weight: 650;
+      text-decoration: none;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .pill:hover:not(:disabled) { border-color: var(--link); }
+    .pill.primary { background: var(--lavender); border-color: var(--lavender); color: var(--ink); }
+    .pill.primary:hover { filter: brightness(.95); }
+    .pill:disabled { opacity: .45; cursor: default; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 218px minmax(0, 1fr);
+      align-items: start;
+      gap: clamp(1.25rem, 3vw, 2.75rem);
+      max-width: 1500px;
+      margin: auto;
+      padding: 1.35rem clamp(.85rem, 3vw, 2rem) 4rem;
+    }
+    .layout.nav-closed { grid-template-columns: minmax(0, 1fr); }
+    .toc {
+      position: sticky;
+      top: calc(var(--header) + 1.35rem);
+      max-height: calc(100dvh - var(--header) - 2.7rem);
+      overflow-y: auto;
+      padding: .8rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+    .toc h2 { margin: .35rem .6rem .65rem; font-size: .81rem; letter-spacing: 0; }
+    .toc ul { margin: 0; padding: 0; list-style: none; }
+    .toc li + li { margin-top: .12rem; }
+    .toc a { display: block; padding: .38rem .6rem; border-radius: 12px; font-size: .86rem; color: var(--body); text-decoration: none; }
+    .toc a:hover, .toc a[aria-current="location"] { color: var(--link); background: var(--tint); }
+    .toc .sub a { padding-inline-start: 1.15rem; }
+    main { width: 100%; max-width: 1080px; justify-self: center; min-width: 0; }
+    main > section + section { margin-top: clamp(2.1rem, 5vw, 3.7rem); }
+    .intro { max-width: 66ch; }
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: clamp(1.25rem, 3.7vw, 3rem);
+      align-items: center;
+      padding: clamp(1.3rem, 4.3vw, 3rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--tint);
+    }
+    .hero h1 span { color: var(--link); }
+    .hero .lead { max-width: 42ch; margin: 1rem 0; font-size: clamp(1rem, 2vw, 1.15rem); }
+    .hero .actions { flex-wrap: wrap; }
+    .session { padding: 1.15rem 1.25rem; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; }
+    .session h2 { margin-bottom: .7rem; font-size: 1.15rem; letter-spacing: -.02em; }
+    .session ol { list-style: none; padding: 0; }
+    .session li { padding-left: .8rem; border-left: 3px solid var(--lime); font-size: .89rem; }
+    .session li:nth-child(2) { border-color: var(--sky); }
+    .session li:nth-child(3) { border-color: var(--peach); }
+    .session li + li { margin-top: .7rem; }
+    .session .follow-up { margin-top: .8rem; color: var(--muted); font-size: .82rem; }
+
+    .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin-top: 1rem; }
+    .card {
+      min-width: 0;
+      padding: clamp(1rem, 2.5vw, 1.65rem);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+    }
+    .reference { font-size: .93rem; }
+    .reference h3 { display: flex; align-items: center; gap: .65rem; }
+    .reference h3::before { content: ""; flex: none; width: .65rem; height: .65rem; border-radius: 50%; background: var(--accent, var(--lavender)); }
+    .reference > dl { margin: 0; }
+    .reference dt { margin-top: .65rem; font-weight: 650; color: var(--text); }
+    .reference dd { margin: .12rem 0 0; }
+    .reference p:last-child { margin-top: .7rem; }
+    .reference.wide { grid-column: 1 / -1; }
+    .reference.wide .tree-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 1.25rem; }
+    .lime { --accent: var(--lime); }
+    .sky { --accent: var(--sky); }
+    .peach { --accent: var(--peach); }
+    .deeper { margin-top: 1rem; color: var(--muted); font-size: .87rem; }
+
+    .examples { display: grid; gap: 1rem; margin-top: 1rem; }
+    #recursion-dp .card { margin-top: 1rem; }
+    .example h3 { display: flex; flex-wrap: wrap; align-items: center; column-gap: .75rem; row-gap: .45rem; }
+    .chip { padding: .28em .75em; border-radius: 999px; background: var(--accent, var(--lavender)); color: var(--ink); font-size: .72rem; font-weight: 760; letter-spacing: 0; }
+    .chip code { color: inherit; }
+    .columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+    .callout { margin: 1rem 0; padding: .85rem 1rem; border-radius: 12px; background: var(--tint); border-left: 3px solid var(--accent, var(--lavender)); }
+    .cost { color: var(--muted); font-size: .88rem; }
+    details { border: 1px solid var(--line); border-radius: 12px; margin-top: .8rem; background: var(--raised); }
+    summary { padding: .7rem .9rem; color: var(--text); font-weight: 650; cursor: pointer; }
+    details > pre { margin: 0 .65rem .65rem; }
+    .table-wrap { overflow: auto; margin: .7rem 0; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: .91rem; }
+    th, td { padding: .54rem .78rem; vertical-align: top; }
+    th { background: var(--raised); color: var(--text); }
+    tbody td { border-top: 1px solid var(--line); }
+    td:first-child { color: var(--text); }
+    .trace { margin: .8rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: 16px; background: var(--code); }
+    .trace h4 { margin-top: 0; }
+    .trace-bar { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; }
+    .trace-count { font-size: .85rem; color: var(--muted); }
+    .trace-frame { min-height: 7.6rem; margin: .65rem 0 0; }
+    .trace-frame > strong { display: block; margin-bottom: .45rem; }
+    .values { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; padding: 0; }
+    .values li { margin: 0; min-width: 2.3rem; padding: .26rem .45rem; text-align: center; border: 1px solid var(--line); border-radius: 9px; background: var(--raised); color: var(--text); font: .94rem ui-monospace, Consolas, monospace; }
+    .values li:first-child { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+    .dp-steps { padding-inline-start: 1.5rem; }
+    .dp-steps li + li { margin-top: .85rem; }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: minmax(0, 1fr); padding-top: 1rem; }
+      .toc { position: static; max-height: none; }
+      .nav-ready .toc {
+        position: fixed;
+        z-index: 2;
+        top: calc(var(--header) + .6rem);
+        inset-inline: clamp(.85rem, 3vw, 2rem);
+        max-height: calc(100dvh - var(--header) - 1.2rem);
+        box-shadow: 0 15px 32px #0005;
+      }
+      .toc ul { display: flex; flex-wrap: wrap; gap: .15rem; }
+      .toc li + li { margin: 0; }
+      .toc .sub a { padding-inline-start: .6rem; }
+    }
+    @media (max-width: 650px) {
+      .hero, .card-grid, .columns, .reference.wide .tree-grid { grid-template-columns: minmax(0, 1fr); }
+      .hero { align-items: start; }
+      .top .practice-link { display: none; }
+      .card { padding: .95rem; }
+      th, td { padding: .45rem .5rem; }
+    }
+    @media (max-width: 350px) {
+      .top-inner { gap: .35rem; padding-inline: .55rem; }
+      .top .pill { padding-inline: .35rem; font-size: .75rem; }
+      .brand { gap: .4rem; }
+      .mark { width: 34px; height: 34px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip pill" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#start">
+        <span class="mark" aria-hidden="true">&gt;✦&lt;</span>
+        <span><strong>DineshXEswar</strong><small>C++ refresher</small></span>
+      </a>
+      <div class="actions">
+        <a class="pill practice-link" href="practice-log.html">Practice log</a>
+        <button class="pill" type="button" id="nav-toggle" aria-controls="toc" aria-expanded="true" hidden>Topics</button>
+        <button class="pill" type="button" id="theme-toggle" hidden>Light mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout" id="layout">
+    <nav class="toc" id="toc" aria-label="Topics">
+      <h2>On this page</h2>
+      <ul>
+        <li><a href="#start">How to use this guide</a></li>
+        <li><a href="#quick-reference">Quick reference</a></li>
+        <li class="sub"><a href="#types">Types and arithmetic</a></li>
+        <li class="sub"><a href="#conditions">Conditions and loops</a></li>
+        <li class="sub"><a href="#sequences">Arrays, vectors, strings</a></li>
+        <li class="sub"><a href="#lookup">Maps and sets</a></li>
+        <li class="sub"><a href="#adaptors">Queues, stacks, heaps</a></li>
+        <li class="sub"><a href="#algorithms">Common algorithms</a></li>
+        <li class="sub"><a href="#trees-graphs">Tree and graph syntax</a></li>
+        <li><a href="#worked-questions">Worked questions</a></li>
+        <li class="sub"><a href="#queue">Queue</a></li>
+        <li class="sub"><a href="#stack">Stack</a></li>
+        <li class="sub"><a href="#priority-queue">Priority queue</a></li>
+        <li class="sub"><a href="#map">Map</a></li>
+        <li class="sub"><a href="#accumulate">Accumulate</a></li>
+        <li><a href="#recursion-dp">Recursion to DP</a></li>
+      </ul>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="start" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">C++ for <span>DSA</span></h1>
+          <p class="lead">Refresh the syntax you reach for in a problem, then try it on an attempt of your own.</p>
+          <div class="actions">
+            <a class="pill primary" href="#quick-reference">Open quick reference</a>
+            <a class="pill" href="#worked-questions">Worked questions</a>
+          </div>
+        </div>
+        <aside class="session" aria-labelledby="session-title">
+          <h2 id="session-title">A 30-minute Meet session</h2>
+          <ol>
+            <li><strong>5 min.</strong> Open a recent attempt. Explain the idea and find the first line that slowed you down.</li>
+            <li><strong>15 min.</strong> Scan the notes. Type a map count, a range-based loop, and a queue operation, or swap in the syntax you needed.</li>
+            <li><strong>10 min.</strong> Return to the attempt. Finish that part and explain one choice out loud.</li>
+          </ol>
+          <p class="follow-up">Next session, try that operation from memory. Explore the worked questions whenever you want more practice.</p>
+        </aside>
+      </section>
+
+      <section id="quick-reference" aria-labelledby="reference-title">
+        <h2 id="reference-title">Quick reference</h2>
+        <p class="intro">Examples use C++17 and <code>using namespace std;</code>. Each full program includes the headers it needs. Use the topic links to jump to the operation you’re trying to remember.</p>
+
+        <div class="card-grid">
+          <article class="reference card lime" id="types">
+            <h3>Types and arithmetic</h3>
+            <dl>
+              <dt><code>int</code>, <code>long long</code></dt>
+              <dd>Use <code>int</code> for ordinary indices and counts. Choose <code>long long</code> when sums, products, or distances may exceed the <code>int</code> range.</dd>
+              <dt><code>float</code>, <code>double</code></dt>
+              <dd>Use <code>double</code> for fractional results unless you specifically need <code>float</code>. <code>3.5</code> is a <code>double</code> literal and <code>3.5f</code> is a <code>float</code> literal.</dd>
+              <dt><code>bool</code>, <code>char</code>, <code>string</code></dt>
+              <dd><code>bool ok = true;</code> holds a flag. Use single quotes for a character like <code>'a'</code> and double quotes for text like <code>"abc"</code>.</dd>
+            </dl>
+            <pre><code>int a = 5, b = 2;
+double x = a / b;       // Integer division gives 2.0 here
+double y = 1.0 * a / b; // Double division gives 2.5
+long long product = 1LL * a * b;</code></pre>
+            <p><strong>Widen before multiplying or dividing.</strong> Assignment to a wider type happens after the expression is evaluated.</p>
+          </article>
+
+          <article class="reference card" id="conditions">
+            <h3>Conditions and loops</h3>
+            <dl>
+              <dt><code>if</code> and <code>switch</code></dt>
+              <dd>Use <code>if</code> / <code>else if</code> for comparisons or ranges. Use <code>switch</code> to match a value such as an <code>int</code> or <code>char</code> against fixed cases.</dd>
+              <dt>Indexed, <code>while</code>, and range-based loops</dt>
+              <dd>Use <code>for (int i = 0; i &lt; n; ++i)</code> when you need the index, <code>while (!q.empty())</code> when the queue controls when you stop, and <code>for (int x : nums)</code> for a value from each position.</dd>
+            </dl>
+            <pre><code>switch (move) {           // move is a char
+    case 'L': --col; break;
+    case 'R': ++col; break;
+    default: break;
+}
+for (int&amp; x : nums) ++x;  // Update the original elements</code></pre>
+            <p>Use <code>break</code> to stop before the next case. In a range-based loop, <code>auto x</code> copies an element, <code>auto&amp; x</code> refers to it, and <code>const auto&amp; x</code> reads it without copying.</p>
+          </article>
+
+          <article class="reference card sky" id="sequences">
+            <h3>Arrays, vectors, strings, and pairs</h3>
+            <dl>
+              <dt>Raw array and <code>vector</code></dt>
+              <dd><code>int a[3] = {1, 2, 3};</code> has a fixed size. <code>vector&lt;int&gt; v(n, 0);</code> starts with <code>n</code> zeros. Use <code>v[i]</code>, <code>v.size()</code>, <code>v.empty()</code>, <code>v.push_back(x)</code>, and <code>v.pop_back()</code>.</dd>
+              <dt><code>string</code></dt>
+              <dd>Use <code>s[i]</code>, <code>s.size()</code>, <code>s.push_back('a')</code>, and <code>s.substr(start, length)</code>.</dd>
+              <dt><code>pair</code> and a 2D vector</dt>
+              <dd><code>pair&lt;int, int&gt; cell{2, 3};</code> has <code>cell.first</code> and <code>cell.second</code>. Use <code>vector&lt;vector&lt;int&gt;&gt; grid(rows, vector&lt;int&gt;(cols, 0));</code> for a grid of zeros.</dd>
+            </dl>
+            <p>Valid indices end at <code>size() - 1</code> for a nonempty container. Check <code>empty()</code> before reading <code>back()</code>.</p>
+          </article>
+
+          <article class="reference card peach" id="lookup">
+            <h3>Maps and sets</h3>
+            <dl>
+              <dt>Choose by what you store</dt>
+              <dd>A <code>map</code> stores key–value pairs. A <code>set</code> stores unique keys. Both iterate in sorted key order. Their <code>unordered_</code> versions give average constant-time lookup, with no guaranteed iteration order. The ordered versions give logarithmic lookup.</dd>
+              <dt>Reach for <code>insert</code>, <code>find</code>, and <code>erase</code></dt>
+              <dd>Try <code>freq.insert({5, 1})</code> to add a new key, <code>freq.find(5) != freq.end()</code> to check for it, and <code>freq.erase(5)</code> to remove it. A set takes a plain key, as in <code>seen.insert(5)</code>.</dd>
+            </dl>
+            <pre><code>map&lt;int, int&gt; freq;
+++freq[5];
+for (const auto&amp; [key, count] : freq) {
+    cout &lt;&lt; key &lt;&lt; ' ' &lt;&lt; count &lt;&lt; '\n';
+}</code></pre>
+            <p><code>freq[key]</code> inserts a missing key with value <code>0</code> for a map with <code>int</code> values. Use <code>find</code> to check without changing the map.</p>
+          </article>
+
+          <article class="reference card lime" id="adaptors">
+            <h3>Queues, stacks, and heaps</h3>
+            <dl>
+              <dt><code>queue&lt;int&gt; q</code></dt>
+              <dd>First in, first out. <code>push</code> adds at the back, <code>front</code> reads the oldest, and <code>pop</code> removes it.</dd>
+              <dt><code>stack&lt;int&gt; st</code></dt>
+              <dd>Last in, first out. Use <code>push</code>, <code>top</code>, and <code>pop</code> at the same end.</dd>
+              <dt><code>deque&lt;int&gt; d</code></dt>
+              <dd>Use <code>push_front</code>, <code>push_back</code>, <code>pop_front</code>, and <code>pop_back</code> when you need both ends.</dd>
+              <dt><code>priority_queue&lt;int&gt; pq</code></dt>
+              <dd>Use <code>top</code> to read the highest-priority element. The largest <code>int</code> comes first by default. For the smallest, declare <code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; pq;</code>.</dd>
+            </dl>
+            <p><code>queue</code>, <code>stack</code>, and <code>priority_queue</code> all have <code>empty()</code> and <code>size()</code>. Read the element before calling <code>pop()</code>, which only removes it.</p>
+          </article>
+
+          <article class="reference card" id="algorithms">
+            <h3>Common algorithms</h3>
+            <dl>
+              <dt>Reorder with <code>&lt;algorithm&gt;</code></dt>
+              <dd><code>sort(v.begin(), v.end())</code> sorts ascending and <code>reverse(v.begin(), v.end())</code> reverses in place. For descending order, pass <code>[](int a, int b) { return a &gt; b; }</code> as the third argument to <code>sort</code>.</dd>
+              <dt>Find a boundary in a sorted vector</dt>
+              <dd><code>lower_bound</code> gives the first element <code>&gt;= x</code>. <code>upper_bound</code> gives the first element <code>&gt; x</code>. Use the iterator range followed by <code>x</code>, and check for <code>v.end()</code> before reading the result.</dd>
+              <dt>Compare or add</dt>
+              <dd>Use <code>min(a, b)</code> and <code>max(a, b)</code> for two values. Use <code>accumulate(v.begin(), v.end(), 0LL)</code> from <code>&lt;numeric&gt;</code> to start a sum as <code>long long</code>.</dd>
+            </dl>
+            <p>Iterator ranges include the beginning and stop before the end. To get a boundary index in a vector, subtract <code>v.begin()</code> from the returned iterator.</p>
+          </article>
+
+          <article class="reference wide card sky" id="trees-graphs">
+            <h3>Tree and graph syntax</h3>
+            <div class="tree-grid">
+              <div>
+                <p><strong>Tree.</strong> Check the base case before reading from a pointer. Once <code>node</code> is valid, read its children with <code>node-&gt;left</code> and <code>node-&gt;right</code>.</p>
+                <pre><code>if (node == nullptr) return 0;
+return 1 + max(height(node-&gt;left),
+               height(node-&gt;right));</code></pre>
+              </div>
+              <div>
+                <p><strong>Graph.</strong> For nodes numbered <code>0</code> through <code>n - 1</code>, create one neighbor list per node. For an undirected edge, add both directions.</p>
+                <pre><code>vector&lt;vector&lt;int&gt;&gt; adj(n);
+adj[u].push_back(v);
+adj[v].push_back(u);
+vector&lt;bool&gt; visited(n, false);</code></pre>
+              </div>
+            </div>
+            <p>Pass a read-only adjacency list as <code>const vector&lt;vector&lt;int&gt;&gt;&amp; adj</code> to avoid a copy. For graph BFS, mark a node visited when you enqueue it, so two neighbors can’t enqueue it twice.</p>
+          </article>
+        </div>
+        <p class="deeper">Go deeper with the <a href="10_Trees_and_BST/README.md">Trees and BST problem list</a> and the <a href="16_Graphs/README.md">Graphs problem list</a>.</p>
+      </section>
+
+      <section id="worked-questions" aria-labelledby="worked-title">
+        <h2 id="worked-title">Worked questions</h2>
+        <p class="intro">Read the question, then predict what the data structure should hold after the first few steps. Check the walkthrough before opening the code.</p>
+
+        <div class="examples">
+          <article class="card example sky" id="queue">
+            <h3>Binary tree level-order traversal <span class="chip"><code>queue</code></span></h3>
+            <p><strong>Concept.</strong> A queue keeps items in arrival order. <code>push()</code> adds to the back, <code>front()</code> reads the oldest item, and <code>pop()</code> removes it. Those operations are constant time with the default container.</p>
+            <p><strong>Question.</strong> Given the root of a binary tree, return the node values by level, from left to right. An empty tree returns an empty result.</p>
+            <p><strong>Why a queue fits.</strong> Start by enqueuing the root. Each time you process a node, enqueue its left child and then its right child. The other nodes on the current level are already ahead of those children. Save the queue size <em>before</em> the inner loop so you take exactly the current level’s nodes even as new children arrive.</p>
+            <pre aria-label="Example binary tree"><code>    3
+   / \
+  9   20
+     /  \
+    15   7</code></pre>
+            <div class="table-wrap">
+              <table aria-label="Queue state for each tree level">
+                <thead><tr><th scope="col">Queue at level start</th><th scope="col">Values collected</th><th scope="col">Queue after the level</th></tr></thead>
+                <tbody>
+                  <tr><td><code>[3]</code></td><td><code>[3]</code></td><td><code>[9, 20]</code></td></tr>
+                  <tr><td><code>[9, 20]</code></td><td><code>[9, 20]</code></td><td><code>[15, 7]</code></td></tr>
+                  <tr><td><code>[15, 7]</code></td><td><code>[15, 7]</code></td><td><code>[]</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cost">For <code>n</code> nodes and maximum level width <code>w</code>, time is O(n) and extra space is O(w), excluding the returned levels.</p>
+            <details>
+              <summary>Show the complete C++ queue example</summary>
+              <pre tabindex="0"><code data-program="queue" data-output="3&#10;9 20&#10;15 7">#include &lt;cstddef&gt;
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+struct TreeNode {
+    int val;
+    TreeNode* left = nullptr;
+    TreeNode* right = nullptr;
+};
+
+vector&lt;vector&lt;int&gt;&gt; levelOrder(TreeNode* root) {
+    vector&lt;vector&lt;int&gt;&gt; levels;
+    if (root == nullptr) return levels;
+
+    queue&lt;TreeNode*&gt; pending;
+    pending.push(root);
+
+    while (!pending.empty()) {
+        size_t levelSize = pending.size();
+        vector&lt;int&gt; level;
+
+        for (size_t i = 0; i &lt; levelSize; ++i) {
+            TreeNode* node = pending.front();
+            pending.pop();
+            level.push_back(node-&gt;val);
+
+            if (node-&gt;left != nullptr) pending.push(node-&gt;left);
+            if (node-&gt;right != nullptr) pending.push(node-&gt;right);
+        }
+
+        levels.push_back(level);
+    }
+    return levels;
+}
+
+int main() {
+    TreeNode left{9}, innerLeft{15}, innerRight{7};
+    TreeNode right{20, &amp;innerLeft, &amp;innerRight};
+    TreeNode root{3, &amp;left, &amp;right};
+
+    for (const auto&amp; level : levelOrder(&amp;root)) {
+        bool first = true;
+        for (int value : level) {
+            if (!first) cout &lt;&lt; ' ';
+            cout &lt;&lt; value;
+            first = false;
+        }
+        cout &lt;&lt; '\n';
+    }
+}</code></pre>
+            </details>
+          </article>
+
+          <article class="card example peach" id="stack">
+            <h3>Valid parentheses <span class="chip"><code>stack</code></span></h3>
+            <p><strong>Concept.</strong> A stack reads and removes items in reverse order of arrival. Use <code>push()</code> to put an item on top, <code>top()</code> to read it, and <code>pop()</code> to remove it. Those operations are constant time with the default container.</p>
+            <p><strong>Question.</strong> Given a string containing only <code>()[]{}</code>, decide whether every opening bracket is closed by the right kind in the right order.</p>
+            <p><strong>Why a stack fits.</strong> When brackets are nested, the most recent unmatched opening bracket must close first. Store each opening bracket. At a closing bracket, check the top and pop it only if the pair matches. A closing bracket with an empty stack fails immediately. Any openings left at the end also make the string invalid.</p>
+            <p><strong>Walkthrough.</strong> For <code>{[()]}</code>, reading <code>{[(</code> puts <code>(</code> on top. Then <code>)</code>, <code>]</code>, and <code>}</code> pop those openings in reverse order. For <code>([)]</code>, the first <code>)</code> finds <code>[</code> on top, so the answer is <code>false</code>.</p>
+            <p class="cost">For <code>n</code> characters, time is O(n) and worst-case extra space is O(n).</p>
+            <details>
+              <summary>Show the complete C++ stack example</summary>
+              <pre tabindex="0"><code data-program="stack" data-output="true&#10;false">#include &lt;iostream&gt;
+#include &lt;stack&gt;
+#include &lt;string&gt;
+using namespace std;
+
+bool isValid(const string&amp; brackets) {
+    stack&lt;char&gt; openings;
+
+    for (char ch : brackets) {
+        if (ch == '(' || ch == '[' || ch == '{') {
+            openings.push(ch);
+            continue;
+        }
+
+        if (openings.empty()) return false;
+
+        char opener = openings.top();
+        bool matches = (opener == '(' &amp;&amp; ch == ')') ||
+                       (opener == '[' &amp;&amp; ch == ']') ||
+                       (opener == '{' &amp;&amp; ch == '}');
+        if (!matches) return false;
+        openings.pop();
+    }
+
+    return openings.empty();
+}
+
+int main() {
+    cout &lt;&lt; boolalpha;
+    cout &lt;&lt; isValid("{[()]}") &lt;&lt; '\n';
+    cout &lt;&lt; isValid("([)]") &lt;&lt; '\n';
+}</code></pre>
+            </details>
+          </article>
+
+          <article class="card example lime" id="priority-queue">
+            <h3>Kth largest element <span class="chip"><code>priority_queue</code></span></h3>
+            <p><strong>Concept.</strong> A priority queue gives quick access to whichever item ranks first. Its heap restores that order when you insert or remove an item. Reach for it when items arrive one by one and you repeatedly need the current smallest, largest, or best-scoring item.</p>
+            <div class="columns">
+              <div>
+                <h4>Max-heap</h4>
+                <pre><code>priority_queue&lt;int&gt; largestFirst;</code></pre>
+                <p>The default puts the largest <code>int</code> at <code>top()</code>. Pushing <code>5</code>, <code>2</code>, and <code>8</code> gives top <code>8</code>.</p>
+              </div>
+              <div>
+                <h4>Min-heap</h4>
+                <pre><code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; smallestFirst;</code></pre>
+                <p><code>int</code> is the item type, <code>vector&lt;int&gt;</code> is the storage, and <code>greater&lt;int&gt;</code> puts the smallest item first. The same values give top <code>2</code>.</p>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table aria-label="Priority queue operations and costs">
+                <thead><tr><th scope="col">Operation</th><th scope="col">Use it to</th><th scope="col">Cost</th></tr></thead>
+                <tbody>
+                  <tr><td><code>pq.push(x)</code></td><td>Add an item.</td><td>O(log m) amortized with vector storage</td></tr>
+                  <tr><td><code>pq.top()</code></td><td>Read the first-ranked item.</td><td>O(1)</td></tr>
+                  <tr><td><code>pq.pop()</code></td><td>Remove the first-ranked item. Read it first if you need it.</td><td>O(log m)</td></tr>
+                  <tr><td><code>pq.empty()</code>, <code>pq.size()</code></td><td>Check before reading or popping, or count the items.</td><td>O(1)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="cost"><code>m</code> is the current number of items. Growing the underlying vector can make an individual push more expensive.</p>
+
+            <h4>Ordering pairs and breaking ties</h4>
+            <p>Pairs compare <code>first</code>, then <code>second</code> if the first values tie. A default pair heap puts the largest pair first. For a graph, store <code>{distance, node}</code> in a min-heap to get the smallest distance, then the smallest node ID on ties. Among <code>{4, 9}</code>, <code>{2, 7}</code>, and <code>{2, 3}</code>, the top is <code>{2, 3}</code>.</p>
+            <pre><code>priority_queue&lt;pair&lt;int, int&gt;,
+               vector&lt;pair&lt;int, int&gt;&gt;,
+               greater&lt;pair&lt;int, int&gt;&gt;&gt; pending;</code></pre>
+
+            <h4>Writing a custom comparator</h4>
+            <p>For named fields, write a comparator that returns <code>true</code> when <code>a</code> has lower priority than <code>b</code>. Here a larger distance has lower priority. If distances tie, a larger node ID has lower priority. Use strict comparisons so two equivalent items compare false.</p>
+            <pre><code>struct State {
+    int distance;
+    int node;
+};
+
+struct LowerPriority {
+    bool operator()(const State&amp; a, const State&amp; b) const {
+        if (a.distance != b.distance) return a.distance &gt; b.distance;
+        return a.node &gt; b.node;
+    }
+};
+
+priority_queue&lt;State, vector&lt;State&gt;, LowerPriority&gt; nextNode;</code></pre>
+            <p class="callout"><strong>Quick check.</strong> With the same distances, which comparison would you change to process the largest node ID first? Change the last line of the comparator to <code>return a.node &lt; b.node;</code>.</p>
+
+            <h4>Why a min-heap can find the kth largest value</h4>
+            <p><strong>Question.</strong> Given an array and <code>1 &lt;= k &lt;= n</code>, return the kth largest value. Duplicates count as separate positions. For <code>[3, 2, 1, 5, 6, 4]</code> with <code>k = 2</code>, return <code>5</code>.</p>
+            <p>Keep the largest <code>k</code> values seen so far. Push each new value. If the size becomes <code>k + 1</code>, remove the smallest of those candidates. A min-heap gives direct access to that item. After the last push and possible pop, the smallest of the retained <code>k</code> values is exactly the kth largest value.</p>
+
+            <div class="trace" data-stepper>
+              <h4>Trace <code>[3, 2, 1, 5, 6, 4]</code> with <code>k = 2</code></h4>
+              <p>The values are shown in ascending order. The lime value is <code>top()</code>.</p>
+              <div class="trace-bar" data-controls hidden>
+                <span class="trace-count" data-count aria-live="polite"></span>
+                <div class="actions">
+                  <button class="pill" type="button" data-prev>Previous</button>
+                  <button class="pill primary" type="button" data-next>Next step</button>
+                </div>
+              </div>
+              <div class="trace-frame" data-frame>
+                <strong>Read 3</strong>
+                <ul class="values" aria-label="Heap candidates, smallest first"><li>3</li></ul>
+                <p>Push 3. There is still space for another candidate.</p>
+              </div>
+              <div class="trace-frame" data-frame>
+                <strong>Read 2</strong>
+                <ul class="values" aria-label="Heap candidates, smallest first"><li>2</li><li>3</li></ul>
+                <p>Push 2. The two largest values so far are 3 and 2.</p>
+              </div>
+              <div class="trace-frame" data-frame>
+                <strong>Read 1</strong>
+                <ul class="values" aria-label="Heap candidates, smallest first"><li>2</li><li>3</li></ul>
+                <p>Push 1. The heap has three candidates, so pop 1.</p>
+              </div>
+              <div class="trace-frame" data-frame>
+                <strong>Read 5</strong>
+                <ul class="values" aria-label="Heap candidates, smallest first"><li>3</li><li>5</li></ul>
+                <p>Push 5 and pop 2. The retained values are now 5 and 3.</p>
+              </div>
+              <div class="trace-frame" data-frame>
+                <strong>Read 6</strong>
+                <ul class="values" aria-label="Heap candidates, smallest first"><li>5</li><li>6</li></ul>
+                <p>Push 6 and pop 3. The retained values are now 6 and 5.</p>
+              </div>
+              <div class="trace-frame" data-frame>
+                <strong>Read 4</strong>
+                <ul class="values" aria-label="Heap candidates, smallest first"><li>5</li><li>6</li></ul>
+                <p>Push 4 and pop 4. Return <code>top()</code>, which is <strong>5</strong>.</p>
+              </div>
+            </div>
+
+            <p class="cost">For <code>n</code> values, time is O(n log(k + 1)) and extra space is O(k). The heap holds at most <code>k + 1</code> items before a pop.</p>
+            <details>
+              <summary>Show the complete C++ priority queue example</summary>
+              <pre tabindex="0"><code data-program="priority-queue" data-output="5">#include &lt;cstddef&gt;
+#include &lt;functional&gt;
+#include &lt;iostream&gt;
+#include &lt;queue&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+int kthLargest(const vector&lt;int&gt;&amp; nums, size_t k) {
+    priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt; best;
+
+    for (int x : nums) {
+        best.push(x);
+        if (best.size() &gt; k) best.pop();
+    }
+
+    return best.top();
+}
+
+int main() {
+    vector&lt;int&gt; nums{3, 2, 1, 5, 6, 4};
+    cout &lt;&lt; kthLargest(nums, 2) &lt;&lt; '\n';
+}</code></pre>
+            </details>
+          </article>
+
+          <article class="card example" id="map">
+            <h3>Print frequencies in ascending order <span class="chip"><code>map</code></span></h3>
+            <p><strong>Concept.</strong> A map gives each key one stored value and keeps keys in sorted order. For a frequency table, the input number is the key and the count is the value.</p>
+            <ul>
+              <li><code>freq.insert({4, 1})</code> adds <code>4</code> with count <code>1</code> if the key is missing. An existing count stays as it was.</li>
+              <li><code>++freq[4]</code> increments the saved count. If <code>4</code> is missing, <code>[]</code> first creates it with count <code>0</code>.</li>
+              <li><code>auto it = freq.find(4);</code> looks it up. Check <code>it != freq.end()</code> before reading <code>it-&gt;second</code>.</li>
+              <li><code>for (const auto&amp; [value, count] : freq)</code> reads one pair at a time in ascending key order. The bracketed names are a C++17 structured binding.</li>
+            </ul>
+            <p><strong>Question.</strong> Given <code>[4, 2, 4, -1, 2, 4]</code>, print each distinct integer and its frequency, smallest integer first.</p>
+            <p><strong>Why a map fits.</strong> The integers can be negative or spread far apart. A map stores a count only for each number you actually see. Once you finish counting, the range-based loop prints the keys in the required order.</p>
+            <p><strong>Walkthrough.</strong> The first <code>4</code> creates count <code>1</code>. The next <code>4</code> raises it to <code>2</code>. At the end, print <code>-1 1</code>, <code>2 2</code>, and <code>4 3</code>, one pair per line.</p>
+            <p class="cost">For <code>n</code> numbers and <code>d</code> distinct values, counting takes O(n log(d + 1)), printing takes O(d), and extra space is O(d).</p>
+            <details>
+              <summary>Show the complete C++ map example</summary>
+              <pre tabindex="0"><code data-program="map" data-output="-1 1&#10;2 2&#10;4 3">#include &lt;iostream&gt;
+#include &lt;map&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+map&lt;int, int&gt; frequencies(const vector&lt;int&gt;&amp; nums) {
+    map&lt;int, int&gt; freq;
+    for (int value : nums) {
+        ++freq[value];
+    }
+    return freq;
+}
+
+int main() {
+    vector&lt;int&gt; nums{4, 2, 4, -1, 2, 4};
+    auto freq = frequencies(nums);
+
+    for (const auto&amp; [value, count] : freq) {
+        cout &lt;&lt; value &lt;&lt; ' ' &lt;&lt; count &lt;&lt; '\n';
+    }
+}</code></pre>
+            </details>
+          </article>
+
+          <article class="card example sky" id="accumulate">
+            <h3>Sum an array with a large total <span class="chip"><code>accumulate</code></span></h3>
+            <p><strong>Concept.</strong> <code>accumulate(first, last, initial)</code> from <code>&lt;numeric&gt;</code> walks an iterator range and adds each element into a running total. It starts at <code>initial</code>, and the type of that argument determines the type of the running total. An empty range returns the initial value.</p>
+            <p><strong>Question.</strong> Sum <code>[2000000000, 2000000000, 7]</code>. Each number fits in a 32-bit <code>int</code>, and the running totals fit in <code>long long</code>.</p>
+            <p><strong>Why <code>accumulate</code> fits.</strong> This job is a single pass over the vector. <code>accumulate</code> expresses the same work as a running-total loop in one line. That line needs <code>0LL</code> because starting with <code>0</code> would do the running additions as <code>int</code>. Assigning the result to <code>long long</code> afterward is too late.</p>
+            <p><strong>Walkthrough.</strong> Starting at <code>0LL</code>, the total is <code>2000000000</code>, then <code>4000000000</code>, then <code>4000000007</code>.</p>
+            <p class="cost">For <code>n</code> elements, time is O(n) and extra space is O(1).</p>
+            <details>
+              <summary>Show the complete C++ accumulate example</summary>
+              <pre tabindex="0"><code data-program="accumulate" data-output="4000000007">#include &lt;iostream&gt;
+#include &lt;numeric&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+long long sumValues(const vector&lt;int&gt;&amp; nums) {
+    return accumulate(nums.begin(), nums.end(), 0LL);
+}
+
+int main() {
+    vector&lt;int&gt; nums{2000000000, 2000000000, 7};
+    cout &lt;&lt; sumValues(nums) &lt;&lt; '\n';
+}</code></pre>
+            </details>
+          </article>
+        </div>
+        <p class="deeper">Go deeper by trying an example from scratch, then recording your approach in the <a href="practice-log.html">DSA practice log</a>.</p>
+      </section>
+
+      <section id="recursion-dp" aria-labelledby="dp-title">
+        <h2 id="dp-title">From recursion to DP</h2>
+        <p class="intro">Work through Climbing Stairs one decision at a time. Define what a call returns, trace the repeated calls, and then add a table to remember their answers.</p>
+
+        <article class="card example peach">
+          <h3>Climbing stairs</h3>
+          <p><strong>Question.</strong> You start at stair <code>0</code> and want to reach stair <code>n</code> exactly. Each move climbs one or two stairs. How many different sequences of moves can reach <code>n</code>? Landing at the destination with no moves left counts as one successful sequence.</p>
+
+          <ol class="dp-steps">
+            <li><strong>Spot the smaller problem.</strong> From any stair, you have the same two choices. If you take one step first, the rest of the question is “how many ways are there from the next stair?” Taking two steps first leaves the same kind of question from a different stair. Add the answers because their first moves are different.</li>
+            <li><strong>Define exactly what the index means.</strong> <code>ways(i)</code> counts paths <em>from the current stair <code>i</code> to stair <code>n</code></em>. The original question is <code>ways(0)</code>. In C++ we pass <code>n</code> as well, and it stays the same in each call. At <code>n = 4</code>, you can finish from stair 2 by taking <code>1 + 1</code> or <code>2</code>, so <code>ways(2) = 2</code>.</li>
+            <li><strong>Decide when to stop.</strong> If <code>i == n</code>, return <code>1</code> because this path landed exactly at the goal. If <code>i &gt; n</code>, return <code>0</code> because this path overshot. Both checks happen before making another call or indexing the table.</li>
+            <li><strong>Write the recursive calls.</strong> At every stair below <code>n</code>, return <code>ways(i + 1) + ways(i + 2)</code>. Each call advances toward a base case. For <code>n = 4</code>, both <code>0 → 1 → 2</code> and <code>0 → 2</code> reach stair 2. The answer from there is the same for both paths, so plain recursion recomputes it.</li>
+            <li><strong>Give each repeated state a slot.</strong> Make <code>vector&lt;long long&gt; dp(n, -1)</code> for stairs <code>0</code> through <code>n - 1</code>. These are the stairs that need recursive work. The destination and overshoots are handled by the base cases. <code>dp[i]</code> stores the answer for stair <code>i</code>, and <code>-1</code> means it hasn’t been computed yet.</li>
+            <li><strong>Check, compute, and save.</strong> After the base cases, return <code>dp[i]</code> if it already holds an answer. Otherwise ask the same two recursive questions, store their sum in <code>dp[i]</code>, and return it. Pass <code>dp</code> by reference so both branches can reuse the same table.</li>
+          </ol>
+
+          <div class="trace" data-stepper>
+            <h4>Fill the memo table for <code>n = 4</code></h4>
+            <p>Explore the one-step branch first. Entries below run from stair <code>0</code> to stair <code>3</code>.</p>
+            <div class="trace-bar" data-controls hidden>
+              <span class="trace-count" data-count aria-live="polite"></span>
+              <div class="actions">
+                <button class="pill" type="button" data-prev>Previous</button>
+                <button class="pill primary" type="button" data-next>Next step</button>
+              </div>
+            </div>
+            <div class="trace-frame" data-frame>
+              <strong>Follow the first branch</strong>
+              <p><code>dp = [-1, -1, -1, -1]</code></p>
+              <p><code>ways(0)</code> calls <code>ways(1)</code>, then the recursion continues to <code>ways(2)</code> and <code>ways(3)</code>.</p>
+            </div>
+            <div class="trace-frame" data-frame>
+              <strong>Save the answer for stair 3</strong>
+              <p><code>dp = [-1, -1, -1, 1]</code></p>
+              <p><code>ways(4)</code> returns 1 and <code>ways(5)</code> returns 0. Their sum gives <code>dp[3] = 1</code>.</p>
+            </div>
+            <div class="trace-frame" data-frame>
+              <strong>Save the answer for stair 2</strong>
+              <p><code>dp = [-1, -1, 2, 1]</code></p>
+              <p>The call from stair 2 already has <code>ways(3) = 1</code>. Its second branch reaches stair 4 and returns 1, so <code>dp[2] = 2</code>.</p>
+            </div>
+            <div class="trace-frame" data-frame>
+              <strong>Reuse an answer at stair 1</strong>
+              <p><code>dp = [-1, 3, 2, 1]</code></p>
+              <p>The first branch returned 2 from stair 2. The second branch calls <code>ways(3)</code>, which reads <code>dp[3] = 1</code>, so <code>dp[1] = 3</code>.</p>
+            </div>
+            <div class="trace-frame" data-frame>
+              <strong>Return the answer for stair 0</strong>
+              <p><code>dp = [5, 3, 2, 1]</code></p>
+              <p>The first branch returned 3 from stair 1. The second reads <code>dp[2] = 2</code>. Save and return <strong>5</strong>.</p>
+            </div>
+          </div>
+
+          <div class="columns">
+            <div>
+              <h4>Plain recursion</h4>
+              <p>Make the two calls whenever you’re below the destination. The time grows exponentially because many calls revisit the same stair. The call stack uses O(n) space. Try this version on small inputs.</p>
+              <details>
+                <summary>Show the complete recursive program</summary>
+                <pre tabindex="0"><code data-program="recursion" data-output="5">#include &lt;iostream&gt;
+using namespace std;
+
+long long ways(int i, int n) {
+    if (i == n) return 1;
+    if (i &gt; n) return 0;
+
+    long long oneStep = ways(i + 1, n);
+    long long twoSteps = ways(i + 2, n);
+    return oneStep + twoSteps;
+}
+
+int main() {
+    cout &lt;&lt; ways(0, 4) &lt;&lt; '\n';
+}</code></pre>
+              </details>
+            </div>
+            <div>
+              <h4>Top-down DP</h4>
+              <p>Compute each stair below <code>n</code> once, then reuse the saved value. The time is O(n). The table and recursive call stack each use O(n) space.</p>
+              <details>
+                <summary>Show the complete memoized program</summary>
+                <pre tabindex="0"><code data-program="memo" data-output="5">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+using namespace std;
+
+long long ways(int i, int n, vector&lt;long long&gt;&amp; dp) {
+    if (i == n) return 1;
+    if (i &gt; n) return 0;
+    if (dp[i] != -1) return dp[i];
+
+    long long oneStep = ways(i + 1, n, dp);
+    long long twoSteps = ways(i + 2, n, dp);
+    dp[i] = oneStep + twoSteps;
+    return dp[i];
+}
+
+int main() {
+    int n = 4;
+    vector&lt;long long&gt; dp(n, -1);
+    cout &lt;&lt; ways(0, n, dp) &lt;&lt; '\n';
+}</code></pre>
+              </details>
+            </div>
+          </div>
+          <p class="callout"><strong>Teach it back.</strong> What does <code>dp[2]</code> mean? Why does landing exactly on <code>n</code> contribute one? When solving a new problem, include every piece of information that can change the answer in the state. Here the current stair is enough because the destination stays fixed.</p>
+        </article>
+        <p class="deeper">Go deeper by solving <a href="https://leetcode.com/problems/climbing-stairs/">Climbing Stairs</a> from a blank editor.</p>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const layout = document.getElementById('layout');
+    const toc = document.getElementById('toc');
+    const navToggle = document.getElementById('nav-toggle');
+    const tocLinks = [...toc.querySelectorAll('a')];
+    const narrowLayout = matchMedia('(max-width: 900px)');
+
+    function setNavigation(open) {
+      toc.hidden = !open;
+      layout.classList.toggle('nav-closed', !open);
+      navToggle.setAttribute('aria-expanded', String(open));
+    }
+
+    function markCurrentTopic() {
+      const current = location.hash || '#start';
+      for (const link of tocLinks) {
+        if (link.hash === current) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+
+    layout.classList.add('nav-ready');
+    navToggle.hidden = false;
+    setNavigation(!narrowLayout.matches);
+    navToggle.addEventListener('click', () => setNavigation(toc.hidden));
+    narrowLayout.addEventListener('change', () => setNavigation(!narrowLayout.matches));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && narrowLayout.matches && !toc.hidden) {
+        setNavigation(false);
+        navToggle.focus();
+      }
+    });
+    window.addEventListener('hashchange', markCurrentTopic);
+    markCurrentTopic();
+
+    for (const link of tocLinks) {
+      link.addEventListener('click', (event) => {
+        if (!narrowLayout.matches || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const target = document.getElementById(link.hash.slice(1));
+        setNavigation(false);
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      });
+    }
+
+    const themeToggle = document.getElementById('theme-toggle');
+    const themeKey = 'dineshxeswar-cpp-refresher-theme';
+
+    function setTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      themeToggle.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
+    }
+
+    try {
+      if (localStorage.getItem(themeKey) === 'light') setTheme('light');
+    } catch {
+      // The default theme works when browser storage is unavailable.
+    }
+
+    themeToggle.hidden = false;
+    themeToggle.addEventListener('click', () => {
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+      setTheme(theme);
+      try {
+        localStorage.setItem(themeKey, theme);
+      } catch {
+        // Theme switching still works for this page visit.
+      }
+    });
+
+    for (const trace of document.querySelectorAll('[data-stepper]')) {
+      const frames = [...trace.querySelectorAll('[data-frame]')];
+      const counter = trace.querySelector('[data-count]');
+      const previous = trace.querySelector('[data-prev]');
+      const next = trace.querySelector('[data-next]');
+      let index = 0;
+
+      function showFrame() {
+        frames.forEach((frame, position) => { frame.hidden = position !== index; });
+        counter.textContent = `Step ${index + 1} of ${frames.length}`;
+        previous.disabled = index === 0;
+        next.disabled = index === frames.length - 1;
+      }
+
+      previous.addEventListener('click', () => {
+        index -= 1;
+        showFrame();
+        if (previous.disabled) next.focus({ preventScroll: true });
+      });
+      next.addEventListener('click', () => {
+        index += 1;
+        showFrame();
+        if (next.disabled) previous.focus({ preventScroll: true });
+      });
+      showFrame();
+      trace.querySelector('[data-controls]').hidden = false;
+    }
+  </script>
+</body>
+</html>
