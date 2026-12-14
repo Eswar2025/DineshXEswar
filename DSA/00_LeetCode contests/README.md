@@ -8,6 +8,8 @@ Open a review in Chrome or Edge. Pick a question in the navbar and choose what t
 
 ## Add a contest
 
+To request a full contest review, share all four questions, your attempts, and the optimal approaches in one note. The AI automatically assigns the question work to two or three agents when available, then checks their work and builds the offline review. [Contest review workflow](../../AGENTS.md#gemini-assisted-post-contest-workflow)
+
 From the repo root, install the build tools once.
 
 ```powershell
@@ -20,7 +22,7 @@ python -m pip install -r "DSA/00_LeetCode contests/zz_Backend/requirements.txt"
    python "DSA/00_LeetCode contests/zz_Backend/contest.py" new weekly 123
    ```
 
-2. After the contest, fill `q1.md` through `q4.md` from the four screenshots. Give each file the real problem title on its first line. Keep the four section headings so the builder can find them. Use fenced `cpp` blocks for code. Put screenshots or diagrams you want to display inside the contest folder and link to them with relative Markdown paths.
+2. After the contest, fill `q1.md` through `q4.md` from the supplied statements or screenshots. Give each file the real problem title on its first line. Keep the four section headings so the builder can find them. Use fenced `cpp` blocks for code. Put screenshots or diagrams you want to display inside the contest folder and link to them with relative Markdown paths.
 3. Add your own approach and code under your name. Add the optimal approach and its complexity for comparison. You can leave any section blank while its notes are pending.
 4. Build the review and open `weekly-123/index.html` from this folder. Run the same command again after changing the Markdown.
 
