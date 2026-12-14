@@ -740,26 +740,151 @@ progress::-moz-progress-bar { background:var(--pastel); }
 @media(max-width:760px) { .brand-logo { width:34px; height:34px; } }
 @media print { .brand-logo { filter:none; } .hero h1 span { color:var(--primary); background:none; } }
 </style>
+<style id="diary-voice">
+/* Keep hindsight separate from what the developer knew at the entry's timestamp. */
+.topic .hindsight {
+  --voice:#5840a6;
+  margin:16px 0 0;
+  padding:12px 16px;
+  border-inline-start:3px solid var(--voice);
+  border-radius:0 12px 12px 0;
+  background:#f4f1fc;
+  break-inside:avoid;
+}
+:root[data-theme="dark"] .hindsight { --voice:var(--lavender); background:#252230; }
+.hindsight strong {
+  display:block;
+  color:var(--voice);
+  font-size:11px;
+  line-height:1.5;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-bottom:5px;
+}
+.hindsight p { margin:0; }
+@media print {
+  :root[data-theme] .hindsight { --voice:#444; background:transparent; }
+}
+<style id="diary-reading">
+#reader { display:inline-flex; align-items:center; gap:0; min-height:36px; padding:8px 13px; border:1px solid var(--line-strong); }
+#reader[aria-pressed="true"] { color:var(--ink); background:var(--lime); border-color:var(--lime); }
+#reader svg { width:16px; height:16px; flex:none; }
+#reader span { display:inline-block; margin-left:5px; }
+#contract-errors .tw table { min-width:0; }
+#contract-errors th, #contract-errors td code { white-space:nowrap; }
+#contract-errors :is(td,th) { padding:10px 8px; }
+#contract-errors { container-type:inline-size; }
+@container (max-width:420px) {
+  #contract-errors thead { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  #contract-errors :is(table,tbody) { display:block; }
+  #contract-errors tr { display:grid; grid-template-columns:auto 1fr; gap:6px 12px; padding:12px 14px; }
+  #contract-errors tr+tr { border-top:1px solid var(--line); }
+  #contract-errors td { border:0; padding:0; font-size:13px; background:none; }
+  #contract-errors td:first-child { font-weight:700; color:var(--text); }
+  #contract-errors td:last-child { grid-column:1/-1; }
+}
+.topic, .stage-head>div, .story-controls label { min-width:0; }
+.topic, .story-scene, .story-controls, .stage-head { overflow-wrap:anywhere; }
+.topic p, .topic li, .stage-head .lead { font-size:15px; line-height:1.75; }
+.topic .when { font:500 12px/1.6 var(--mono); }
+.topic .from-hb { font-size:12px; }
+.topic pre, .story-player pre { white-space:pre-wrap; overflow-wrap:anywhere; tab-size:2; }
+.topic pre code { white-space:inherit; overflow-wrap:anywhere; }
+#story-heading { font-weight:600; }
+#story-heading small { display:block; font-weight:400; color:var(--muted); font-size:13px; margin:4px 0 0 20px; }
+.story-player[open] #story-heading small { display:none; }
+.topic a:focus-visible, summary:focus-visible { outline:2px solid var(--primary); outline-offset:3px; }
+.top #theme, .top .menu-toggle, .hero .btn-secondary { background:var(--surface); color:var(--text); border-color:var(--line-strong); }
+body.reader-view .back-top { display:none; }
+.topic .tw { overflow-x:auto; }
+.topic .tw.can-scroll::before { content:"Scroll across for more →"; display:block; position:sticky; left:0; font-size:11px; color:var(--accent-ink); background:var(--accent-soft); padding:6px 12px; }
+.topic th { word-break:normal; }
+.topic td, .topic th { font-size:13px; }
+.topic .tw table { min-width:340px; }
+.topic.wide .tw table { min-width:500px; }
+.topic .tw th { font-size:10px; }
+section.stage, .topic, #replay { scroll-margin-top:10px; }
+body.reader-view section.stage { max-width:800px; margin-inline:auto; }
+body.reader-view .stage .grid { grid-template-columns:minmax(0,1fr); }
+body.reader-view .topic p:not(.when,.from-hb), body.reader-view .topic li { font-size:16px; line-height:1.8; }
+body.reader-view .topic pre { font-size:13px; }
+body.reader-view .kp-pet { display:none; }
+.court-sketch { padding:14px; background:var(--surface-2); border-radius:14px; margin:16px 0; }
+.court-sketch figcaption { color:var(--muted); font:12px/1.6 var(--mono); margin-bottom:8px; }
+.court-sketch table { width:100%; min-width:0; table-layout:fixed; }
+.court-sketch :is(th,td) { text-align:center; padding:8px 2px; font-size:12px; letter-spacing:0; text-transform:none; }
+.court-sketch span { background:var(--lime); color:var(--ink); padding:4px 10px; border-radius:30px; }
+.diary-key { font-size:14px; color:var(--body); margin:0 0 20px; line-height:1.8; }
+.diary-key strong { display:block; color:var(--text); }
+.diary-key b { color:#5840a6; }
+:root[data-theme="dark"] .diary-key b { color:var(--lavender); }
+body.searching .diary-key { display:none; }
+.diary-extra { margin-top:16px; }
+.diary-extra summary, .story-player summary, .predict summary { cursor:pointer; color:var(--text); font-weight:600; }
+.diary-extra summary { font-size:14px; color:var(--primary); }
+.diary-extra[open] summary, .story-player[open] summary { margin-bottom:14px; }
+.story-player summary { font-size:16px; }
+.story-player { padding:19px 22px; }
+.story-controls select { width:100%; max-width:100%; }
+.story-track li[data-state="blocked"] { background:var(--peach); color:var(--ink); }
+.story-player #story-track li[aria-current]:not([data-state="blocked"]) { background:var(--lime); color:var(--ink); }
+.predict { padding:18px 22px; margin-top:18px; background:var(--accent-soft); border:1px solid var(--accent-line); border-radius:18px; }
+.predict summary { font-size:15px; line-height:1.55; display:block; list-style:none; }
+.predict summary span::before { content:"+"; margin-right:7px; font-size:15px; }
+.predict[open] summary span::before { content:"−"; }
+.predict summary span { display:block; color:var(--accent-ink); font-size:11px; letter-spacing:1px; text-transform:uppercase; margin-bottom:5px; }
+.predict summary::marker { color:var(--primary); }
+.predict p { margin:10px 0 0; font-size:15px; line-height:1.75; }
+.predict + .deeper { margin-top:12px; }
+body.searching :is(.predict,.deeper,.pager) { display:none; }
+@media(max-width:980px) {
+  .top #reader span { display:none; }
+  #reader { width:36px; padding:0; justify-content:center; flex:none; }
+}
+@media(max-width:760px) {
+  .topic { padding:18px; }
+  .topic .tw table { min-width:0; }
+  .topic.wide .tw table { min-width:0; }
+  #stack-table .tw table, #contract-endpoints .tw table { min-width:440px; }
+  .topic .tw { scrollbar-width:thin; }
+  .topic .tw td { overflow-wrap:normal; }
+  .topic .tw td code { overflow-wrap:anywhere; }
+  .topic td, .topic th { padding:9px 7px; font-size:12px; }
+  .topic .tw th { font-size:10px; }
+  .story-controls label { flex-basis:100%; }
+  .story-controls button.btn { flex:1 1 42%; }
+  .story-player, .predict { padding:16px; }
+  .story-player .story-track { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .topic pre { padding:14px 12px; }
+  .topic .when { font-size:11px; }
+  .story-player .story-track li { font-size:10px; }
+}
+@media(max-width:385px) { .top-inner { gap:6px; } .brand-copy span { display:none; } .brand { gap:4px; } }
+@media(max-width:352px) { .brand .brand-copy { display:none; } }
+@media print { #reader { display:none; } .topic .tw table, .topic.wide .tw table { min-width:0; } }
+</style>
+</style>
 </head>
 <body><a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="top-inner"><a class="brand" href="#top">DineshXEswar<span>Project</span></a><div class="search"><input id="q" type="search" placeholder="Search this handbook" aria-label="Search topics" autocomplete="off"></div><button class="btn" id="theme" type="button">Dark mode</button></div></header>
+<header class="top"><div class="top-inner"><a class="brand" href="#top">DineshXEswar<span>Project</span></a><div class="search"><input id="q" type="search" placeholder="Search this handbook" aria-label="Search topics" autocomplete="off"></div><button class="btn" id="reader" type="button" aria-pressed="false" title="Reader mode · one column, larger text, no floating pet" aria-label="Reader mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg><span>Reader mode</span></button><button class="btn" id="theme" type="button">Dark mode</button></div></header>
 <div class="layout" id="top"><nav class="toc" id="toc" aria-label="Stages"></nav><main id="main">
-<section class="hero"><p class="label">Dinesh and Eswar · A senior developer's build diary</p><h1>Courtside, a build diary</h1><p class="lead">A first-person story of building a real booking website without letting AI write the code. You sit beside a senior developer from the first phone call to two weeks after launch: what they asked, what they drew on paper, why the database came first, where the plan broke, and how each bug was found and fixed. About half of every chapter points back to a Frontend or Backend handbook topic, so you can see where each idea gets used.</p><div class="stats"><div><b id="n-stages">0</b><span>Chapters in order</span></div><div><b id="n-topics">0</b><span>Diary entries</span></div><div><b>11</b><span>Real bugs, found and fixed</span></div><div><b>1</b><span>Website, idea to launch</span></div></div></section>
+<section class="hero"><p class="label">Dinesh and Eswar · A senior developer's build diary</p><h1>Courtside, a build diary</h1><p class="lead">Two families turned up for the same court at 7 AM. Meera asked me to build a booking site. This fictional diary follows seven weeks of decisions, mistakes and fixes, from our first phone call to the club’s second week online.</p><div class="stats"><div><b id="n-stages">0</b><span>Chapters in order</span></div><div><b id="n-topics">0</b><span>Diary entries</span></div><div><b>7</b><span>Weeks in the diary</span></div><div><b>1</b><span>Website, idea to launch</span></div></div></section>
 
-<section class="story-player" aria-labelledby="story-heading">
-<p class="label">Interactive request story</p><h2 id="story-heading">Follow one booking</h2>
-<p class="story-intro">Pick a scenario and step through the files a booking passes through. It is a local simulation of the finished app from the diary. Nothing is sent to a server.</p>
-<div class="story-controls"><label>Scenario<select id="story-scenario"><option value="success">Member books a free slot</option><option value="taken">Slot taken a moment earlier</option><option value="limit">Member already has 2 upcoming bookings</option><option value="invalid">Time outside opening hours</option><option value="signed-out">Signed out, no session</option></select></label>
+<details class="story-player" id="replay">
+<summary id="story-heading">Follow one booking <small>Optional walkthrough of the finished app. Open after the diary to replay the decisions.</small></summary>
+<p class="story-intro">It’s Friday, December 4 at 7 PM in India. Try a booking, then change one thing and predict where the request will stop. This offline simulation uses the finished app’s rules. No data leaves the page.</p>
+<div class="story-controls"><label>Scenario<select id="story-scenario"><option value="success">Member books a free slot</option><option value="repeat">Same booking requested twice</option><option value="taken">Slot taken a moment earlier</option><option value="limit">Member already has 2 upcoming bookings</option><option value="paused">Court closed for maintenance</option><option value="invalid">Time outside opening hours</option><option value="signed-out">Signed out, no session</option></select></label>
 <button class="btn" id="story-prev" type="button">← Previous</button><button class="btn btn-primary" id="story-next" type="button">Next step →</button><button class="btn" id="story-play" type="button">Play flow</button><button class="btn" id="story-reset" type="button">Restart</button></div>
 <ol class="story-track" id="story-track"><li><b>01</b>Click</li><li><b>02</b>Request</li><li><b>03</b>Session</li><li><b>04</b>Validation</li><li><b>05</b>Rules</li><li><b>06</b>Database</li><li><b>07</b>Response</li><li><b>08</b>Screen</li></ol>
 <div class="story-scene" role="status" aria-live="polite" aria-atomic="true"><p class="label" id="story-file"></p><h3 id="story-title"></h3><p id="story-description"></p><a id="story-chapter" href="#api">Read the diary entry →</a></div>
-<pre class="wrap"><code id="story-output"></code></pre><progress id="story-progress" max="8" value="1" aria-label="Request story progress"></progress></section>
+<pre class="wrap"><code id="story-output"></code></pre><progress id="story-progress" max="8" value="1" aria-label="Request story progress"></progress></details>
 
-<section id="map"><div class="map-head"><p class="label">The project roadmap</p><h2>Follow the build, day by day</h2><p class="lead">Each big box is a chapter in the order it happened. Small boxes are diary entries. Expand the roadmap to jump anywhere.</p></div><div class="roadmap" id="roadmap"><svg class="edges" aria-hidden="true"></svg><ol class="rows" id="rows"></ol></div></section>
+<section id="map"><div class="map-head"><p class="label">The project roadmap</p><h2>Follow the build, day by day</h2><p class="lead">Read the entries in order, then try each chapter’s question before revealing the answer. The code examples are excerpts. You can follow along without installing anything. Use the book button for larger text in a single column.</p></div><div class="roadmap" id="roadmap"><svg class="edges" aria-hidden="true"></svg><ol class="rows" id="rows"></ol></div></section>
 
 <!-- ============ 1 CALL ============ -->
 <section class="stage" id="call" data-title="The phone call">
-<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 1 · Monday</div><h2>The phone call <small>understand the problem before any code</small></h2><p class="lead">Every project starts with a person who has a problem. My first job is to understand it well enough to explain it back. No editor is open yet.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
+<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 1 · Monday</div><h2>The phone call <small>understand the problem before any code</small></h2><p class="lead">I put my laptop aside and picked up a pen. By the end of the call I wanted to be able to tell Meera, in her words, what we had to fix.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
+<p class="diary-key"><strong>Reading the diary</strong> The times tell you when I was doing the work. In the lavender <b>Looking back</b> notes, I’m telling you what I learned later.</p>
 <div class="grid">
 <article class="topic" id="call-problem" data-node data-label="The WhatsApp chaos"><p class="when">Monday, 10:30 AM</p><h3>The WhatsApp chaos</h3>
 <p class="say"><b>Meera, club secretary</b>“We have four badminton courts and about 120 members. People book by messaging the club WhatsApp group. Twice last month two families turned up for the same court at 7 AM. Can you make us a website?”</p>
@@ -770,35 +895,42 @@ progress::-moz-progress-bar { background:var(--pastel); }
 <p>Most bugs I have shipped came from a question I didn't ask. So I asked these on the call and wrote down the answers:</p>
 <ul>
 <li><b>How long is a booking?</b> Always one hour, starting on the hour.</li>
-<li><b>Opening hours?</b> 6 AM to 10 PM, every day. So 16 slots per court per day.</li>
-<li><b>How far ahead can people book?</b> Up to 7 days. New days open at 7 PM each evening.</li>
+<li><b>Opening hours?</b> 6 AM to 10 PM in India. The last match starts at 9 PM. That gives us 16 one-hour slots per court, or 64 a day.</li>
+<li><b>How far ahead?</b> We agreed to use calendar dates in India. At 7 PM each day, the date seven days ahead opens. At 6:59 PM on Friday, the last open date is Thursday. One minute later, next Friday opens.</li>
 <li><b>Limits?</b> At most 2 upcoming bookings per member, so nobody hoards Saturday mornings.</li>
-<li><b>Who manages things?</b> Meera and one other person can block courts for maintenance and cancel any booking.</li>
+<li><b>Maintenance?</b> Meera and one other admin can pause new bookings for a whole court. Existing bookings stay on the list so the admins can contact members before canceling them.</li>
 <li><b>Payments?</b> Members pay a monthly fee at the desk. No online payment.</li>
 </ul>
-<p>That last answer saved weeks. Online payment would have meant a payment gateway, refunds, and failed-payment states. Asking was free.</p>
+<p>That last answer crossed three items off my page. We could leave payment collection, failed payments and refunds to the desk.</p>
 </article>
 <article class="topic" id="call-brief" data-node data-label="A one-page brief"><p class="when">Monday, 2:00 PM</p><h3>A one-page brief</h3>
-<p>I turned the notes into one page with three lists and sent it to Meera to confirm. Getting “yes, that's right” in writing prevents arguments later.</p>
+<p>I turned my notes into three lists and sent them to Meera. She read “Later” as a promise. I meant “we’ll decide after launch.” We agreed on that distinction before I estimated any work.</p>
 <div class="tw"><table><thead><tr><th>Must have (version 1)</th><th>Later</th><th>Not doing</th></tr></thead><tbody>
 <tr><td>Sign up and log in</td><td>Waitlist for full slots</td><td>Online payments</td></tr>
 <tr><td>See a day's grid: 4 courts × 16 hours</td><td>Email reminders</td><td>Mobile app</td></tr>
 <tr><td>Book a free slot, cancel my own</td><td>Usage reports for the committee</td><td>Chat between members</td></tr>
 <tr><td>Admin: block a court, cancel any booking</td><td></td><td></td></tr>
 </tbody></table></div>
-<p>The “Not doing” list matters as much as the first. It is what I point to when a new idea shows up in week 3.</p>
+<p>The “Not doing” list gave us a way to protect the time we needed for reliable bookings.</p>
+<aside class="hindsight" role="note"><strong>Looking back</strong>
+<p>When the mobile app came up again in week 7, I already had my answer in writing.</p>
+</aside>
 </article>
 <article class="topic" id="call-success" data-node data-label="Success I can test"><p class="when">Monday, 3:00 PM</p><h3>Success I can test</h3>
-<p>“It works” is not a test. I wrote these sentences so I can check each one later:</p>
+<p>Meera replied, “Yes, that’s the first version.” I wrote down what we would actually try together before launch. These are our <b>acceptance criteria</b>.</p>
 <ul>
 <li>Two people trying to book the same court and hour: exactly one gets it, the other sees a clear message.</li>
 <li>A member can't cancel someone else's booking, even by editing the request by hand.</li>
 <li>A member with 2 upcoming bookings can't make a third.</li>
 <li>Times show in Indian time for everyone, wherever the server runs.</li>
 </ul>
-<p>The first and fourth lines turned into the two hardest bugs of the project. I didn't know that yet.</p>
+<aside class="hindsight" role="note"><strong>Looking back</strong>
+<p>I had no idea how much time I’d spend on the first and fourth checks. The two hardest bugs were hiding in those lines.</p>
+</aside>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>Meera says “no more clashes.” What would you ask two members to try?</summary>
+<p>Have them confirm the same court and hour together. Check both screens and the saved list. One member should see a confirmation, the other should see that the slot is taken, and there should be one active reservation.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Read the first chapters of <a href="https://basecamp.com/shapeup" target="_blank" rel="noopener">Shape Up</a> for a calm way to shape a problem and set boundaries before building.</p>
 </section>
 
@@ -807,13 +939,25 @@ progress::-moz-progress-bar { background:var(--pastel); }
 <header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 1 · Tuesday</div><h2>Paper before code <small>screens, flows and the first slice</small></h2><p class="lead">Drawing is cheaper than coding. A sketch shows missing screens and missing data before they cost anything.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
 <div class="grid">
 <article class="topic" id="paper-screens" data-node data-label="Five screens on paper"><p class="when">Tuesday, 9:30 AM</p><h3>Five screens on paper</h3>
-<p>I drew boxes on paper, not in a design tool. Five screens covered the whole brief:</p>
+<p>I drew five boxes on paper. I started with the one Meera would use to settle a dispute. Could she tell who had Court 2 at 7 AM?</p>
 <ol><li><b>Log in / sign up</b></li><li><b>Day grid:</b> date picker on top, courts as columns, hours as rows, free slots clickable.</li><li><b>Confirm booking:</b> a small dialog, “Court 2, Sat 7 AM. Book?”</li><li><b>My bookings:</b> upcoming list with Cancel buttons.</li><li><b>Admin:</b> the same grid, plus “block” and “cancel anyone” actions.</li></ol>
-<p>While drawing the grid I noticed the screen needs to show <b>who</b> booked a slot only to admins. Members just see “taken”. That one note became a rule in the API later.</p>
+<p>Here’s the corner of the grid I drew for Ravi. Each cell represents one hour. I circled the slot he wanted.</p>
+<figure class="court-sketch">
+<figcaption>Saturday · Ravi’s view · India time</figcaption>
+<table><thead><tr><th scope="col">Start</th><th scope="col">Court 1</th><th scope="col">Court 2</th></tr></thead>
+<tbody><tr><th scope="row">6 AM</th><td>Free</td><td>Taken</td></tr>
+<tr><th scope="row">7 AM</th><td>Taken</td><td><span>Free</span></td></tr>
+<tr><th scope="row">8 AM</th><td>Free</td><td>Free</td></tr></tbody></table>
+</figure>
+<p>I drew the same cell again after Ravi booked. Ravi sees <b>Yours</b>, Sana sees <b>Taken</b>, and Meera sees <b>Ravi</b>. One booking, three views.</p>
+<aside class="hindsight" role="note"><strong>Looking back</strong>
+<p>That sketch changed what the server sent back. A member’s copy of the grid never needed another member’s name.</p>
+</aside>
 <p class="from-hb"><span>From the handbooks</span><a href="../Frontend/Frontend_Handbook.html#html-semantic">Semantic HTML</a><a href="../Frontend/Frontend_Handbook.html#layout-grid">CSS grid</a><a href="../Frontend/Frontend_Handbook.html#react-components">Thinking in components</a></p>
 </article>
 <article class="topic" id="paper-flow" data-node data-label="Walk the main flow"><p class="when">Tuesday, 11:00 AM</p><h3>Walk the main flow</h3>
-<p>Then I walked one member through the screens and wrote what happens at each arrow:</p>
+<p>“You’re Ravi,” I told Meera. “You tap Free. Before you confirm, Sana books it. What should happen?” Meera pointed to the grid. “Show me what’s still free. Don’t make me start again.”</p>
+<p>I drew the paths below. <b>POST</b> is the request the browser sends when Ravi asks the server to save a booking.</p>
 <pre><code>open site ─► not logged in? ─► login ─► day grid (today)
 day grid ─► click free slot ─► confirm ─► POST booking
    ├─ success ─► grid refreshes, slot shows "yours"
@@ -822,36 +966,42 @@ day grid ─► click free slot ─► confirm ─► POST booking
 <p>Every arrow that can fail needs a message on screen. Writing the failures now means the frontend gets error states from day one, not as an afterthought.</p>
 </article>
 <article class="topic" id="paper-slice" data-node data-label="The walking skeleton"><p class="when">Tuesday, 2:00 PM</p><h3>The walking skeleton</h3>
-<p>I don't build the whole frontend, then the whole backend. I build one thin path through <b>every</b> layer first, called a walking skeleton:</p>
+<p>My first milestone is one small feature that works all the way through the app. People call this a <b>walking skeleton</b>. I wrote the route on a sticky note.</p>
 <p class="callout">Log in → see today's grid → book one slot → see it as “yours”.</p>
-<p>It touches the database, the API, login, the UI and the connection between them. If any layer has a wrong assumption, I find out in week 1, not week 4.</p>
+<p>I can rehearse the clicks on paper today. I’ll call it working when Ravi can refresh the browser and still see “Yours” because the booking was saved in the database.</p>
 <div class="note tradeoff"><b>Tradeoff</b><p>The skeleton looks ugly for days. That's fine. A pretty screen with no working backend hides problems; an ugly screen that really books a court exposes them.</p></div>
 </article>
 <article class="topic" id="paper-order" data-node data-label="Why the database comes first"><p class="when">Tuesday, 4:00 PM</p><h3>Why the database comes first</h3>
-<p>My build order is <b>data → API contract → API → login → UI → connect them → deploy</b>. The reason is dependency: the UI shows what the API returns, and the API returns what the database stores. If I start with screens, I invent data shapes that the database later can't support.</p>
-<p>It isn't a strict waterfall. Each step takes hours, not weeks, and I loop back when something doesn't fit. The order just means I'm usually building on something that already exists.</p>
+<p>I drew a line between three boxes. The <b>frontend</b> is the screen Ravi touches. The <b>backend</b> decides whether he can book. The <b>database</b> remembers the decision. The API is the agreement about how the screen asks the backend and what it gets back.</p>
+<p>I sketched the screens first to learn what data they need. For the working version, I’ll start with the data, agree on the API, then build the server and wire up the screens.</p>
+<p>I left space on the paper for corrections. A missing field on a screen can send me straight back to the database design.</p>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>Ravi sees “Free” at 6:55 AM. Is the court his yet?</summary>
+<p>No. The grid shows what was free when it loaded. He still has to confirm, and the server must decide using the latest bookings. That’s why Meera asked for a refreshed grid if he misses out.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Read about the <a href="https://wiki.c2.com/?WalkingSkeleton" target="_blank" rel="noopener">walking skeleton</a> idea, then sketch the five screens of any app you use daily.</p>
 </section>
 
 <!-- ============ 3 STACK ============ -->
 <section class="stage" id="stack" data-title="Choosing boring tools">
-<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 1 · Wednesday</div><h2>Choosing boring tools <small>every choice has a reason and a cost</small></h2><p class="lead">I pick tools I already know well, which are popular enough that errors are searchable. Exciting new tools are for side projects, not for a club that needs it working.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
+<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 1 · Wednesday</div><h2>Choosing boring tools <small>every choice has a reason and a cost</small></h2><p class="lead">Meera asked what would happen if I was away when the site broke. I pictured another developer opening the project for the first time. Could they run it and find the booking rule before the club opened?</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
 <div class="grid">
 <article class="topic wide" id="stack-table" data-node data-label="The decision table"><p class="when">Wednesday, 9:00 AM</p><h3>The decision table</h3>
 <div class="tw"><table><thead><tr><th>Part</th><th>Picked</th><th>Considered</th><th>Why this one, here</th></tr></thead><tbody>
-<tr><td>UI</td><td>React + TypeScript, built with Vite</td><td>Next.js</td><td>A separate API keeps the browser/server boundary visible. Next.js would also work; I map it in the last chapter.</td></tr>
-<tr><td>API</td><td>Node.js + Express 5</td><td>Fastify, NestJS</td><td>Small, well known, enough for ~15 endpoints.</td></tr>
+<tr><td>UI</td><td>React + TypeScript, built with Vite</td><td>Next.js</td><td>I can build the screen with sample data while the server takes shape.</td></tr>
+<tr><td>API</td><td>Node.js + Express 5</td><td>Fastify, NestJS</td><td>I can follow a request from its URL to one small function.</td></tr>
 <tr><td>Database</td><td>PostgreSQL</td><td>MongoDB</td><td>Bookings are relational (user, court, time) and need a uniqueness rule the database can enforce.</td></tr>
-<tr><td>Data access</td><td>Prisma</td><td>Raw SQL with <code>pg</code>, Drizzle</td><td>Fast CRUD with types. I drop to raw SQL in a migration when Prisma can't express something.</td></tr>
-<tr><td>Login</td><td>Sessions in Postgres, bcrypt hashes</td><td>JWT, Auth0/Clerk</td><td>One website on one domain, so cookies are simple, and logout really logs out.</td></tr>
+<tr><td>Data access</td><td>Prisma 6</td><td>Raw SQL with <code>pg</code>, Drizzle</td><td>I get typed queries for everyday reads and writes. I can still use SQL to change the database structure.</td></tr>
+<tr><td>Login</td><td>Sessions in Postgres, bcrypt hashes</td><td>JWT, Auth0/Clerk</td><td>The server can end a session when a member logs out.</td></tr>
 <tr><td>Validation</td><td>Zod</td><td>Hand-written checks</td><td>One schema checks input and gives TypeScript types.</td></tr>
 </tbody></table></div>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#orm-levels">Driver vs ORM</a><a href="../Backend/Backend_Handbook.html#auth-sessions">Sessions</a><a href="../Backend/Backend_Handbook.html#auth-jwt">JWT</a><a href="../Backend/Backend_Handbook.html#db-types">SQL vs NoSQL</a><a href="../Frontend/Frontend_Handbook.html#tool-vite">Vite</a></p>
 </article>
 <article class="topic" id="stack-not" data-node data-label="What I left out"><p class="when">Wednesday, 10:00 AM</p><h3>What I left out, on purpose</h3>
-<ul><li><b>Redis:</b> no measured need for a cache yet.</li><li><b>WebSockets:</b> the grid can refresh itself; nobody needs millisecond updates for a badminton court.</li><li><b>Microservices:</b> one API, one database, one worker later. That's plenty.</li><li><b>Docker in development:</b> optional; a local Postgres install is enough.</li></ul>
+<ul><li><b>Redis:</b> no measured need for a cache yet.</li><li><b>WebSockets:</b> the grid can refresh itself; nobody needs millisecond updates for a badminton court.</li><li><b>Microservices:</b> one API and one database. That's plenty.</li><li><b>Docker in development:</b> optional; a local Postgres install is enough.</li></ul>
+<aside class="hindsight" role="note"><strong>Looking back</strong>
+<p>I added a background worker in week 5, when confirmation emails started slowing down bookings.</p>
+</aside>
 <div class="note habit"><b>Senior habit</b><p>Every tool you add is something to install, update, monitor and explain. I add one only when I can name the problem it fixes.</p></div>
 </article>
 <article class="topic" id="stack-repo" data-node data-label="Repository layout"><p class="when">Wednesday, 11:30 AM</p><h3>Repository layout</h3>
@@ -875,14 +1025,18 @@ day grid ─► click free slot ─► confirm ─► POST booking
       api.ts         one fetch wrapper
       pages/         Login, Day, MyBookings, Admin
       components/    DayGrid, SlotButton, Toast</code></pre>
-<p>Folders follow features (bookings, courts, auth), not file types. When I fix a booking bug, everything I need is in one folder.</p>
+<p>A <b>repository</b> is the project folder and its history. I split it into <code>web</code> for the browser and <code>api</code> for the server. Within each one, I grouped files that change together.</p>
+<p>I traced a pretend bug report through the folders. If a booking says “full” on an empty court, I’ll start at <code>web/src/api.ts</code> to see the request, follow it into <code>bookings/routes.ts</code>, then check the decision in <code>service.ts</code>.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#arch-layers">Layers</a><a href="../Backend/Backend_Handbook.html#node-env">Environment variables</a></p>
 </article>
 <article class="topic" id="stack-readme" data-node data-label="README on day one"><p class="when">Wednesday, 12:00 PM</p><h3>README on day one</h3>
-<p>Before writing app code, I wrote the README: how to install, which Node version, how to create the database, how to start both halves. I update it whenever a step changes.</p>
+<p>Before writing app code, I opened a blank README. I wrote the steps I expected a teammate to follow, from installing Node to starting both halves. I’ll test those instructions from a clean checkout once the pieces exist.</p>
+<p>I make each change on a short-lived Git branch so it can be reviewed separately. A commit saves a checkpoint. In the review notes I write what changed, how I checked it and what I’m still unsure about. Even working alone, I can read that note tomorrow with fresh eyes.</p>
 <p>The reason is selfish. In three months I'll have forgotten all of it, and “future me” is the first stranger who reads this repository.</p>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>The club wants a faster grid. What would justify adding another tool?</summary>
+<p>Measure a slow request first. Find where the time goes and compare the same request after the smallest change. Extra infrastructure needs a benefit that’s worth maintaining.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Read <a href="https://mcfunley.com/choose-boring-technology" target="_blank" rel="noopener">Choose boring technology</a>. Then write your own decision table for a project idea, with a “considered” column.</p>
 </section>
 
@@ -893,19 +1047,27 @@ day grid ─► click free slot ─► confirm ─► POST booking
 <article class="topic" id="schema-nouns" data-node data-label="Nouns become tables"><p class="when">Wednesday, 2:00 PM</p><h3>Nouns become tables</h3>
 <p>I underlined the nouns in the brief: <b>member, court, booking</b>. Then the relationships:</p>
 <ul><li>A member has many bookings. A court has many bookings.</li><li>A booking belongs to exactly one member and one court, at one start time.</li><li>A member is either a normal member or an admin.</li></ul>
-<p>“Booking” is the table that joins the other two. Most real apps have one table like this, and it's where the hard rules live.</p>
+<p>On paper I wrote <b>booking 381 → user 17, court 2, Saturday at 7 AM</b>. If Ravi changes his display name, user 17 is still Ravi. That’s why a booking points to a user by ID.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#db-keys">Primary and foreign keys</a><a href="../Backend/Backend_Handbook.html#db-normal">Normalization</a></p>
 </article>
 <article class="topic" id="schema-mistake" data-node data-label="My first schema was wrong"><p class="when">Wednesday, 3:30 PM</p><h3>My first schema was wrong</h3>
 <p>Version one had a <code>Slot</code> table with one row per court per hour per day, pre-filled for weeks ahead, and bookings stored a <code>date</code> string plus an <code>hour</code> number.</p>
-<div class="note mistake"><b>Mistake</b><p>Pre-filled slots meant a daily job to create tomorrow's rows, and a broken job meant no bookable slots. Date strings plus hours made comparing times and handling time zones painful.</p></div>
-<p>The fix was simpler: don't store free slots at all. Store only <b>bookings</b>, each with a real timestamp. A slot is free when no confirmed booking exists for it. The API computes the grid from opening hours, which never change per row.</p>
+<div class="note mistake"><b>First draft</b><p>Four courts meant generating 64 rows every day, even if nobody booked. If the job stopped, eventually the grid would run out of days. It also left me carrying a date and a separate hour through every comparison.</p></div>
+<p>The club runs on the same timetable every day. I can draw the 64 cells from opening hours, then fill in confirmed bookings. An empty cell is bookable only if its date has opened, its start is still ahead and the court is active. I still have to check the member’s limit when they ask to book.</p>
 <div class="note habit"><b>Senior habit</b><p>Store facts that happened (a booking was made), not things you can calculate (which slots are free).</p></div>
 </article>
 <article class="topic wide" id="schema-prisma" data-node data-label="The Prisma schema"><p class="when">Thursday, 10:00 AM</p><h3>The Prisma schema</h3>
-<pre><code>// api/prisma/schema.prisma (Prisma 6 style; match your installed major version)
-enum Role { MEMBER ADMIN }
-enum BookingStatus { CONFIRMED CANCELLED }
+<p>Read <code>Booking</code> first. <code>courtId</code> and <code>userId</code> point to the other tables. A <code>?</code> means the value can be absent. The example shows the models from this week, before the later database changes.</p>
+<pre><code>// api/prisma/schema.prisma (models and enums, Prisma 6)
+enum Role {
+  MEMBER
+  ADMIN
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
 
 model User {
   id           Int       @id @default(autoincrement())
@@ -930,7 +1092,7 @@ model Booking {
   courtId     Int
   user        User          @relation(fields: [userId], references: [id])
   userId      Int
-  startsAt    DateTime      @db.Timestamptz(3)  // stored in UTC, always on the hour
+  startsAt    DateTime      @db.Timestamptz(3)  // 7:00 AM in India = 01:30 UTC
   status      BookingStatus @default(CONFIRMED)
   createdAt   DateTime      @default(now()) @db.Timestamptz(3)
   cancelledAt DateTime?     @db.Timestamptz(3)
@@ -939,20 +1101,25 @@ model Booking {
   @@index([userId, startsAt])
 }</code></pre>
 <p>Three decisions are hiding in there:</p>
-<ul><li><b>Cancelled bookings stay</b> with a status, not deleted, so admins can see history when there's a dispute.</li><li><b><code>@db.Timestamptz</code></b>: Prisma's default <code>DateTime</code> column in Postgres has no time zone. I want the database to know these are exact instants.</li><li><b>Indexes</b> match the two questions the app asks most: “bookings for this court around this time” and “bookings of this user”.</li></ul>
+<ul><li><b>History.</b> Canceling changes a status and records the time. Meera can still see what happened.</li><li><b>Time.</b> PostgreSQL’s <code>timestamptz</code> records an instant. It doesn’t remember the club’s time zone. We supply <code>Asia/Kolkata</code> when turning an instant into a club time.</li><li><b>Indexes.</b> The two <code>@@index</code> lines help find bookings by court or member and time. Neither prevents duplicates.</li></ul>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#orm-prisma">Prisma</a><a href="../Backend/Backend_Handbook.html#db-index">Indexes</a><a href="../Backend/Backend_Handbook.html#orm-migrations">Migrations</a></p>
 </article>
 <article class="topic" id="schema-todo" data-node data-label="The TODO I skipped"><p class="when">Thursday, 11:30 AM</p><h3>The TODO I skipped</h3>
 <p>I knew the most important rule was “one confirmed booking per court per hour”. I planned to check it in code: look for an existing booking, and insert only if none is found.</p>
 <p>I wrote in my notes: <code>TODO: can two requests pass the check at the same time?</code> Then I moved on, because the skeleton was more urgent.</p>
-<p>That TODO came back on a Friday evening. Chapter 11 is about it.</p>
+<aside class="hindsight" role="note"><strong>Looking back</strong>
+<p>That TODO came back on a <a href="#friday-race">Friday evening</a>. By then, two people had made plans around the same court.</p>
+</aside>
 </article>
 <article class="topic" id="schema-seed" data-node data-label="Seed data"><p class="when">Thursday, 3:00 PM</p><h3>Seed data</h3>
-<p>I wrote a seed script that creates 4 courts, one admin, three members and a few bookings. Every developer (and every test) starts from the same known state, and I never type fake data by hand twice.</p>
+<p>A <b>migration</b> changes the database structure. A <b>seed</b> puts familiar examples into it. I used a separate practice database with four courts, Meera as admin, three members including Ravi and Sana, and a few bookings.</p>
+<p>I saved a repeatable example for the diary. Imagine it’s Friday, December 4, 2026 at 7 PM in India. Court 2 is free tomorrow at 7 AM. Each test starts with a clean copy of its own data and the same clock. The date is a sample for the code excerpts, separate from the diary timestamps. In a live app these dates would move.</p>
 <pre><code>npx prisma migrate dev --name init   # create tables locally
 npx prisma db seed                    # fill them with known data</code></pre>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>A member cancels. Which record changes, and how does the slot become free?</summary>
+<p>The booking keeps its ID. Its status changes to canceled and its cancellation time is recorded. When the grid checks confirmed bookings, that row no longer occupies the slot.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Read PostgreSQL's <a href="https://www.postgresql.org/docs/current/datatype-datetime.html" target="_blank" rel="noopener">date and time types</a> page, especially the difference between <code>timestamp</code> and <code>timestamptz</code>.</p>
 </section>
 
@@ -962,15 +1129,16 @@ npx prisma db seed                    # fill them with known data</code></pre>
 <div class="grid">
 <article class="topic wide" id="contract-endpoints" data-node data-label="The endpoint list"><p class="when">Friday, 10:00 AM</p><h3>The endpoint list</h3>
 <div class="tw"><table><thead><tr><th>Method and path</th><th>Who</th><th>Does</th></tr></thead><tbody>
-<tr><td><code>POST /api/auth/signup</code>, <code>/login</code>, <code>/logout</code></td><td>Anyone</td><td>Account and session</td></tr>
+<tr><td><code>POST /api/auth/signup</code><br><code>POST /api/auth/login</code><br><code>POST /api/auth/logout</code></td><td>Club users</td><td>Create an account, start a session or end it</td></tr>
 <tr><td><code>GET /api/auth/me</code></td><td>Logged in</td><td>Who am I? The UI calls this on page load</td></tr>
-<tr><td><code>GET /api/availability?date=2026-12-05</code></td><td>Logged in</td><td>The day's grid: courts × hours, free, taken or yours</td></tr>
+<tr><td><code>GET /api/availability?date=2026-12-05</code></td><td>Logged in</td><td>The day's grid: courts × hours, free, taken, yours or unavailable</td></tr>
 <tr><td><code>POST /api/bookings</code></td><td>Member</td><td>Book <code>{ courtId, startsAt }</code></td></tr>
 <tr><td><code>GET /api/bookings/mine</code></td><td>Member</td><td>My upcoming bookings</td></tr>
 <tr><td><code>POST /api/bookings/:id/cancel</code></td><td>Owner or admin</td><td>Cancel one booking</td></tr>
 <tr><td><code>PATCH /api/courts/:id</code></td><td>Admin</td><td>Block or unblock a court</td></tr>
 </tbody></table></div>
-<p>Cancel is a <code>POST</code> to an action URL, not a <code>DELETE</code>, because the booking isn't removed; its status changes. Either choice is defensible. I wrote the reason down so nobody “fixes” it later.</p>
+<p>I read each line aloud. <code>GET</code> asks for information. <code>POST</code> asks the server to do something. <code>PATCH</code> changes part of an existing record. In <code>/api/bookings/381/cancel</code>, 381 fills the <code>:id</code> slot in the route.</p>
+<p>For Ravi’s grid the server returns a state for each slot. It includes the booking ID for his own reservations. Meera’s admin view also gets the name and ID needed to manage a reservation.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#rest-crud">REST and CRUD</a><a href="../Backend/Backend_Handbook.html#http-methods">HTTP methods</a><a href="../Backend/Backend_Handbook.html#rest-query">Query strings</a></p>
 </article>
 <article class="topic" id="contract-shapes" data-node data-label="Request and response shapes"><p class="when">Friday, 11:00 AM</p><h3>Request and response shapes</h3>
@@ -984,31 +1152,35 @@ npx prisma db seed                    # fill them with known data</code></pre>
 // 409 Conflict
 { "error": { "code": "SLOT_TAKEN",
   "message": "Someone booked this slot a moment ago." } }</code></pre>
-<p>Every success has <code>data</code>; every failure has <code>error.code</code> and <code>error.message</code>. The UI never has to guess the shape. <code>01:30Z</code> is 7:00 AM in India; the API speaks UTC, and the screen converts.</p>
+<p>Read this as one request and two possible replies. <b>201</b> means a new booking exists. <b>409</b> means the requested slot conflicts with a booking. Our JSON replies put the result in <code>data</code> or the reason in <code>error</code>.</p>
+<p>India is 5 hours 30 minutes ahead of UTC. Subtract that from 7 AM and you get <code>01:30Z</code>. The <code>Z</code> tells us the timestamp uses UTC. Both descriptions point to the same moment.</p>
 </article>
 <article class="topic" id="contract-errors" data-node data-label="Failures are part of the contract"><p class="when">Friday, 11:45 AM</p><h3>Failures are part of the contract</h3>
 <div class="tw"><table><thead><tr><th>Status</th><th>Code</th><th>When</th></tr></thead><tbody>
-<tr><td>400</td><td><code>VALIDATION</code></td><td>Bad input: not on the hour, outside 6 AM to 10 PM, in the past, more than 7 days ahead</td></tr>
+<tr><td>400</td><td><code>VALIDATION</code></td><td>Wrong format, a time that has passed, a date still closed or a start outside 6 AM through 9 PM on the hour in India</td></tr>
 <tr><td>401</td><td><code>UNAUTHENTICATED</code></td><td>No session</td></tr>
 <tr><td>403</td><td><code>FORBIDDEN</code></td><td>Logged in, but not allowed (member calling admin routes)</td></tr>
 <tr><td>404</td><td><code>NOT_FOUND</code></td><td>No such booking, or not yours (same answer on purpose)</td></tr>
 <tr><td>409</td><td><code>SLOT_TAKEN</code></td><td>Someone else holds that slot</td></tr>
+<tr><td>409</td><td><code>COURT_BLOCKED</code></td><td>An admin has paused new bookings on this court</td></tr>
 <tr><td>422</td><td><code>BOOKING_LIMIT</code></td><td>You already have 2 upcoming bookings</td></tr>
 </tbody></table></div>
-<p>The UI shows a different message for each code. That's only possible because the codes were decided before either side was built.</p>
+<p>The status gives the broad reason. The code tells the screen what to do next. A taken slot and a blocked court both return 409, but only one suggests looking at a different hour on the same court.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#http-status">Status codes</a><a href="../Backend/Backend_Handbook.html#rest-errors">Error responses</a></p>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>What should the screen do differently for 409 and 422?</summary>
+<p>For SLOT_TAKEN, refresh the grid and offer another slot. For BOOKING_LIMIT, point Ravi to My bookings. Changing courts won’t reduce his count.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Skim the <a href="https://swagger.io/specification/" target="_blank" rel="noopener">OpenAPI specification</a>. Teams often write contracts in this format so tools can check both sides.</p>
 </section>
 
 <!-- ============ 6 API ============ -->
 <section class="stage" id="api" data-title="Building the API, no UI yet">
-<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 2 · Monday to Tuesday</div><h2>Building the API, no UI yet <small>route, validate, decide, store</small></h2><p class="lead">I built and tested the API with plain HTTP requests before writing any React. If a booking works from the terminal, any later bug is in the UI or the connection, which halves the search.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
+<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 2 · Monday to Tuesday</div><h2>Building the API, no UI yet <small>route, validate, decide, store</small></h2><p class="lead">I wanted to prove that one request could save a booking before I built a screen around it. A passing request gives me a working example to compare against when the browser behaves differently.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
 <div class="grid">
 <article class="topic" id="api-layers" data-node data-label="Three small layers"><p class="when">Monday, 9:30 AM</p><h3>Three small layers</h3>
 <ul><li><b>routes.ts</b> speaks HTTP: reads the request, validates it, calls the service, sends the response.</li><li><b>service.ts</b> holds the rules: opening hours, the 2-booking limit, who may cancel.</li><li><b>Prisma</b> talks to the database.</li></ul>
-<p>Routes never contain rules, and services never touch <code>req</code> or <code>res</code>. That way I can test the rules without HTTP, and change HTTP details without touching the rules.</p>
+<p>On paper the path was <b>route → service → database</b>. I can test the service with a member ID and a time. The route translates between HTTP and those values.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#express-router">Express routers</a><a href="../Backend/Backend_Handbook.html#orm-layer">Keep queries in one layer</a></p>
 </article>
 <article class="topic" id="api-validate" data-node data-label="Validation with Zod"><p class="when">Monday, 11:00 AM</p><h3>Validation with Zod</h3>
@@ -1020,21 +1192,30 @@ export const CreateBooking = z.object({
   startsAt: z.string().datetime(),   // ISO string in UTC, e.g. ...Z
 });
 export type CreateBookingInput = z.infer&lt;typeof CreateBooking&gt;;</code></pre>
-<p>Zod checks the shape: is it a number, is it a date string. The <b>meaning</b> (on the hour? within opening hours?) is checked in the service, because it needs the club's time zone and today's date. Shape in the route, meaning in the service.</p>
+<p><code>"2"</code> and <code>2</code> look alike, but the first is text. Zod rejects it here. An 11 PM timestamp can be perfectly formatted and still be outside club hours. The booking service makes that decision.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#rest-validation">Validation</a><a href="../Backend/Backend_Handbook.html#basics-trust">Never trust the client</a></p>
 </article>
 <article class="topic wide" id="api-route" data-node data-label="The booking route and service"><p class="when">Monday, 3:00 PM</p><h3>The booking route and service (first version)</h3>
+<details class="diary-extra"><summary>First time reading a backend function?</summary>
+<p>Start with the input. Ravi sends a court ID and a time. His signed-in session supplies his user ID. Follow those three values to the line that saves a row, then trace the answer back to <code>res.status(201)</code>.</p>
+<p>Read <code>await</code> as “wait for this result before continuing this function.” Other requests can still run. Each <code>throw</code> exits this path early and hands the problem to the error handler.</p>
+</details>
+<p>I started with the service and a test member. The route below shows where Wednesday’s <code>requireAuth</code> fits. It supplies the member ID. The router sits under <code>/api/bookings</code>, so its <code>"/"</code> handles the POST in our contract.</p>
 <pre><code>// api/src/bookings/routes.ts (Express 5 passes async errors to the error handler)
 router.post("/", requireAuth, async (req, res) =&gt; {
   const input = CreateBooking.parse(req.body);      // throws ZodError -&gt; 400
   const booking = await createBooking(req.user.id, input);
-  res.status(201).json({ data: booking });
+  const { id, courtId, startsAt, status } = booking;
+  res.status(201).json({ data: { id, courtId, startsAt, status } });
 });
 
-// api/src/bookings/service.ts (first version, with a hidden race; see chapter 11)
+// api/src/bookings/service.ts (first version)
 export async function createBooking(userId: number, input: CreateBookingInput) {
   const startsAt = new Date(input.startsAt);
-  assertBookableTime(startsAt);                     // on the hour, open, future, within 7 days
+  assertBookableTime(startsAt); // club clock, opening hours and release date
+  const court = await prisma.court.findUnique({ where: { id: input.courtId } });
+  if (!court) throw new HttpError(404, "NOT_FOUND", "Court not found.");
+  if (!court.active) throw new HttpError(409, "COURT_BLOCKED", "Court unavailable.");
 
   const upcoming = await prisma.booking.count({
     where: { userId, status: "CONFIRMED", startsAt: { gt: new Date() } },
@@ -1048,7 +1229,10 @@ export async function createBooking(userId: number, input: CreateBookingInput) {
 
   return prisma.booking.create({ data: { userId, courtId: input.courtId, startsAt } });
 }</code></pre>
-<p>Notice there's no <code>try/catch</code> in the route. In Express 5, a rejected promise from an async handler goes to the error middleware automatically. In Express 4 you had to call <code>next(error)</code> yourself.</p>
+<p>With Ravi on one upcoming booking and Court 2 free, the count is 1, the search finds nothing and the insert makes booking 381. The route returns 201. If a check throws, Express 5 passes the rejected promise to the error handler below.</p>
+<aside class="hindsight" role="note"><strong>Looking back</strong>
+<p>The <a href="#friday-race">race condition</a> was already here. I had left a gap between asking whether the slot was free and saving the answer.</p>
+</aside>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#express-version">Express 5 vs 4</a><a href="../Backend/Backend_Handbook.html#express-req">The request object</a></p>
 </article>
 <article class="topic" id="api-errors" data-node data-label="One error handler"><p class="when">Monday, 4:30 PM</p><h3>One error handler</h3>
@@ -1064,25 +1248,28 @@ app.use((err, req, res, next) =&gt; {
   req.log.error(err);                                 // full details stay in the logs
   res.status(500).json({ error: { code: "INTERNAL", message: "Something went wrong." } });
 });</code></pre>
-<p>Expected failures get their real message. Unexpected ones get a generic message, and the stack trace goes to the logs, never to the browser.</p>
+<p><code>HttpError</code> is my own error type. It carries a status, a short code and a message safe to show. An unexpected error gets a generic 500. I use a request logger with sensitive fields removed to investigate it.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#mw-errors">Error middleware</a><a href="../Backend/Backend_Handbook.html#sec-errors">Don't leak errors</a></p>
 </article>
-<article class="topic" id="api-curl" data-node data-label="Testing from the terminal"><p class="when">Tuesday, 10:00 AM</p><h3>Testing from the terminal</h3>
-<p>I kept a <code>requests.http</code> file (the VS Code REST Client extension runs it) with every endpoint, and clicked through them after each change:</p>
+<article class="topic" id="api-curl" data-node data-label="Testing without a browser"><p class="when">Tuesday, 10:00 AM</p><h3>Testing without a browser</h3>
+<p>I called the service in a test with Ravi’s ID. Then I put the same example in <code>requests.http</code> for the VS Code REST Client. I saved this request for a second pass after login was ready.</p>
 <pre><code>POST http://localhost:3000/api/bookings
 Content-Type: application/json
+Origin: http://localhost:5173
 
 { "courtId": 2, "startsAt": "2026-12-05T01:30:00.000Z" }</code></pre>
-<p>It caught a bug within minutes: <code>"courtId": "2"</code> as a string got a 400. That's correct API behavior, but it told me the UI must send numbers, which I noted for later.</p>
-<div class="note habit"><b>Senior habit</b><p>Test each layer alone before connecting it to the next. A bug found in the terminal costs minutes. The same bug found through the UI costs an hour, because you first have to work out which layer it's in.</p></div>
+<p>With my test clock set to Friday evening, I expected one new row. I also wrote down two changes to try after login. Send <code>"2"</code> as text and expect 400. Use an already occupied slot and expect 409. Neither should add a row.</p>
+<div class="note habit"><b>Review note</b><p>I left the signed-in HTTP check open. The service passed on its own. I still needed to prove that login, routing and storage worked together.</p></div>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>Which layer turns down an 11 PM start with a perfectly formatted timestamp?</summary>
+<p>The route accepts the format. The booking service checks the actual club hour and rejects the request before any booking is saved.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Read Express's <a href="https://expressjs.com/en/guide/error-handling.html" target="_blank" rel="noopener">error handling guide</a>, then build one route plus an error handler for any small resource.</p>
 </section>
 
 <!-- ============ 7 AUTH ============ -->
 <section class="stage" id="auth" data-title="Login and who may do what">
-<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 2 · Wednesday to Thursday</div><h2>Login and who may do what <small>authentication, then authorization</small></h2><p class="lead">Login answers “who are you?”. Permissions answer “may you do this, to this exact thing?”. The second question is where most real security bugs live.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
+<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 2 · Wednesday to Thursday</div><h2>Login and who may do what <small>authentication, then authorization</small></h2><p class="lead">Ravi and Sana are both members. They can both sign in, but only Ravi and the admins should be able to cancel Ravi’s booking. I wrote those two decisions on separate lines.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
 <div class="grid">
 <article class="topic wide" id="auth-session" data-node data-label="Sessions stored in Postgres"><p class="when">Wednesday, 10:00 AM</p><h3>Sessions stored in Postgres</h3>
 <pre><code>// api/src/app.ts
@@ -1099,11 +1286,11 @@ app.use(session({
   cookie: {
     httpOnly: true,                 // JavaScript in the page can't read it
     sameSite: "lax",                // not sent on cross-site form posts
-    secure: config.isProduction,    // HTTPS only in production
+    secure: config.NODE_ENV === "production",    // HTTPS only in production
     maxAge: 14 * 24 * 60 * 60 * 1000,
   },
 }));</code></pre>
-<p>The default session store keeps sessions in server memory: every restart logs everyone out, and it leaks memory. Storing them in Postgres needed no new service, because the database already exists.</p>
+<p>A session lets the server remember who signed in across requests. The browser holds a cookie with a session ID. Postgres holds the session, including the member ID. Restarting the web process can now leave valid sessions intact.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#auth-sessions">Sessions</a><a href="../Backend/Backend_Handbook.html#http-cookies">Cookies</a><a href="../Backend/Backend_Handbook.html#auth-storage">Where tokens live</a></p>
 </article>
 <article class="topic" id="auth-login" data-node data-label="Signup and login"><p class="when">Wednesday, 2:00 PM</p><h3>Signup and login</h3>
@@ -1119,7 +1306,7 @@ app.use(session({
     res.json({ data: { id: user.id, name: user.name, role: user.role } });
   });
 });</code></pre>
-<ul><li>Passwords are stored only as bcrypt hashes. Signup hashes, login compares.</li><li>The message doesn't say whether the email exists, so nobody can probe for members.</li><li><code>regenerate</code> issues a fresh session id at login, which blocks an old, stolen id from becoming a logged-in one.</li></ul>
+<p>Signup stores a password hash. Login compares against that hash and uses the same failure message for invalid credentials. After a successful login I start a fresh session. Logout ends it on the server and clears its cookie.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#auth-hash">Password hashing</a><a href="../Backend/Backend_Handbook.html#auth-libs">Auth libraries</a></p>
 </article>
 <article class="topic" id="auth-guards" data-node data-label="Guards: requireAuth, requireAdmin"><p class="when">Wednesday, 4:00 PM</p><h3>Guards: requireAuth, requireAdmin</h3>
@@ -1136,42 +1323,46 @@ export function requireAdmin(req, res, next) {
   if (req.user.role !== "ADMIN") throw new HttpError(403, "FORBIDDEN", "Admins only.");
   next();
 }</code></pre>
-<p>The role is read from the database on each request, not trusted from the browser. If Meera removes someone's admin role, it takes effect on their next click.</p>
+<p>I look up the member’s current role on each request. The admin check runs after the login check, so it has a user to inspect.</p>
+<p>I went back to Tuesday’s list with Ravi signed in. I reset the test data between cases so his booking count wouldn’t affect the next result. A free slot gave me 201 and one new row. The text ID gave me 400. An occupied slot gave me 409. Now I could close that review note.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#mw-auth">Auth middleware</a><a href="../Backend/Backend_Handbook.html#auth-rbac">Roles</a></p>
 </article>
 <article class="topic" id="auth-idor" data-node data-label="The cancel bug a friend found"><p class="when">Thursday, 11:00 AM</p><h3>The cancel bug a friend found</h3>
-<p>I asked Kiran, a club member who codes a little, to try to break the app. Ten minutes later Kiran messaged: “I just cancelled Meera's booking. I changed the number in the URL.”</p>
-<div class="note mistake"><b>Bug</b><p>Cancel checked that you were logged in, but not that the booking was yours: <code>update({ where: { id } })</code>. Any member could cancel any booking by guessing ids.</p></div>
+<p>Kiran joined me for a review using test accounts and pretend bookings. Our cancellation check failed. A reservation belonging to Meera changed status during a member test. We stopped and wrote down whose bookings each role could change.</p>
+<div class="note mistake"><b>Bug</b><p>My first version checked membership but missed ownership. I moved that decision into the same database operation that changes the booking.</p></div>
 <pre><code>// fixed: the owner check is part of the query itself
 const where = req.user.role === "ADMIN"
-  ? { id, status: "CONFIRMED" }
-  : { id, userId: req.user.id, status: "CONFIRMED" };
+  ? { id, status: "CONFIRMED" as const }
+  : { id, userId: req.user.id, status: "CONFIRMED" as const };
 const { count } = await prisma.booking.updateMany({
   where, data: { status: "CANCELLED", cancelledAt: new Date() },
 });
 if (count === 0) throw new HttpError(404, "NOT_FOUND", "No active booking with that id.");</code></pre>
-<p>This bug has a name, IDOR (insecure direct object reference), and it's among the most common real-world security bugs. Hiding the Cancel button on other people's bookings did nothing, because Kiran never used the button.</p>
-<div class="note habit"><b>Senior habit</b><p>For every endpoint that takes an id, ask: “what if I send someone else's id?” Then write a test for it.</p></div>
+<p>Although the method is called <code>updateMany</code>, the unique booking ID means it can match at most one row. Zero matches gives the same 404 for a missing or inaccessible reservation.</p>
+<div class="note habit"><b>Review result</b><p>We checked the saved row after each case. Ravi could cancel his own reservation, Sana’s stayed confirmed, and Meera could cancel either as admin.</p></div>
 </article>
 <article class="topic" id="auth-csrf" data-node data-label="One more lock: Origin check"><p class="when">Thursday, 3:00 PM</p><h3>One more lock: checking Origin</h3>
-<p>Cookies are sent automatically, so another website could try to make a member's browser post to our API (CSRF). <code>sameSite: "lax"</code> already stops the cookie on cross-site posts. I added a second, cheap layer: reject state-changing requests whose <code>Origin</code> header is some other site.</p>
+<p>Our site serves the screens and the API from one origin. An origin combines the protocol, host and port. I checked the origin on requests that change data as one part of our protection against cross-site request forgery (CSRF).</p>
 <pre><code>export function sameOriginOnly(req, res, next) {
   if (["GET", "HEAD", "OPTIONS"].includes(req.method)) return next();
   const origin = req.get("origin");
-  if (origin &amp;&amp; origin !== config.APP_ORIGIN) {
+  if (origin !== config.APP_ORIGIN) {
     throw new HttpError(403, "BAD_ORIGIN", "Request blocked.");
   }
   next();
 }</code></pre>
+<p>This example assumes our browser sends an Origin for writes. Missing origins are rejected too. I set the expected origin separately for local development, staging and the live site. The login and permission checks still run.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#sec-csrf">CSRF</a><a href="../Backend/Backend_Handbook.html#http-headers">Headers</a></p>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>Ravi can sign in. Does that settle whether he can cancel a booking?</summary>
+<p>Signing in establishes his identity. The server still needs the ownership or admin rule for that specific booking. Confirm the outcome in the saved record.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Read OWASP's <a href="https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html" target="_blank" rel="noopener">IDOR prevention cheat sheet</a>. Then list every endpoint in a project that takes an id and ask the “someone else's id” question.</p>
 </section>
 
 <!-- ============ 8 UI ============ -->
 <section class="stage" id="ui" data-title="The frontend">
-<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 2 · Friday to Week 3 · Tuesday</div><h2>The frontend <small>components, data loading and every state</small></h2><p class="lead">The API was finished and tested, so the frontend had a fixed target. I built the screens from the paper sketches, one component at a time.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
+<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 2 · Friday to Week 3 · Tuesday</div><h2>The frontend <small>components, data loading and every state</small></h2><p class="lead">I kept the sample replies from the API contract beside my sketches. A fake response let me try every screen state, including a slow connection, before I connected the browser to Express.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
 <div class="grid">
 <article class="topic" id="ui-tree" data-node data-label="The component tree"><p class="when">Friday, 10:00 AM</p><h3>The component tree</h3>
 <pre><code>&lt;App&gt;                    loads /auth/me, holds the user
@@ -1183,7 +1374,7 @@ if (count === 0) throw new HttpError(404, "NOT_FOUND", "No active booking with t
                        &lt;SlotButton /&gt; × 64
     /mine         &lt;MyBookingsPage /&gt;
     /admin        &lt;AdminPage /&gt;      only rendered for admins</code></pre>
-<p>State lives in the lowest component that needs it. The date belongs to <code>DayPage</code>, because both the picker and the grid read it. The logged-in user belongs to <code>App</code>, because every page needs it.</p>
+<p>A <b>component</b> is one piece of the screen. Its <b>state</b> is what it remembers as the member interacts. I keep shared state in the closest parent that can give it to everyone who needs it. The date belongs to <code>DayPage</code>, because both the picker and the grid read it. The logged-in user belongs to <code>App</code>, because every page needs it.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Frontend/Frontend_Handbook.html#react-props">Props</a><a href="../Frontend/Frontend_Handbook.html#react-flow">Data flow</a><a href="../Frontend/Frontend_Handbook.html#react-routing">Routing</a><a href="../Frontend/Frontend_Handbook.html#hooks-context">Context</a></p>
 </article>
 <article class="topic" id="ui-client" data-node data-label="One fetch wrapper"><p class="when">Friday, 2:00 PM</p><h3>One fetch wrapper</h3>
@@ -1193,22 +1384,25 @@ export class ApiError extends Error {
 }
 
 export async function api&lt;T&gt;(path: string, options: RequestInit = {}): Promise&lt;T&gt; {
-  const res = await fetch(`/api${path}`, {
-    ...options,
-    headers: { "Content-Type": "application/json", ...options.headers },
-  });
+  const headers = new Headers(options.headers);
+  if (options.body != null &amp;&amp; !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+  const res = await fetch(`/api${path}`, { ...options, headers });
   const isJson = res.headers.get("content-type")?.includes("application/json");
   const body = isJson ? await res.json() : null;   // a crashed proxy returns HTML
   if (!res.ok) {
     throw new ApiError(res.status, body?.error?.code ?? `HTTP_${res.status}`,
       body?.error?.message ?? "Something went wrong. Please try again.");
   }
-  return body?.data as T;
+  if (!body || !Object.hasOwn(body, "data")) throw new Error("Unexpected API response");
+  return body.data as T;
 }</code></pre>
-<p>Every request goes through this one function. When something about requests changes (a header, error handling, a redirect to login on 401), I change one file.</p>
+<p>A 409 is still an HTTP response, so <code>fetch</code> can resolve successfully. My wrapper checks <code>res.ok</code> and turns a failed response into an <code>ApiError</code> the screen can handle. The <code>T</code> describes the expected result to TypeScript. It doesn’t check every field at runtime.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Frontend/Frontend_Handbook.html#async-fetch">fetch</a><a href="../Frontend/Frontend_Handbook.html#async-pitfalls">Async pitfalls</a><a href="../Frontend/Frontend_Handbook.html#tsx-basics">TypeScript basics</a></p>
 </article>
 <article class="topic wide" id="ui-grid" data-node data-label="Loading the grid"><p class="when">Monday, 10:00 AM</p><h3>Loading the grid, and the stale-response bug</h3>
+<p>I made the fake Saturday request take 800 ms and Sunday take 100 ms. Then I switched days quickly. Sunday appeared first. A moment later I was looking at Saturday’s slots under Sunday’s heading.</p>
 <pre><code>// web/src/pages/DayPage.tsx (excerpt)
 const [date, setDate] = useState(todayInClub());
 const [grid, setGrid] = useState&lt;Grid | null&gt;(null);
@@ -1224,44 +1418,49 @@ useEffect(() =&gt; {
     .catch(e =&gt; { if (!ignore) setError(e.message); });
   return () =&gt; { ignore = true; };                    // a newer date replaced this one
 }, [date, version]);</code></pre>
-<div class="note mistake"><b>Bug</b><p>Without the <code>ignore</code> flag, clicking quickly from Saturday to Sunday sometimes showed Saturday's grid under Sunday's heading. The Saturday response arrived last and overwrote the newer one. The cleanup function marks old requests as stale.</p></div>
+<div class="note decision"><b>Fix</b><p>Each run of the effect gets its own <code>ignore</code> flag. Switching dates runs Saturday’s cleanup before starting Sunday’s effect. The old request can still finish, but its answer no longer updates the grid.</p></div>
 <p class="from-hb"><span>From the handbooks</span><a href="../Frontend/Frontend_Handbook.html#hooks-effect">useEffect</a><a href="../Frontend/Frontend_Handbook.html#hooks-state">useState</a><a href="../Frontend/Frontend_Handbook.html#hooks-libs">Data-fetching libraries</a></p>
 </article>
 <article class="topic" id="ui-states" data-node data-label="Four states for every screen"><p class="when">Monday, 3:00 PM</p><h3>Four states for every screen</h3>
 <p>Each screen that loads data has four states, and I design all of them, not only the happy one:</p>
 <ul><li><b>Loading:</b> a gray skeleton grid, so the page doesn't jump.</li><li><b>Error:</b> the message plus a “Try again” button.</li><li><b>Empty:</b> “No upcoming bookings. Book a court.”, with a link.</li><li><b>Ready:</b> the real content.</li></ul>
-<p>Beginners usually build only “ready”. Real users on slow phone data see “loading” and “error” every day.</p>
+<p>I asked Meera what an empty screen would mean to her. “I’d wonder if the page had loaded.” I added a sentence explaining when there are no bookings and a link back to the courts.</p>
 </article>
 <article class="topic" id="ui-book" data-node data-label="The Book button"><p class="when">Tuesday, 11:00 AM</p><h3>The Book button</h3>
+<p>The confirmation dialog calls <code>book</code>. While it waits, I disable the confirm button. A <b>toast</b> is the short message that appears when the result comes back.</p>
 <pre><code>async function book(courtId: number, startsAt: string) {
   setPending(`${courtId}|${startsAt}`);              // disables that button
   try {
     await api("/bookings", { method: "POST", body: JSON.stringify({ courtId, startsAt }) });
     toast("Booked. See you on court.");
   } catch (e) {
-    if (e instanceof ApiError &amp;&amp; e.code === "SLOT_TAKEN") toast("Someone just took that slot.");
-    else if (e instanceof ApiError &amp;&amp; e.code === "BOOKING_LIMIT") toast(e.message);
-    else toast("Booking failed. Check your connection and try again.");
+    if (e instanceof ApiError &amp;&amp; e.code === "UNAUTHENTICATED") {
+      return navigate("/login");
+    }
+    if (e instanceof ApiError &amp;&amp; e.status &lt; 500) toast(e.message);
+    else toast("Couldn’t confirm. Check My bookings before trying again.");
   } finally {
     setPending(null);
     setVersion(v =&gt; v + 1);                          // always refetch the grid
   }
 }</code></pre>
-<p>The grid refetches whether booking worked or not, because in both cases what's on screen may be out of date. Showing the server's truth is simpler than guessing.</p>
+<p>The <code>finally</code> block runs after either result. Changing <code>version</code> makes the grid effect run again. If a request times out, the booking might already exist. Ravi can check the always-visible My bookings link.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Frontend/Frontend_Handbook.html#react-events">Events</a><a href="../Frontend/Frontend_Handbook.html#html-a11y">Accessibility</a></p>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>The Sunday reply arrives first. What should happen when Saturday finally finishes?</summary>
+<p>Keep Sunday on screen. The cleanup for the previous request marks its result as stale. A late Saturday error should be ignored too.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Read React's <a href="https://react.dev/learn/synchronizing-with-effects" target="_blank" rel="noopener">Synchronizing with Effects</a>, especially the section on fetching data and cleanup.</p>
 </section>
 
 <!-- ============ 9 MERGE ============ -->
 <section class="stage" id="merge" data-title="Connecting both halves">
-<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 3 · Wednesday</div><h2>Connecting both halves <small>where most beginners get stuck</small></h2><p class="lead">The API worked from the terminal. The UI rendered with fake data. Joining them took a day, and almost none of that day was spent on my own code.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
+<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 3 · Wednesday</div><h2>Connecting both halves <small>where most beginners get stuck</small></h2><p class="lead">I switched off the fake replies. Today’s milestone was the sticky note from week 1. I wanted to book through the browser, reload and see “Yours.”</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
 <div class="grid">
 <article class="topic" id="merge-cors" data-node data-label="The CORS wall"><p class="when">Wednesday, 9:30 AM</p><h3>The CORS wall</h3>
 <p>Vite served the UI on <code>localhost:5173</code>, Express ran on <code>localhost:3000</code>. My first <code>fetch("http://localhost:3000/api/auth/me")</code> printed a red CORS error in the console.</p>
 <p>Different port means different origin. The browser blocks the page from reading a response from another origin unless that server says it's allowed. My code was fine; the browser was protecting users.</p>
-<div class="note tradeoff"><b>Two fixes</b><p>(1) Enable CORS on Express with <code>credentials: true</code> and a specific origin, and send <code>credentials: "include"</code> from fetch. (2) Make the browser see only one origin. I chose (2), because production would also be one origin, so development should match.</p></div>
+<div class="note decision"><b>My choice</b><p>I could configure the server and browser for two origins. Our live app would use one, so I made the local setup match. The browser would ask Vite for <code>/api</code> and Vite would pass the request to Express.</p></div>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#sec-cors">CORS</a><a href="../Frontend/Frontend_Handbook.html#web-url">URLs and origins</a></p>
 </article>
 <article class="topic" id="merge-proxy" data-node data-label="One origin with the Vite proxy"><p class="when">Wednesday, 10:30 AM</p><h3>One origin with the Vite proxy</h3>
@@ -1273,30 +1472,32 @@ export default defineConfig({
     proxy: { "/api": "http://localhost:3000" },
   },
 });</code></pre>
-<p>Now the page calls <code>/api/...</code> on its own origin, and Vite forwards it to Express. No CORS, and the session cookie flows as a normal same-origin cookie. In production, Express serves the built UI files itself, so it's one origin there too.</p>
+<p>The browser now sees <code>http://localhost:5173</code> for both the page and its API calls. I used that exact origin in my local configuration. Express still runs on port 3000 behind Vite.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Frontend/Frontend_Handbook.html#tool-vite">Vite</a><a href="../Backend/Backend_Handbook.html#express-static">Serving static files</a></p>
 </article>
 <article class="topic" id="merge-first" data-node data-label="The first real booking"><p class="when">Wednesday, 2:00 PM</p><h3>The first real booking</h3>
 <p>I logged in, clicked Court 2 at 7 AM, and... the grid showed nothing new. No error either.</p>
 <p>I didn't guess. I went boundary by boundary:</p>
-<ol><li><b>Network tab:</b> the POST returned 201 with the booking. So the API and database were fine.</li><li><b>The following GET</b> for the grid returned the booking as taken. So the server knew.</li><li><b>So the bug was in the UI.</b> The grid compared <code>startsAt</code> strings: the API sent <code>...01:30:00.000Z</code>, the UI built <code>...01:30:00Z</code>. Same instant, different text.</li></ol>
-<p>Fix: compare times as numbers (<code>new Date(a).getTime()</code>), never as strings. Fifteen minutes, because the Network tab told me which side to look at.</p>
+<ol><li><b>Did the write succeed?</b> In the browser’s Network tab I found the POST. The 201 reply contained booking 381.</li><li><b>Could I read it back?</b> The next GET returned the slot as mine. The server still knew about it.</li><li><b>Could the screen match the slot?</b> The API sent <code>01:30:00.000Z</code> at the end of the timestamp. My grid built <code>01:30:00Z</code>. The strings differed by four characters.</li></ol>
+<p>I parsed both complete timestamps and compared <code>getTime()</code>, the number of milliseconds since the same starting point. They matched. I reloaded twice. Court 2 still said “Yours.” I finally took the sticky note off my monitor.</p>
 <div class="note habit"><b>Senior habit</b><p>When the frontend and backend disagree, open the Network tab first. It shows exactly what crossed the boundary, so you know which half to debug.</p></div>
 </article>
 <article class="topic" id="merge-me" data-node data-label="Staying logged in on refresh"><p class="when">Wednesday, 4:00 PM</p><h3>Staying logged in on refresh</h3>
 <p>Refreshing the page showed the login screen for a split second, then the grid. <code>App</code> rendered “logged out” before <code>/auth/me</code> answered.</p>
-<p>The fix was a third state. The user is <code>undefined</code> (still checking), <code>null</code> (logged out) or an object (logged in). The app shows a blank shell while it's <code>undefined</code>. Small, but it's the kind of thing users notice immediately.</p>
+<p>I gave the app a third state. While the check is pending, show “Checking your session…” A 401 means signed out. A successful response supplies the member. If the network fails, offer Retry instead of asking the member to log in again.</p>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>The POST says 201 but the grid still looks free. Where would you look next?</summary>
+<p>Read the next availability response. If it contains the booking, trace how the screen matches the court and time. If it’s missing, check the date requested, then the server’s read and saved record.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Read MDN's <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS" target="_blank" rel="noopener">CORS guide</a>, and Chrome's <a href="https://developer.chrome.com/docs/devtools/network" target="_blank" rel="noopener">Network panel guide</a>.</p>
 </section>
 
 <!-- ============ 10 STAGING ============ -->
 <section class="stage" id="staging" data-title="It worked on my machine">
-<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 3 · Thursday to Friday</div><h2>It worked on my machine <small>the first deploy finds new bugs</small></h2><p class="lead">I deployed to a staging copy early, two weeks before launch. Your laptop and a server differ in ways you can't see until you try.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
+<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 3 · Thursday to Friday</div><h2>It worked on my machine <small>the first deploy finds new bugs</small></h2><p class="lead">I sent Meera a link to staging, a private rehearsal site using practice data. It runs the production build on a host like the live one. For the first time she could try a booking without my laptop in the room.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
 <div class="grid">
 <article class="topic" id="staging-setup" data-node data-label="The staging setup"><p class="when">Thursday, 10:00 AM</p><h3>The staging setup</h3>
-<ul><li>A Node host (Render, Railway and Fly.io all work similarly) running one service: Express serving both <code>/api</code> and the built UI.</li><li>A managed Postgres database, separate from the future production one.</li><li>Environment variables set in the host's dashboard: <code>DATABASE_URL</code>, <code>SESSION_SECRET</code>, <code>APP_ORIGIN</code>.</li><li>Release command: <code>npx prisma migrate deploy</code>, which applies committed migrations and never generates new ones.</li></ul>
+<ul><li>I built the React app with Vite. Express serves the resulting files and the API from one host.</li><li>I set up a separate managed Postgres database and configured <code>DATABASE_URL</code>, <code>SESSION_SECRET</code> and <code>APP_ORIGIN</code>. Staging runs with <code>NODE_ENV=production</code>.</li><li>I ran <code>npx prisma migrate deploy</code> to apply committed migrations. I checked that a teammate could follow the README from a clean checkout.</li></ul>
 <pre><code>// api/src/config.ts (crash at startup, not at 2 AM)
 const Env = z.object({
   DATABASE_URL: z.string().url(),
@@ -1312,15 +1513,19 @@ export const config = Env.parse(process.env);</code></pre>
 <div class="note mistake"><b>Bug</b><p>In production the cookie is <code>secure: true</code>, sent only over HTTPS. The host's proxy handles HTTPS and forwards plain HTTP to Express. Express saw HTTP, decided the connection wasn't secure, and silently didn't set the cookie.</p></div>
 <pre><code>// tell Express it sits behind one trusted proxy
 if (config.NODE_ENV === "production") app.set("trust proxy", 1);</code></pre>
-<p>With this, Express reads the proxy's <code>X-Forwarded-Proto</code> header and knows the original request was HTTPS. One line, but it took an hour to find, because nothing printed an error.</p>
+<p>I confirmed the host has one trusted proxy in front of Express, all traffic passes through it and it sets the forwarding headers itself. That’s why the value 1 fits this deployment. I signed in again, refreshed, and the next request finally returned 200.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#dep-proxy">Reverse proxies</a><a href="../Backend/Backend_Handbook.html#http-https">HTTPS</a></p>
 </article>
 <article class="topic wide" id="staging-tz" data-node data-label="Every slot was 5½ hours off"><p class="when">Friday, 10:00 AM</p><h3>Every slot was 5½ hours off</h3>
 <p>Meera tried staging and messaged: “Why does the first slot say 11:30 AM?” On my laptop it said 6:00 AM.</p>
 <pre><code>// the buggy helper
 const d = new Date("2026-12-05");   // midnight UTC
-d.setHours(6 + i);                   // 6 o'clock in the SERVER's time zone</code></pre>
-<p>My laptop is set to India time, so <code>setHours(6)</code> meant 6 AM India. The server runs in UTC, so it meant 6 AM UTC, which is 11:30 AM in India. Same code, different machine, different answer.</p>
+d.setHours(6, 0, 0, 0); // first slot in the machine’s local time</code></pre>
+<p>I compared the two machines. Both used the number 6, but they disagreed about where “here” was.</p>
+<div class="tw"><table><thead><tr><th>Machine</th><th>Instant in UTC</th><th>Shown in India</th></tr></thead><tbody>
+<tr><td>Laptop in India</td><td>00:30Z</td><td>6:00 AM</td></tr>
+<tr><td>Host in UTC</td><td>06:00Z</td><td>11:30 AM</td></tr></tbody></table></div>
+<p>I needed to build 6 AM in the club’s time zone on either machine. I used Luxon, a date and time library, and passed the zone explicitly.</p>
 <pre><code>// fixed: always compute slots in the club's time zone, explicitly
 import { DateTime } from "luxon";
 const CLUB_ZONE = "Asia/Kolkata";
@@ -1330,73 +1535,97 @@ export function slotsForDay(dateISO: string): Date[] {
   return Array.from({ length: 16 }, (_, i) =&gt; day.set({ hour: 6 + i }).toUTC().toJSDate());
 }</code></pre>
 <div class="note decision"><b>Rule I follow now</b><p>Store and send instants in UTC. Convert to a human time zone only at the edges: when computing “6 AM at the club” and when displaying. Never rely on the machine's own time zone.</p></div>
-<p>I also added a test that runs with <code>TZ=UTC</code> set, so this bug can't come back silently.</p>
+<p>I ran the same test in India time and UTC. For December 5 both runs had to produce 16 slots, starting at <code>00:30Z</code> and ending at <code>15:30Z</code>. The screen formats each one with <code>timeZone: "Asia/Kolkata"</code> so members abroad see the club’s clock too.</p>
+<p>I checked the booking service against the same clock. At 6:59 PM next Friday is closed. At 7 PM it opens. A booking at 9 PM can end at closing time. A 10 PM start must fail.</p>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>What should a server in London return for the club’s 7 AM slot on December 5?</summary>
+<p>The same instant as any other server, December 5 at 01:30 UTC. The club’s time zone decides the instant. A member’s screen should still say 7 AM in India.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Read Express's <a href="https://expressjs.com/en/guide/behind-proxies.html" target="_blank" rel="noopener">behind proxies</a> guide and Luxon's <a href="https://moment.github.io/luxon/#/zones" target="_blank" rel="noopener">time zones</a> page.</p>
 </section>
 
 <!-- ============ 11 FRIDAY ============ -->
 <section class="stage" id="friday" data-title="Friday, 7 PM">
-<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 4 · Friday · soft launch</div><h2>Friday, 7 PM <small>the race condition</small></h2><p class="lead">Meera invited 30 members to try the app. New days open at 7 PM. At 7:00:01, thirty people clicked Saturday morning at the same time.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
+<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 4 · Friday to Saturday · pilot</div><h2>Friday, 7 PM <small>the race condition</small></h2><p class="lead">On Friday, December 4, Meera let 30 volunteers into a rehearsal on staging. At 7 PM they all tried to book for tomorrow. Saturday was already open. The rush came from our invitation. Nobody was supposed to travel based on these test bookings.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
 <div class="grid">
 <article class="topic wide" id="friday-race" data-node data-label="Two bookings, one court"><p class="when">Friday, 7:04 PM</p><h3>Two bookings, one court</h3>
-<p>Message from Meera: “Court 2, Saturday 7 AM has two bookings.” The skipped TODO from chapter 4 had arrived. Here's what happened, step by step:</p>
+<p>Meera messaged me. “Court 2, Saturday 7 AM has two bookings.” I stopped the trial and pulled up Ravi’s and Sana’s requests. I remembered the question I had skipped when I designed the tables.</p>
 <div class="tw"><table><thead><tr><th>Time</th><th>Request A (Ravi)</th><th>Request B (Sana)</th></tr></thead><tbody>
 <tr><td>7:00:01.010</td><td><code>findFirst</code>: no booking</td><td></td></tr>
 <tr><td>7:00:01.012</td><td></td><td><code>findFirst</code>: no booking</td></tr>
 <tr><td>7:00:01.020</td><td><code>create</code>: booked ✓</td><td></td></tr>
 <tr><td>7:00:01.023</td><td></td><td><code>create</code>: booked ✓</td></tr>
 </tbody></table></div>
-<p>Both checks ran before either insert. My “check, then insert” code was correct for one user at a time and wrong for two at once. Local testing never showed it, because I was always the only user.</p>
+<p>Each request saw an empty slot. Both were telling the truth at the instant they looked. Neither had reserved it. That’s a <b>race condition</b>. The result depends on how the steps overlap.</p>
+<p>I asked Meera to keep the club’s usual booking process running. We saved the timing above and marked the duplicate test reservation canceled. I checked for other conflicting pairs before changing the database.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#db-tx">Transactions</a><a href="../Backend/Backend_Handbook.html#node-loop">The event loop</a></p>
 </article>
 <article class="topic" id="friday-constraint" data-node data-label="Let the database decide"><p class="when">Friday, 9:00 PM</p><h3>Let the database decide</h3>
-<p>Code can't reliably enforce “only one” across parallel requests. The database can, with a unique index. Cancelled bookings must not block a slot, so it's a <b>partial</b> unique index: unique only among confirmed bookings.</p>
+<p>I needed a rule that still holds when two copies of the server write at once. A <b>unique index</b> lets Postgres reject a duplicate. Making it <b>partial</b> means only confirmed bookings count. Canceling frees the slot without erasing its history.</p>
 <pre><code>npx prisma migrate dev --create-only --name one_booking_per_slot</code></pre>
 <pre><code>-- prisma/migrations/..._one_booking_per_slot/migration.sql (edited by hand)
 CREATE UNIQUE INDEX "booking_one_confirmed_per_slot"
   ON "Booking" ("courtId", "startsAt")
   WHERE status = 'CONFIRMED';</code></pre>
-<p>Our Prisma schema couldn't describe a partial index, so I wrote this migration by hand. Check whether your Prisma version supports it in the schema.</p>
-<div class="note mistake"><b>Watch out</b><p>Prisma compares the database with <code>schema.prisma</code>, so an index it can't see may show up as a <code>DROP INDEX</code> in a later generated migration. I now read every generated migration before applying it.</p></div>
+<p>In my Prisma 6 project I put that SQL in a migration and reviewed it before applying it. The index can’t be created while duplicate confirmed rows exist. On my test database I booked, canceled and rebooked the same slot to check the rule in both directions.</p>
+<div class="note habit"><b>Review note</b><p>I checked later migrations against the actual database. Prisma’s <a href="https://www.prisma.io/docs/orm/prisma-schema/data-model/indexes" target="_blank" rel="noopener">index options</a> vary by version.</p></div>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#db-index">Indexes</a><a href="../Backend/Backend_Handbook.html#orm-migrations">Migrations</a></p>
 </article>
 <article class="topic wide" id="friday-catch" data-node data-label="Turning the error into a 409"><p class="when">Friday, 10:00 PM</p><h3>Turning the error into a 409</h3>
-<pre><code>// api/src/bookings/service.ts (second version)
-import { Prisma } from "@prisma/client";
-
+<p>Now the second insert failed, but the screen showed “Something went wrong.” I needed a useful reply. In the test database, Prisma reported <code>P2002</code>, a unique constraint violation. Other fields can be unique too, so I checked which constraint failed.</p>
+<pre><code>// Inside the service. This replaces the old check-then-insert.
 try {
-  return await prisma.booking.create({ data: { userId, courtId, startsAt } });
+  return await saveBooking(userId, courtId, startsAt);
 } catch (err) {
-  if (err instanceof Prisma.PrismaClientKnownRequestError &amp;&amp; err.code === "P2002") {
-    const mine = await prisma.booking.findFirst({
-      where: { userId, courtId, startsAt, status: "CONFIRMED" },
-    });
-    if (mine) return mine;                         // the same member clicked twice
-    throw new HttpError(409, "SLOT_TAKEN", "Someone booked this slot a moment ago.");
-  }
-  throw err;
+  if (!isSlotConflict(err)) throw err;
+  throw new HttpError(409, "SLOT_TAKEN", "Someone booked this slot a moment ago.");
 }</code></pre>
-<p>I kept the friendly <code>findFirst</code> check before the insert, because it gives a fast answer in the common case. But the index is the real guard, and the <code>catch</code> handles the rare case where two requests pass the check together.</p>
-<p>I didn't trust my memory of the error code. I forced a conflict in a test and logged <code>err.code</code> to confirm it was <code>P2002</code> before writing this.</p>
+<p><code>saveBooking</code> does the database work. <code>isSlotConflict</code> is a helper I wrote for this project. It checks the Prisma error type, code and target for our court and start time constraint. I tested it with the installed database driver. These names are my own.</p>
+<p>I caught the error outside the transaction, after the failed write had rolled back. Meera tried again with me. One screen showed “Yours.” The other explained that the slot had just gone.</p>
 </article>
 <article class="topic" id="friday-double" data-node data-label="The double click"><p class="when">Friday, 10:30 PM</p><h3>The double click</h3>
-<p>One member got “Someone just took that slot”, and the slot was theirs. They had double-clicked. The first click booked it, and the second hit the unique index.</p>
-<p>Two fixes, one on each side:</p>
-<ul><li><b>UI:</b> the button is disabled while its request is pending (already done in chapter 8, but this member was on an old cached version).</li><li><b>API:</b> if the conflict is with the same member's own booking, return that booking instead of an error, as in the code above. Repeating the same request now gives the same result.</li></ul>
-<p>That property is called idempotency. For payments, teams use an explicit idempotency key per request. For a booking, “same member, court and time” was a natural key already.</p>
+<p>Then Ravi showed me a different surprise. His phone lost the reply and he tapped again after the button came back. His second request said “Someone booked this slot.” When the grid refreshed, the someone was him.</p>
+<p>I kept the button disabled while a request was pending. Then I replayed the same request in a test, this time with Ravi already at his two-booking limit. Which question should the server ask first?</p>
+<div class="note decision"><b>Decision</b><p>Check for Ravi’s own active reservation before counting. If it’s still his, return that booking with <b>200</b>. A new booking gets <b>201</b>. Another member competing for it gets <b>409</b> if otherwise eligible.</p></div>
+<p>This is a limited form of <b>idempotency</b>. A repeat while that reservation is active adds no new booking. After cancellation the slot is free again. If we needed to recognize a delayed retry after cancellation, we’d need a separate request ID saved for that purpose.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#rest-idem">Idempotency</a></p>
 </article>
-<article class="topic" id="friday-limit" data-node data-label="The limit has the same race"><p class="when">Saturday, 11:00 AM</p><h3>The limit has the same race, and I kept it</h3>
-<p>The “max 2 upcoming bookings” check has the same problem: two parallel requests could both count 1 and both insert, giving 3. I could fix it with a row lock on the user or a serializable transaction.</p>
-<div class="note tradeoff"><b>Tradeoff</b><p>The worst case is one member with 3 bookings, rarely, and an admin can cancel one. The fix adds locking complexity to every booking. I wrote the risk in the README and left it. A double-booked court is a real problem; a third booking isn't.</p></div>
-<p>Seniors don't fix every theoretical issue. They decide which ones matter and write down the ones they accept.</p>
+<article class="topic" id="friday-limit" data-node data-label="Two slots, one member"><p class="when">Saturday, 11:00 AM</p><h3>Two slots, one member</h3>
+<p>Ravi has one upcoming booking. He requests two <b>different</b> slots at once. Each request counts one and inserts another. He ends up with three. The unique index allows both because the slots differ.</p>
+<p>I reread Meera’s first brief. Two was a firm limit. I made every booking request for the same member wait its turn, using a row lock inside a transaction. A transaction saves the changes together or rolls them all back.</p>
+<ol><li>Lock Ravi’s user row for update. Another booking for Ravi waits. Sana can still request a court.</li><li>Check the club clock, return an existing reservation of Ravi’s for this slot if present, then check court availability and count his upcoming bookings.</li><li>Insert only if the count is below two. Commit to release the lock. The waiting request now counts two and gets 422.</li></ol>
+<details class="diary-extra"><summary>See where the locks go</summary>
+<p>In this excerpt <code>tx</code> is the same transaction for every query. Under PostgreSQL’s Read Committed isolation, each new statement sees changes committed before that statement began.</p>
+<pre><code>// Inside saveBooking, using Prisma’s parameterized SQL
+return prisma.$transaction(async tx =&gt; {
+  await tx.$queryRaw`SELECT id FROM "User" WHERE id = ${userId} FOR UPDATE`;
+  assertBookableTime(startsAt);
+  const mine = await tx.booking.findFirst({
+    where: { userId, courtId, startsAt, status: "CONFIRMED" }
+  });
+  if (mine) return { booking: mine, created: false };
+
+  const [court] = await tx.$queryRaw&lt;{ active: boolean }[]&gt;
+    `SELECT active FROM "Court" WHERE id = ${courtId} FOR SHARE`;
+  if (!court) throw new HttpError(404, "NOT_FOUND", "Court not found.");
+  if (!court.active) throw new HttpError(409, "COURT_BLOCKED", "Court unavailable.");
+
+  const count = await tx.booking.count({
+    where: { userId, status: "CONFIRMED", startsAt: { gt: new Date() } }
+  });
+  if (count &gt;= 2) throw new HttpError(422, "BOOKING_LIMIT", "Check My bookings.");
+  const booking = await tx.booking.create({ data: { userId, courtId, startsAt } });
+  return { booking, created: true };
+}, { isolationLevel: "ReadCommitted" });</code></pre>
+<p>The shared court lock allows other readers while an admin’s update waits. If the admin blocks the court first, the booking sees the new state. All booking paths must use the same locking order. I kept network calls outside these locks.</p>
+<p>The route now reads <code>{ booking, created }</code> and sends the same public fields as before with <code>res.status(created ? 201 : 200)</code>. See PostgreSQL’s notes on <a href="https://www.postgresql.org/docs/current/explicit-locking.html#LOCKING-ROWS" target="_blank" rel="noopener">row locks</a> and <a href="https://www.postgresql.org/docs/current/transaction-iso.html" target="_blank" rel="noopener">isolation</a>.</p>
+</details>
 </article>
 <article class="topic" id="friday-test" data-node data-label="A test that races"><p class="when">Saturday, 2:00 PM</p><h3>A test that races</h3>
 <pre><code>// Vitest + Supertest, against a separate test database
 test("two members race for one slot: exactly one wins", async () =&gt; {
-  const slot = { courtId: 2, startsAt: nextSaturdayAt(7) };
+  // Test clock fixed at Friday, Dec 4, 7 PM in India
+  const slot = { courtId: 2, startsAt: "2026-12-05T01:30:00.000Z" };
   const [a, b] = await Promise.all([
     ravi.post("/api/bookings").send(slot),
     sana.post("/api/bookings").send(slot),
@@ -1404,38 +1633,51 @@ test("two members race for one slot: exactly one wins", async () =&gt; {
   expect([a.status, b.status].sort()).toEqual([201, 409]);
   expect(await confirmedCount(slot)).toBe(1);
 });</code></pre>
-<p>I ran it against the old code first and watched it fail. A test that has never failed might not be testing anything.</p>
+<p><code>ravi</code> and <code>sana</code> are signed-in test clients with the site’s origin set. <code>confirmedCount</code> reads the test database. <code>Promise.all</code> starts both requests close together, but scheduling can vary. To reproduce the old bug reliably, I paused each test request just after its empty read until both had arrived, then released them together.</p>
+<div class="tw"><table><thead><tr><th>Fresh test each time</th><th>Replies</th><th>Saved result</th></tr></thead><tbody>
+<tr><td>Two members, one slot</td><td>201 and 409</td><td>One reservation</td></tr>
+<tr><td>One member, same slot twice</td><td>201 and 200</td><td>Same booking ID</td></tr>
+<tr><td>One existing booking, two new slots</td><td>201 and 422</td><td>Two upcoming in total</td></tr>
+<tr><td>Cancel, then book again</td><td>New 201</td><td>Old record canceled, one active</td></tr></tbody></table></div>
+<p>Meera reopened the rehearsal. “Try as hard as you like,” she told us. “I’m only putting one name on that court.”</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#test-supertest">Supertest</a><a href="../Backend/Backend_Handbook.html#test-what">What to test</a></p>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>Would the slot index alone stop Ravi from ending up with three bookings?</summary>
+<p>No. Two different slots have different index keys. The member lock makes the second request wait and count again. The slot index still matters when two different members want the same court and time.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Read PostgreSQL's <a href="https://www.postgresql.org/docs/current/indexes-partial.html" target="_blank" rel="noopener">partial indexes</a> page and Prisma's <a href="https://www.prisma.io/docs/orm/reference/error-reference" target="_blank" rel="noopener">error reference</a>.</p>
 </section>
 
 <!-- ============ 12 EMAIL ============ -->
 <section class="stage" id="email" data-title="The slow email">
-<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 5 · Tuesday</div><h2>The slow email <small>when to move work out of the request</small></h2><p class="lead">Meera asked for a confirmation email after each booking. The first version took twenty minutes to write and caused a problem on its first busy evening.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
+<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 5 · Monday to Tuesday</div><h2>The slow email <small>when to move work out of the request</small></h2><p class="lead">Meera asked for a receipt a member could show at the desk. We agreed to try a confirmation email in the pilot. Scheduled reminders stayed on our “Later” list.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
 <div class="grid">
-<article class="topic" id="email-naive" data-node data-label="Sending inside the request"><p class="when">Tuesday, 10:00 AM</p><h3>Sending inside the request</h3>
-<pre><code>const booking = await createBooking(req.user.id, input);
-await sendConfirmationEmail(booking);   // calls the email provider's API
-res.status(201).json({ data: booking });</code></pre>
-<p>On Friday evening the email provider was slow: about 4 seconds per call. Every booking took 4 seconds, so people clicked again. Once the provider timed out and the member got a 500 error, <b>even though the booking was already saved.</b></p>
+<article class="topic" id="email-naive" data-node data-label="Sending inside the request"><p class="when">Monday, 10:00 AM</p><h3>Sending inside the request</h3>
+<p>I added one line of work between saving and replying. My helper <code>publicBooking</code> picks the four fields we promised the screen. <code>await</code> makes this request wait for the email provider.</p>
+<pre><code>const { booking, created } = await createBooking(req.user.id, input);
+if (created) await sendConfirmationEmail(booking);
+res.status(created ? 201 : 200).json({ data: publicBooking(booking) });</code></pre>
+<aside class="hindsight" role="note"><strong>Looking back</strong>
+<p>That evening, the provider took four seconds per call. Ravi saw a spinner and tapped again. One email request timed out. His screen showed an error, but when he opened My bookings, the court was there.</p>
+</aside>
 <div class="note mistake"><b>Bug</b><p>A side effect (email) decided whether the main action (booking) looked successful. The booking succeeded; the response said it failed.</p></div>
 </article>
 <article class="topic" id="email-fireforget" data-node data-label="Why not just skip await?"><p class="when">Tuesday, 11:00 AM</p><h3>Why not just skip <code>await</code>?</h3>
-<p>The tempting fix is to call <code>sendConfirmationEmail(booking)</code> without <code>await</code>. The response returns fast. But if the server restarts during a deploy, or the provider is down for 10 minutes, those emails are lost forever and nobody knows.</p>
+<p>The tempting fix is to call <code>sendConfirmationEmail(booking)</code> without <code>await</code>. The response returns fast. If the server restarts halfway through or the provider is unavailable, though, there’s no saved list of emails still owed.</p>
 <p>I needed the email to be <b>recorded</b> as owed in the same moment as the booking, then sent separately, with retries.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#scale-queue">Queues</a><a href="../Backend/Backend_Handbook.html#rt-email">Sending email</a></p>
 </article>
 <article class="topic wide" id="email-outbox" data-node data-label="An outbox table and a worker"><p class="when">Tuesday, 2:00 PM</p><h3>An outbox table and a worker</h3>
-<pre><code>// in the booking service: both rows commit together, or neither does
-const booking = await prisma.$transaction(async tx =&gt; {
-  const b = await tx.booking.create({ data: { userId, courtId, startsAt } });
-  await tx.outbox.create({ data: { type: "booking.confirmed", payload: { bookingId: b.id } } });
-  return b;
+<p>I added a table called <code>Outbox</code>. Each row is a promise to send one email. It has an ID, a type, the booking ID in a JSON payload, a creation time, an attempt count starting at zero and an empty <code>sentAt</code>.</p>
+<p>I replaced the last insert and return inside Saturday’s transaction with these lines. All the earlier checks stay in place. An existing booking returns before we reach this point.</p>
+<pre><code>// Inside the existing transaction, after the limit check
+const booking = await tx.booking.create({ data: { userId, courtId, startsAt } });
+await tx.outbox.create({
+  data: { type: "booking.confirmed", payload: { bookingId: booking.id } }
 });
-
-// api/src/worker.ts (a separate process on the same host)
+return { booking, created: true };</code></pre>
+<p>The route can reply as soon as the transaction commits. A separate process called a <b>worker</b> checks for unsent jobs every ten seconds. I removed the email call from the route.</p>
+<pre><code>// api/src/worker.ts (a separate process on the same host)
 async function tick() {
   const jobs = await prisma.outbox.findMany({
     where: { sentAt: null, attempts: { lt: 5 } }, orderBy: { createdAt: "asc" }, take: 10,
@@ -1446,51 +1688,62 @@ async function tick() {
       await prisma.outbox.update({ where: { id: job.id }, data: { sentAt: new Date() } });
     } catch (err) {
       await prisma.outbox.update({ where: { id: job.id }, data: { attempts: { increment: 1 } } });
-      log.warn({ jobId: job.id, err }, "email failed, will retry");
+      log.warn({ jobId: job.id }, job.attempts + 1 &gt;= 5 ? "needs review" : "will retry");
     }
   }
 }
 while (true) { await tick(); await new Promise(r =&gt; setTimeout(r, 10_000)); }</code></pre>
-<p>Bookings are fast again, emails survive restarts, and a failed email retries up to 5 times. This pattern is called a transactional outbox.</p>
-<div class="note tradeoff"><b>What I accepted</b><p>If the email sends but saving <code>sentAt</code> fails, the member gets the email twice. For a booking confirmation that's fine. With one worker, I didn't need row locking; two workers would need <code>FOR UPDATE SKIP LOCKED</code> so they don't take the same job.</p></div>
+<p>I stopped the worker and booked Court 2. The booking succeeded and one unsent job stayed in the table. I restarted the worker and watched <code>sentAt</code> fill in. That’s the <b>transactional outbox</b> pattern.</p>
+<div class="note tradeoff"><b>What can still go wrong?</b><p>If the provider accepts an email just before the worker crashes, the worker may send it again. We run one worker. After five recorded failures, automatic attempts stop and I review the job. A supervisor restarts the process if the polling loop fails.</p></div>
+<p>In a separate test I made the job insert fail. Neither row survived. Retrying a successful booking returned the original ID without creating another job.</p>
 <div class="note decision"><b>Why not Redis or a queue service?</b><p>The outbox uses the database we already have. A dedicated queue becomes worth it when there are many job types or high volume. Here, there's one job type and a few hundred emails a week.</p></div>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>The worker stops just after a booking commits. What should survive?</summary>
+<p>One booking and one unsent job. A restarted worker can find the job. If the booking and job had been saved separately, a crash between those writes could have lost the email.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Read the <a href="https://microservices.io/patterns/data/transactional-outbox.html" target="_blank" rel="noopener">transactional outbox</a> pattern, then Prisma's <a href="https://www.prisma.io/docs/orm/prisma-client/queries/transactions" target="_blank" rel="noopener">transactions</a> page.</p>
 </section>
 
 <!-- ============ 13 LAUNCH ============ -->
 <section class="stage" id="launch" data-title="Going live">
-<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 5 · Saturday · launch</div><h2>Going live <small>a release you can recover from</small></h2><p class="lead">“Deployed” and “launched” aren't the same. Launched means that if something breaks at 9 PM, I can see it, roll back, and lose no bookings.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
+<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 5 · Friday to week 6</div><h2>Going live <small>a release you can recover from</small></h2><p class="lead">Meera had one final question. “When do I stop taking bookings in WhatsApp?” Putting the site online was easy compared with switching everyone over without losing a reservation.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
 <div class="grid">
 <article class="topic" id="launch-checklist" data-node data-label="The launch checklist"><p class="when">Friday night</p><h3>The launch checklist</h3>
-<ul><li>Production has its own database, secrets and <code>SESSION_SECRET</code>, never copied from staging.</li><li><code>.env</code> is in <code>.gitignore</code>; secrets live only in the host dashboard.</li><li>Login is rate-limited: 10 attempts per 15 minutes per IP, with <code>express-rate-limit</code>.</li><li>Security headers via <code>helmet</code>.</li><li><code>/api/health</code> runs <code>SELECT 1</code>, so the host knows when the app is really ready.</li><li>A smoke test after each deploy: log in, book, cancel, check a member can't open <code>/admin</code>.</li></ul>
+<p>I wrote a release checklist with Meera. <b>Production</b> is where real bookings live. Nothing from the pilot counts as a reservation.</p>
+<ul><li>Use a separate production database and configuration. Keep secrets out of Git. Apply the reviewed migrations, then start the API and worker.</li><li>Check the site’s HTTPS setup, response headers, login rate limits and production cookie settings.</li><li>Run <code>SELECT 1</code> from the health check to confirm database connectivity. Then sign in, book a test slot, check the email and cancel. This short rehearsal is a <b>smoke test</b>.</li><li>If something fails, pause new bookings. Keep the latest reservation list, check the database and restore the last compatible app version before reopening.</li></ul>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#sec-rate">Rate limiting</a><a href="../Backend/Backend_Handbook.html#sec-headers">Security headers</a><a href="../Backend/Backend_Handbook.html#sec-secrets">Secrets</a><a href="../Backend/Backend_Handbook.html#dep-ops">Operations</a></p>
 </article>
 <article class="topic" id="launch-backup" data-node data-label="A backup I actually restored"><p class="when">Friday night</p><h3>A backup I actually restored</h3>
-<p>The managed database takes daily backups. That's not enough to trust. The night before launch I restored last night's backup into a scratch database and counted the bookings.</p>
-<p>A backup you have never restored is a hope, not a plan. The drill took 20 minutes and showed me where the restore button was, which I'd rather learn on a calm evening.</p>
+<p>I restored a daily backup into an isolated practice database. With the worker off, I compared counts and checked a known booking and cancellation against the records at backup time.</p>
+<p>Meera asked, “What about a booking made five minutes after the backup?” A daily copy alone can’t recover that. I checked the host’s point-in-time recovery window and wrote down how we’d reconcile any remaining gap with the desk before reopening.</p>
 </article>
 <article class="topic" id="launch-logs" data-node data-label="Logs with a request id"><p class="when">Saturday, 8:00 AM</p><h3>Logs with a request id</h3>
-<p>Every request gets an id, which goes into every log line and into the response header <code>X-Request-Id</code>. When Meera sends a screenshot of an error, I search the logs for that id and see the whole story of that one request.</p>
-<p>I log the booking id and user id, never passwords, session cookies or full request bodies.</p>
+<p>I gave each request a reference number. For launch I updated our earlier error handling. I send the reference in <code>X-Request-Id</code>, show it beside unexpected errors and include it in the server logs. Now a screenshot gives me a way to find that exact request.</p>
+<p>I log the outcome, duration and relevant IDs. Passwords, cookies and full request bodies stay out of the logs.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#arch-logging">Logging</a><a href="../Backend/Backend_Handbook.html#dep-shutdown">Graceful shutdown</a></p>
 </article>
+<article class="topic wide" id="launch-handoff" data-node data-label="Switching over"><p class="when">Saturday, 9:00 AM</p><h3>One place to book</h3>
+<p>Meera paused new WhatsApp bookings. With public booking still closed, we matched the upcoming reservations to member accounts, entered them and compared the grid with her list, court by court. Two members had the same name. Meera confirmed which account belonged to the person who had booked.</p>
+<p>We checked Monday’s promises one last time. Two requests for one slot left one reservation. A member could cancel only their own. The third upcoming booking was refused. Both phones showed the same club time. Meera blocked a court, confirmed it stopped new bookings and opened it again.</p>
+<p>At 9:20 she pinned the site link in WhatsApp. The group stayed open for questions. From then on, only the website could confirm a booking.</p>
+</article>
 <article class="topic" id="launch-migrate" data-node data-label="Changing a live database safely"><p class="when">Week 6</p><h3>Changing a live database safely</h3>
-<p>A week after launch, Meera wanted bookings to show a “partner name”. Adding a nullable column is safe. Renaming one isn't: the old code still running during the deploy would crash on the missing name.</p>
-<p>So database changes go in steps, called expand and contract: add the new column, deploy code that writes both, backfill old rows, switch reads, and only later remove the old column. Rolling back the code never needs the database rolled back.</p>
+<p>A week later Meera wanted an optional partner name. Old bookings have no such name, so we added a column that allows an empty value. The old app continued to work while we released the new form.</p>
+<p>Renaming an existing column would need more care. I’d add the new column, write to both, copy old values, switch readers, then wait until no deployed or rollback version needs the original column before removing it. This is called <b>expand and contract</b>.</p>
 <div class="note habit"><b>Senior habit</b><p>A code rollback doesn't undo a migration. Before each release, ask: “if I roll back the code, does it still work with the new database?”</p></div>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>The website is online. What still has to happen before Meera shares the link?</summary>
+<p>Pause the old booking channel, transfer upcoming reservations and reconcile them with the desk. Verify one real flow and agree who will pause bookings if the release fails. Then open a single channel.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Read <a href="https://martinfowler.com/bliki/ParallelChange.html" target="_blank" rel="noopener">Parallel change</a> (expand and contract) and PostgreSQL's <a href="https://www.postgresql.org/docs/current/backup.html" target="_blank" rel="noopener">backup and restore</a> chapter.</p>
 </section>
 
 <!-- ============ 14 AFTER ============ -->
-<section class="stage" id="after" data-title="Two weeks later">
-<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 7</div><h2>Two weeks later <small>measure, then decide</small></h2><p class="lead">Real users bring two things: performance problems you didn't see locally, and a long list of new ideas. Both need the same answer: evidence first.</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
+<section class="stage" id="after" data-title="The second week after launch">
+<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Week 7 · Monday to Friday</div><h2>The second week after launch <small>measure, then decide</small></h2><p class="lead">“We haven’t had two families arrive for the same court,” Meera said. Then she handed me her phone. “But watch how long Saturday takes to open.”</p></div><button class="btn learned" type="button" aria-pressed="false">Mark learned</button></header>
 <div class="grid">
 <article class="topic wide" id="after-n1" data-node data-label="The grid took a second"><p class="when">Monday</p><h3>The grid took almost a second</h3>
-<p>Members said the grid felt slow. Locally it loaded in 30 ms. The request-id logs showed 880 ms in production, and the query log showed why: <b>65 queries</b> for one grid.</p>
+<p>I timed the availability request. On my laptop it took 30 ms. In production it took 880 ms. The query log showed one query to load four courts, then one for every court and hour. That’s <b>1 + 4 × 16 = 65</b>. People call this the N+1 query problem.</p>
 <pre><code>// what I had written in week 2, in a hurry
 for (const court of courts)
   for (const slot of slots)
@@ -1498,24 +1751,25 @@ for (const court of courts)
 
 // fixed: one query for the whole day, then build the grid in memory
 const bookings = await prisma.booking.findMany({
-  where: { status: "CONFIRMED", startsAt: { gte: slots[0], lte: slots.at(-1) } },
-  select: { courtId: true, startsAt: true, userId: true },
+  where: { status: "CONFIRMED", startsAt: { gte: slots[0], lte: slots[15] } },
+  select: { id: true, courtId: true, startsAt: true, userId: true },
 });</code></pre>
-<p>Locally each query took under 1 ms, so 65 of them didn't matter. The hosted database was about 12 ms away, and 65 round trips added up to most of a second. After the fix: 2 queries, 45 ms.</p>
+<p>For the member grid I put those rows into a map keyed by court ID and start time in milliseconds. To draw each cell I could now look up its booking in memory. I kept the same rules for which details a member can see.</p>
+<p>Each round trip to the hosted database cost about 12 ms. Just waiting 65 times accounted for roughly 780 ms. The member grid now made two queries and took 45 ms in the same test. The admin view also needed the names, which I fetched in one batch. I compared the old and new grids for members and admins before releasing it.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#orm-n1">The N+1 problem</a><a href="../Backend/Backend_Handbook.html#scale-measure">Measure first</a></p>
 </article>
 <article class="topic" id="after-requests" data-node data-label="Saying no, and not yet"><p class="when">Wednesday</p><h3>Saying no, and “not yet”</h3>
 <div class="tw"><table><thead><tr><th>Request</th><th>Answer</th></tr></thead><tbody>
 <tr><td>Waitlist for full slots</td><td>Yes, next. It was already on the “later” list.</td></tr>
 <tr><td>See new bookings live</td><td>Refetch the grid when the tab regains focus and every 30 seconds. No WebSockets.</td></tr>
-<tr><td>Upload payment screenshots</td><td>No. Private financial images need storage, access rules and deletion policy. Admins mark “paid at desk” instead.</td></tr>
-<tr><td>A mobile app</td><td>Not yet. The site works on phones; an installable web app later if needed.</td></tr>
+<tr><td>Upload payment screenshots</td><td>No. Fees stay with the desk. The booking site doesn’t need anyone’s financial images.</td></tr>
+<tr><td>A mobile app</td><td>Still outside the brief. We’ll first ask what members can’t do in their phone browser.</td></tr>
 </tbody></table></div>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#rt-options">Real-time options</a><a href="../Backend/Backend_Handbook.html#rt-uploads">Uploads</a></p>
 </article>
 <article class="topic" id="after-cache" data-node data-label="The cache I didn't add"><p class="when">Thursday</p><h3>The cache I didn't add</h3>
-<p>Someone suggested Redis to make the grid faster. After the N+1 fix the grid took 45 ms, so a cache would save almost nothing, and it would add a new failure: showing a slot as free after it was booked.</p>
-<p>A cache is worth it when the same expensive read repeats often and you have a clear plan for when to clear it. Neither was true here.</p>
+<p>Someone suggested Redis, a separate store that could hold a recent copy of the grid. After the query fix we were already at 45 ms. A cached copy could show a slot as free after someone had booked it.</p>
+<p>I wrote down what would change my mind. If the database gets busy again, I’ll measure how often we load the same grid and decide how to refresh every copy when a booking changes.</p>
 <p class="from-hb"><span>From the handbooks</span><a href="../Backend/Backend_Handbook.html#scale-cache">Caching</a><a href="../Backend/Backend_Handbook.html#scale-redis">Redis</a></p>
 </article>
 <article class="topic" id="after-next" data-node data-label="The same app in Next.js"><p class="when">Friday</p><h3>The same app in Next.js</h3>
@@ -1530,15 +1784,18 @@ const bookings = await prisma.booking.findMany({
 </article>
 <article class="topic" id="after-retro" data-node data-label="What I'd do differently"><p class="when">Friday evening</p><h3>What I'd do differently</h3>
 <ul><li>Put the unique index in the very first migration. The database was the right place from day one, and I knew it.</li><li>Write the race test and the “someone else's id” test before building the features.</li><li>Deploy to staging on day 3, not week 3. The cookie and time-zone bugs would have shown up sooner.</li><li>Set the test machine to UTC from the start.</li></ul>
-<p>None of these were knowledge problems. I knew each idea. They were discipline problems, which is most of what experience really is.</p>
+<p>I opened my very first note again. “Members need to see free courts and book one without colliding with someone else.” What Meera had said on Monday was the clearest answer I had.</p>
+<p>My next project will start with a test for the one promise the client most needs me to keep. This time I had written that promise on day one and left the hard part as a TODO.</p>
 </article>
 </div>
+<details class="predict"><summary><span>Pause and predict</span>The club adds a fifth court. How many grid queries would each version make?</summary>
+<p>The original would make 1 + 5 × 16 = 81. The revised version still makes two for this part of the grid, one for courts and one for bookings. It now prepares 80 cells in memory.</p></details>
 <p class="deeper"><span class="label">Go deeper</span>Turn on query logging in any project you've built and count the queries per page. Then read Prisma's <a href="https://www.prisma.io/docs/orm/prisma-client/queries/query-optimization-performance" target="_blank" rel="noopener">query optimization</a> guide.</p>
 </section>
 
 <!-- ============ FINISH ============ -->
 <section class="stage" id="finish" data-title="Your turn" data-plain>
-<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Wrap-up</div><h2>Your turn <small>build one yourself, without AI writing it</small></h2><p class="lead">You have now watched a full build. The way to own this is to do it once yourself, slowly, with your own hands on every line.</p></div></header>
+<header class="stage-head"><span class="stage-num"></span><div><div class="story-beat">Wrap-up</div><h2>Your turn <small>build one yourself, without AI writing it</small></h2><p class="lead">Before you pick your own project, <a href="#replay" id="try-replay">replay one booking</a>. Predict the reply and the number of saved rows before you advance. Then try the same booking twice.</p></div></header>
 <div class="grid">
 <article class="topic wide" id="finish-order"><h3>The order, in one table</h3>
 <div class="tw"><table><thead><tr><th>Step</th><th>Question</th><th>Output</th></tr></thead><tbody>
@@ -1553,21 +1810,33 @@ const bookings = await prisma.booking.findMany({
 <tr><td>9. Connect</td><td>What crosses the wire, as seen in the Network tab?</td><td>One origin, a first real end-to-end action</td></tr>
 <tr><td>10. Deploy early</td><td>What differs between my laptop and a server?</td><td>Staging, validated config</td></tr>
 <tr><td>11. Break it</td><td>What happens with two users at once, or a double click?</td><td>Constraints and race tests</td></tr>
-<tr><td>12. Launch</td><td>Can I see problems and recover?</td><td>Checklist, restored backup, logs</td></tr>
+<tr><td>12. Email</td><td>What happens if the provider is down?</td><td>A saved job and a recovery test</td></tr>
+<tr><td>13. Launch</td><td>Who owns the switch and how can we recover?</td><td>Checklist, restored backup, logs</td></tr>
+<tr><td>14. Follow up</td><td>Did the change help?</td><td>Before and after measurements, feedback</td></tr>
 </tbody></table></div>
+</article>
+<article class="topic wide" id="finish-review"><h3>Your first review with a teammate</h3>
+<p>Pick a library that lets two readers reserve the same book. Decide whether they mean the same <em>title</em> or the same <em>physical copy</em>. That answer changes the database rule.</p>
+<ol><li><b>Before coding</b>, write one requirement, sketch one screen and predict what each reader should see if both click together.</li><li><b>While building</b>, keep one example with the same copy ID all the way from the screen to the saved row. Record one failed attempt and what it taught you.</li><li><b>In review</b>, show the behavior before showing the code. Ask your teammate to change one assumption. What if the first reader cancels?</li></ol>
+<p>Swap roles. The reviewer should be able to explain which part makes the promise hold and which test would catch it breaking.</p>
+<details class="diary-extra"><summary>What would I put in a pull request?</summary>
+<p>A pull request asks a teammate to review a change before it joins the main branch. Here’s the short version I’d send for the court fix.</p>
+<ul><li><b>Problem.</b> Two people could both confirm the same slot during the pilot.</li><li><b>Change.</b> Postgres now allows one confirmed reservation per court and start time. A conflict refreshes the grid.</li><li><b>Evidence.</b> With Ravi and Sana racing, I got one 201, one 409 and one saved booking. I canceled and rebooked to check that history still works.</li><li><b>Rollout.</b> Check for existing duplicates before applying the index. Pause writes if the migration fails.</li><li><b>Review question.</b> Does retrying Ravi’s own booking still work when he is at the limit?</li></ul>
+</details>
 </article>
 <article class="topic" id="finish-practice"><h3>How to practice without AI writing code</h3>
 <ul><li>Pick a small app with one “only one” rule: a library loan, a seat booking, a hostel room request.</li><li>Do steps 1 to 5 on paper before opening the editor.</li><li>When stuck, try for 20 minutes, read the error and the docs, then ask a person or AI to <b>explain</b> the concept, not to write the code.</li><li>Keep a diary like this one. Each bug: what you saw, how you found the layer, the fix, the lesson.</li><li>Explain one chapter to each other on a call before marking it learned.</li></ul>
 </article>
 <article class="topic" id="finish-check"><h3>Teach-back checklist</h3>
-<label class="check"><input type="checkbox" data-k="p1"><span>Why bookings store timestamps instead of a table of free slots.</span></label>
+<label class="check"><input type="checkbox" data-k="p1"><span>How the opening hours and saved bookings produce 64 cells.</span></label>
 <label class="check"><input type="checkbox" data-k="p2"><span>Why the contract lists failures, and what each status code means here.</span></label>
 <label class="check"><input type="checkbox" data-k="p3"><span>Shape validation in the route versus rules in the service.</span></label>
-<label class="check"><input type="checkbox" data-k="p4"><span>How the cancel bug worked, and why hiding the button didn't help.</span></label>
+<label class="check"><input type="checkbox" data-k="p4"><span>Why the server must decide who can cancel a booking.</span></label>
 <label class="check"><input type="checkbox" data-k="p5"><span>Why the browser blocked the request (CORS) and how one origin fixes it.</span></label>
 <label class="check"><input type="checkbox" data-k="p6"><span>Why the cookie vanished behind the proxy.</span></label>
 <label class="check"><input type="checkbox" data-k="p7"><span>Why the slots were 5½ hours off, and the UTC rule.</span></label>
 <label class="check"><input type="checkbox" data-k="p8"><span>Why check-then-insert double-booked, and how the partial unique index fixes it.</span></label>
+<label class="check"><input type="checkbox" data-k="p11"><span>Why the two-booking limit needs a different rule from the one-slot limit.</span></label>
 <label class="check"><input type="checkbox" data-k="p9"><span>Why the email moved to an outbox instead of skipping <code>await</code>.</span></label>
 <label class="check"><input type="checkbox" data-k="p10"><span>How 65 fast queries became a slow page.</span></label>
 </article>
@@ -1935,7 +2204,7 @@ $$("input[data-k]").forEach(i=>{
   // Anchors from the navigation should remain useful while a search is active.
   document.addEventListener('click', e => {
     const link = e.target.closest('a[href^="#"]');
-    if (link && q.value && !link.closest('.topic')) {
+    if (link && q.value) {
       q.value = '';
       q.dispatchEvent(new Event('input'));
     }
@@ -2034,49 +2303,110 @@ $$("input[data-k]").forEach(i=>{
 <script id="project-story">
 (() => {
   const $ = s => document.querySelector(s);
+  const reader = $('#reader');
+  // Only tables wider than their card need a scroll hint and keyboard focus.
+  const sizeTables = new ResizeObserver(entries => {
+    for (const { target } of entries) {
+      const scrolls = target.scrollWidth > target.clientWidth + 1;
+      target.classList.toggle('can-scroll', scrolls);
+      if (scrolls) target.tabIndex = 0;
+      else target.removeAttribute('tabindex');
+    }
+  });
+  document.querySelectorAll('.topic .tw').forEach(el => sizeTables.observe(el));
+  const key = 'hb-courtside-reader';
+  function setReader(on) {
+    document.body.classList.toggle('reader-view', on);
+    reader.setAttribute('aria-pressed', String(on));
+  }
+  let preference;
+  try { preference = localStorage.getItem(key); } catch {}
+  setReader(preference == null ? matchMedia('(max-width:760px)').matches : preference === 'true');
+  reader.addEventListener('click', () => {
+    const baseline = $('.top').getBoundingClientRect().bottom + 12;
+    const current = [...document.querySelectorAll('article.topic')].find(el =>
+      !el.hidden && el.getBoundingClientRect().bottom > baseline && el.getBoundingClientRect().top < innerHeight);
+    const before = current?.getBoundingClientRect().top;
+    const on = !document.body.classList.contains('reader-view');
+    setReader(on);
+    try { localStorage.setItem(key, String(on)); } catch {}
+    if (current) window.scrollBy({ top: current.getBoundingClientRect().top - before, behavior:'instant' });
+    window.dispatchEvent(new Event('resize'));
+  });
+
   const scenes = [
-    ['DayGrid.tsx → SlotButton', 'A member taps a free slot', 'Court 2, Saturday 7:00 AM. The button disables itself so a double tap can\'t send two requests.', 'ui-book'],
-    ['api.ts → POST /api/bookings', 'Cross the HTTP boundary', 'The page calls /api on its own origin. In development the Vite proxy forwards it to Express; the session cookie travels with it.', 'merge-proxy'],
-    ['auth/requireAuth.ts', 'Who is asking?', 'The session id in the cookie maps to a user id stored in Postgres. The body can\'t choose a different user.', 'auth-guards'],
-    ['bookings/schema.ts + time helpers', 'Is the input sensible?', 'Zod checks the shape. The service checks the meaning in club time: on the hour, 6 AM to 10 PM, in the future, at most 7 days ahead.', 'api-validate'],
-    ['bookings/service.ts', 'Does a rule say no?', 'Count this member\'s upcoming confirmed bookings. Two or more means no third booking.', 'friday-limit'],
-    ['Postgres → Booking + Outbox', 'Save it, atomically', 'One transaction inserts the booking and its email job. The partial unique index rejects a second confirmed booking for the same court and hour.', 'friday-constraint'],
-    ['bookings/routes.ts → HTTP 201', 'Send the confirmed result', 'The response carries the saved booking in the agreed { data } envelope. The email is sent later by the worker.', 'contract-shapes'],
-    ['DayPage.tsx → refetch grid', 'Show the server\'s truth', 'A toast says "Booked". The grid refetches, and the slot now shows as yours.', 'ui-grid']
+    ['SlotButton', 'Ravi confirms the slot', 'The confirm button disables while he waits.', 'ui-book'],
+    ['api.ts → POST /api/bookings', 'Send the request', 'The browser sends the court and start time to the API. A member ID does not belong in this request body.', 'merge-proxy'],
+    ['requireAuth', 'Who is asking?', 'The session identifies Ravi. The server loads his member record.', 'auth-guards'],
+    ['schema.ts → time helpers', 'Is the time valid?', 'The fields have the expected types. The service checks the time against the club clock, including the 7 PM release rule.', 'staging-tz'],
+    ['service.ts', 'Can Ravi book?', 'With Ravi’s row locked, the service finds no matching reservation of his. The court is active and he has room for one more booking.', 'friday-limit'],
+    ['Booking + Outbox', 'Save the booking and email job', 'The unique index protects the slot. Both records commit together. The email worker can now take over.', 'email-outbox'],
+    ['routes.ts', 'Return the result', 'The browser receives the booking ID and confirmed time in the data field.', 'contract-shapes'],
+    ['DayPage.tsx', 'Refresh the grid', 'Ravi sees “Yours” on Court 2. A second member looking at the same cell sees “Taken”.', 'ui-grid']
   ];
   const failures = {
-    'signed-out': [2, 401, 'UNAUTHENTICATED', 'No session cookie, or it maps to no user. The request stops before any booking logic runs. The UI sends the member to the login page.'],
-    'invalid': [3, 400, 'VALIDATION', '11:00 PM is outside opening hours. Nothing is read from or written to the bookings table.'],
-    'limit': [4, 422, 'BOOKING_LIMIT', 'This member already has 2 upcoming bookings. No row is inserted; the toast links to My bookings.'],
-    'taken': [5, 409, 'SLOT_TAKEN', 'Another member\'s booking committed a few milliseconds earlier. The unique index rejected this insert (Prisma error P2002), so the transaction rolled back with no booking and no email job.']
+    'signed-out': [2, 401, 'UNAUTHENTICATED', 'Please log in.', 'Ravi’s session expired after the grid loaded. The screen sends him back to login.', 'auth-guards'],
+    invalid: [3, 400, 'VALIDATION', 'Choose a valid start time.', '11 PM is outside club hours. The last start is 9 PM. The screen asks Ravi to choose again.', 'api-validate'],
+    paused: [4, 409, 'COURT_BLOCKED', 'Court unavailable.', 'Meera paused new bookings after Ravi opened the grid. The refreshed grid shows an unavailable court.', 'call-questions'],
+    limit: [4, 422, 'BOOKING_LIMIT', 'Check My bookings.', 'Ravi has two upcoming reservations. He can review them in My bookings before trying again.', 'friday-limit'],
+    taken: [5, 409, 'SLOT_TAKEN', 'Someone booked this slot a moment ago.', 'Sana’s write committed first. The unique index rejects Ravi’s insert. His transaction rolls back and the refreshed grid shows “Taken”.', 'friday-race']
   };
-  const bodies = {
-    success: { courtId: 2, startsAt: '2026-12-05T01:30:00.000Z' },
-    taken: { courtId: 2, startsAt: '2026-12-05T01:30:00.000Z' },
-    limit: { courtId: 3, startsAt: '2026-12-06T02:30:00.000Z' },
-    invalid: { courtId: 2, startsAt: '2026-12-05T17:30:00.000Z' },
-    'signed-out': { courtId: 2, startsAt: '2026-12-05T01:30:00.000Z' }
+  const standard = { courtId:2, startsAt:'2026-12-05T01:30:00.000Z' };
+  const requests = {
+    limit: { courtId:3, startsAt:'2026-12-06T02:30:00.000Z' },
+    invalid: { courtId:2, startsAt:'2026-12-05T17:30:00.000Z' }
   };
+  const localTime = new Intl.DateTimeFormat('en-US', {
+    timeZone:'Asia/Kolkata', weekday:'long', hour:'numeric', minute:'2-digit', hour12:true
+  });
   let step = 0, timer = null;
   const scenario = $('#story-scenario');
   const next = $('#story-next'), previous = $('#story-prev'), play = $('#story-play');
   const stop = () => { if (timer !== null) clearTimeout(timer); timer = null; play.textContent = 'Play flow'; };
   function limit() { return failures[scenario.value]?.[0] ?? 7; }
   function render() {
-    const [file, title, description, chapter] = scenes[step];
-    const failed = failures[scenario.value];
+    const kind = scenario.value;
+    const input = requests[kind] || standard;
+    const repeat = kind === 'repeat';
+    let [file, title, description, chapter] = scenes[step];
+    const failed = failures[kind];
     const blocked = failed && step === failed[0];
+    if (step === 0) {
+      if (kind === 'invalid') {
+        file = 'Test request';
+        title = 'Try an out-of-hours request';
+        description = 'The grid never offers this hour. I simulated it to check the service rule.';
+        chapter = 'api-validate';
+      }
+      if (repeat) {
+        title = 'The first reply got lost';
+        description = 'Ravi retries the same still-active booking after a timeout.';
+      }
+      description = `Court ${input.courtId} · ${localTime.format(new Date(input.startsAt))} in India. ${description}`;
+    }
+    if (repeat && (step === 4 || step === 5)) {
+      title = step === 4 ? 'Find Ravi’s existing booking' : 'Keep the original booking';
+      description = step === 4 ? 'The service finds his booking before checking the limit.' : 'Return booking 381. No new reservation or email job is needed.';
+      chapter = 'friday-double';
+      file = 'service.ts';
+    }
+    if (repeat && step === 6) chapter = 'friday-double';
+    const status = repeat ? '200 OK' : '201 Created';
     $('#story-file').textContent = `STEP ${step + 1} / 8 · ${file}`;
-    $('#story-title').textContent = blocked ? `Request stopped · HTTP ${failed[1]}` : title;
-    $('#story-description').textContent = blocked ? failed[3] : description;
-    $('#story-chapter').href = '#' + chapter;
+    $('#story-title').textContent = blocked ? `Request stopped · HTTP ${failed[1]}` : step === 6 ? 'Reply · HTTP ' + status : title;
+    $('#story-description').textContent = blocked ? failed[4] : description;
+    $('#story-chapter').href = '#' + (blocked ? failed[5] : chapter);
     $('#story-progress').value = step + 1;
-    const header = `POST /api/bookings\n${JSON.stringify(bodies[scenario.value], null, 2)}`;
-    const result = blocked
-      ? `HTTP ${failed[1]}\n${JSON.stringify({ error: { code: failed[2] } }, null, 2)}\n\nBookings inserted: 0 · Email jobs: 0`
-      : step >= 6
-      ? `HTTP 201 Created\n{ "data": { "id": 381, "courtId": 2, "status": "CONFIRMED" } }\n\nBookings inserted: 1 · Email jobs queued: 1`
-      : `${file}\n${step < 5 ? 'Nothing written yet.' : 'Booking and email job committed together.'}`;
+    const json = obj => JSON.stringify(obj, null, 2);
+    const header = 'POST /api/bookings\n' + json(input);
+    let result = 'No new rows yet.';
+    if (blocked) {
+      result = 'HTTP ' + failed[1] + '\n' + json({ error:{ code:failed[2], message:failed[3] } });
+    } else if (step >= 6) {
+      result = 'HTTP ' + status + '\n' + json({ data:{ id:381, ...input, status:'CONFIRMED' } });
+    } else if (step === 5) result = repeat ? 'Existing booking found.' : 'Transaction committed.';
+    const count = blocked || repeat ? 0 : 1;
+    if (blocked || step >= 5) result += `\n\nNew bookings: ${count} · New email jobs: ${count}`;
     $('#story-output').textContent = header + '\n\n' + result;
     [...$('#story-track').children].forEach((li, index) => {
       li.dataset.state = index < step ? 'done' : index === step && blocked ? 'blocked' : 'pending';
@@ -2094,7 +2424,7 @@ $$("input[data-k]").forEach(i=>{
     if (timer !== null) { stop(); return; }
     if (step >= limit()) step = 0;
     render(); play.textContent = 'Pause';
-    const delay = () => matchMedia('(prefers-reduced-motion:reduce)').matches ? 80 : 900;
+    const delay = () => Math.max(4500, $('#story-description').textContent.length * 52);
     const tick = () => {
       advance();
       if (step >= limit()) stop();
@@ -2103,6 +2433,11 @@ $$("input[data-k]").forEach(i=>{
     timer = setTimeout(tick, delay());
   });
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
+  if (location.hash === '#replay' || location.hash === '#story-heading') $('#replay').open = true;
+  $('#try-replay').addEventListener('click', () => { $('#replay').open = true; });
+  $('#replay').addEventListener('toggle', () => { if (!$('#replay').open) stop(); });
+  $('#story-chapter').addEventListener('click', stop);
+  $('#q').addEventListener('input', stop);
   render();
 })();
 </script>
