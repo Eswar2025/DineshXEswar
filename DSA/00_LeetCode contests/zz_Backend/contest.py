@@ -28,7 +28,6 @@ IMAGE_TYPES = {
 def new_contest(kind, number):
     folder = CONTESTS / f"{kind}-{number}"
     folder.mkdir()
-    (folder / "contest.md").write_text(f"# {kind.title()} Contest {number}\n", encoding="utf-8")
     blank = (BACKEND / "question-template.md").read_text(encoding="utf-8")
     for number in range(1, 5):
         (folder / f"q{number}.md").write_text(
@@ -183,14 +182,18 @@ def make_renderer(folder):
 
 
 def build_contest(slug):
-    if not re.fullmatch(r"example|(?:weekly|biweekly)-[1-9][0-9]*", slug):
-        raise ValueError("Use a contest folder name like weekly-123 or biweekly-45.")
+    if slug == "example":
+        title = "Example contest"
+    else:
+        match = re.fullmatch(r"(weekly|biweekly)-([1-9][0-9]*)", slug)
+        if match is None:
+            raise ValueError("Use a contest folder name like weekly-123 or biweekly-45.")
+        kind, number = match.groups()
+        title = f"{kind.title()} Contest {number}"
     folder = (CONTESTS / slug).resolve()
     if folder.parent != CONTESTS or folder == BACKEND:
         raise ValueError(f"The contest folder must be directly inside {CONTESTS.name}.")
     markdown, highlight_css = make_renderer(folder)
-    metadata = folder / "contest.md"
-    title = heading(markdown.parse(metadata.read_text(encoding="utf-8-sig")), metadata)
     options, templates = [], []
     for number in range(1, 5):
         name, sections = read_question(markdown, folder / f"q{number}.md")
